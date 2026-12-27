@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第6章 6.2 · 条形基础与基础梁JL构造与算量</title>
+<style>
+:root{--bg:#F3F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(180,83,9,.045);--accent:#B45309;--accent-2:#D97706;--accent-soft:rgba(180,83,9,.11);--aura-1:rgba(217,119,6,.12);--aura-2:rgba(16,185,129,.08);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#080E1A;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#131F36;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(251,191,36,.045);--accent:#F59E0B;--accent-2:#FBBF24;--accent-soft:rgba(245,158,11,.16);--aura-1:rgba(245,158,11,.10);--aura-2:rgba(16,185,129,.07);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+body.proj-mode main{max-width:1600px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#B45309,#D97706);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.mask-on{background:rgba(245,158,11,.22);border-color:#F59E0B;color:#FDE68A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+@media(max-width:600px){.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.kpi .kl{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .kv{font-size:15.5px;font-weight:900;font-family:var(--font-mono);color:var(--ink);margin-top:1px}
+.kpi.hl .kv{color:var(--accent)}.kpi.ok .kv{color:var(--ok)}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:11.8px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:12px;min-width:560px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:6px 5px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+table.sched tr.sum td{background:var(--card-soft);font-weight:900}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.f label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:6px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="text"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:12px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .sb.active{color:#0F172A}
+.note-box{margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--warn-bg);border:1px solid var(--warn-bd);font-size:12px;line-height:1.55;color:var(--ink-2)}
+.formula-box{margin-top:9px;padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3.5px solid var(--accent);font-size:12px;line-height:1.65}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:6px 7px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">JL</div>
+    <div>
+      <h1>条形基础与基础梁 JL 构造与算量 <span class="pill">第6章 · 6.2 · 22G101-3</span></h1>
+      <div class="sub">“倒楼盖”受力反置（对比 KL）· 有外伸 vs 无外伸 12d 封边 · TJBj / TJBz 翼缘缩尺与分布筋</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="ext" type="button">有外伸梁板式条基 JL1(2A)+TJBj</button>
+    <button class="chip" data-pre="noext" type="button">无外伸端条基 JL2(2) (12d封边)</button>
+    <button class="chip" data-pre="slope" type="button">宽翼缘坡形条基 TJBz (触发0.9缩尺)</button>
+    <button class="chip" data-pre="plate" type="button">无梁板式条基 TJBj (剪力墙下)</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 工程详图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 构件钢筋骨架</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 410" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass" id="g3d-lbl">3D 梁板式条形基础钢筋骨架</span>
+          <span class="glass"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="chk-pure" type="checkbox" style="margin:0">纯骨架</label></span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">红=B底部支座受拉 · 蓝=T顶部跨中受拉 · 橙=翼缘受力筋(0.9缩尺) · 绿=箍筋</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="kpi-strip"></div>
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">实时条形基础钢筋算量明细表（含基础梁 JL 纵筋与底板 TJB 翼缘分布筋）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 参数与构造</button>
+        <button class="tb" data-tab="c" type="button">2. 22G101-3 规范速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>条基体系与底板形式</span><span class="tnum pill" id="code-badge">JL1(2A)+TJBj</span></div>
+          <div class="seg t3" style="margin-bottom:8px">
+            <button class="sb active" data-mode="step" type="button">梁板式阶形 TJBj</button>
+            <button class="sb" data-mode="slope" type="button">梁板式坡形 TJBz</button>
+            <button class="sb" data-mode="plate" type="button">无梁板式 TJBj</button>
+          </div>
+          <div class="seg">
+            <button class="sb active" data-ext="yes" type="button">端部有外伸 (2A/2B)</button>
+            <button class="sb" data-ext="no" type="button">端部无外伸 (12d弯折封边)</button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>几何尺寸参数（翼缘 ≥2500mm 触发 0.9 缩尺）</span><span class="tnum" id="dim-lbl">Bf=2200</span></div>
+          <div class="g2">
+            <div class="f"><label><span>底板总宽 Bf</span><span class="val" id="v-bf">2200 mm</span></label><input id="in-bf" type="range" min="1200" max="3200" step="100" value="2200"></div>
+            <div class="f"><label><span>单跨净长 Ln</span><span class="val" id="v-ln">4800 mm</span></label><input id="in-ln" type="range" min="3600" max="6600" step="200" value="4800"></div>
+            <div class="f"><label><span>底板厚 h1</span><span class="val" id="v-h1">300 mm</span></label><input id="in-h1" type="range" min="200" max="500" step="50" value="300"></div>
+            <div class="f"><label><span>基础梁宽 b</span><span class="val" id="v-b">400 mm</span></label><input id="in-b" type="range" min="300" max="700" step="50" value="400"></div>
+            <div class="f"><label><span>基础梁高 h</span><span class="val" id="v-h">700 mm</span></label><input id="in-h" type="range" min="500" max="1100" step="50" value="700"></div>
+            <div class="f"><label><span>外伸长度 a</span><span class="val" id="v-a">800 mm</span></label><input id="in-a" type="range" min="400" max="1500" step="100" value="800"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>纵筋与底板配筋</span><span class="tnum" id="bar-lbl">c=40 mm</span></div>
+          <div class="g2">
+            <div class="f"><label><span>JL 纵筋直径 dL</span></label><select id="in-dl"><option value="20">C20 (HRB400)</option><option value="22">C22 (HRB400)</option><option value="25" selected>C25 (HRB400)</option><option value="28">C28 (HRB400)</option></select></div>
+            <div class="f"><label><span>底板受力筋 dB</span></label><select id="in-db"><option value="12">C12 (HRB400)</option><option value="14" selected>C14 (HRB400)</option><option value="16">C16 (HRB400)</option></select></div>
+            <div class="f"><label><span>底板间距 sB</span></label><select id="in-sb"><option value="120">@120</option><option value="150" selected>@150</option><option value="180">@180</option><option value="200">@200</option></select></div>
+            <div class="f"><label><span>保护层厚度 c</span><span class="val" id="v-c">40 mm</span></label><input id="in-c" type="range" min="35" max="50" step="5" value="40"></div>
+          </div>
+          <div class="note-box">
+            <strong>“倒楼盖”记忆口诀：</strong>基础梁承受<strong>地基向上净反力</strong>，弯矩方向与普通框架梁 KL 完全相反！<br>
+            • <strong>KL（普通梁）：</strong>上部支座受拉、下部跨中受拉。<br>
+            • <strong>JL（基础梁）：</strong><strong>B（底部）在柱支座受拉</strong>（原位标注在下部），<strong>T（顶部）在跨中受拉</strong>，附加吊筋呈<strong>反扣“⋀”形</strong>！
+          </div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>对比维度</th><th>普通框架梁 KL</th><th>基础梁 JL (22G101-3)</th></tr></thead>
+          <tbody>
+            <tr><td>主要荷载方向</td><td>楼面竖向荷载向下 ↓</td><td>地基净反力向上 ↑</td></tr>
+            <tr><td>支座受拉区(原位标注)</td><td>梁<strong>上部</strong>（负弯矩）</td><td style="color:var(--accent)"><strong>梁下部 B</strong>（正反置）</td></tr>
+            <tr><td>跨中受拉区</td><td>梁<strong>下部</strong></td><td style="color:var(--accent)"><strong>梁上部 T</strong></td></tr>
+            <tr><td>主次梁交接吊筋</td><td>正“⋁”形吊筋</td><td><strong>反扣“⋀”形吊筋</strong></td></tr>
+            <tr><td>条基底板代号</td><td>—</td><td><code>TJBj</code>(阶) / <code>TJBz</code>(坡,原16G <code>TJBp</code>)</td></tr>
+          </tbody>
+        </table>
+        <div class="formula-box">
+          <strong>📌 条基构造与算量要点：</strong><br>
+          • <strong>有外伸 vs 无外伸封边：</strong><br>
+          &nbsp;&nbsp;<code>JLxx(2)</code> 无外伸：端部纵筋伸至柱外侧弯折 <strong>12d</strong>（或 ≥la）。<br>
+          &nbsp;&nbsp;<code>JLxx(2A/2B)</code> 有外伸：伸至外伸端边缘弯折 <strong>12d</strong>（不计入跨数）。<br>
+          • <strong>条基底板缩尺：</strong>翼缘总宽 <code>Bf ≥ 2500mm</code> 时，除端部第一根及交接部位外，受力筋长度可减短至 <code>0.9×Bf</code> 交错布置（非对称偏心边缘 &lt;1250mm 时不减短）。<br>
+          • <strong>分布筋扣减：</strong>基础底板分布钢筋在基础梁（或圈梁）宽度范围内<strong>不设置</strong>，两端与受力筋交接搭接长度 <strong>150mm</strong>。<br>
+          • <strong>JL 箍筋注写：</strong><code>10A16@150/250(4)</code> 表示两端各 10 道 @150，其余 @250。
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const PRESETS = {
+  ext:   { mode:'step',  ext:'yes', bf:2200, ln:4800, h1:300, b:400, h:700, a:800, dl:25, db:14, sb:150, c:40 },
+  noext: { mode:'step',  ext:'no',  bf:2000, ln:4800, h1:300, b:400, h:700, a:0,   dl:25, db:14, sb:150, c:40 },
+  slope: { mode:'slope', ext:'yes', bf:2800, ln:5200, h1:300, b:450, h:750, a:900, dl:25, db:16, sb:150, c:40 },
+  plate: { mode:'plate', ext:'no',  bf:1800, ln:4800, h1:300, b:300, h:300, a:0,   dl:20, db:14, sb:150, c:40 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 梁板式条形基础的基础梁 JL 按“倒楼盖”原理受力，其柱支座处（原位标注）的主要受拉纵筋位于梁的？', o:['顶部 T','底部 B','两侧 G','仅配箍筋'], a:1, e:'地基向上反力使基础梁弯矩与普通楼层梁 KL 相反：支座下部 B 受拉（故原位标注在梁下部），跨中顶部 T 受拉。', pre:'ext' },
+  { id:'q2', s:'2. 基础梁编号“JL1(2A)”中的字母“A”表示什么含义？', o:['A级混凝土','抗震等级一级','一端有外伸','两端有外伸'], a:2, e:'(2) 表示两跨无外伸；(2A) 表示两跨一端有外伸；(2B) 表示两跨两端均有外伸，外伸段不计入跨数。', pre:'ext' },
+  { id:'q3', s:'3. 梁板式条形基础中，条基底板分布钢筋在基础梁宽度范围内如何设置？', o:['按正常间距满布','加密一倍','不设置，梁边处搭接150mm','改为纵筋替代'], a:2, e:'22G101-3 规定（见教材 p.77）：条基设有基础梁或基础圈梁时，底板分布筋在梁宽范围内不设置；交接网状处构造搭接 150mm。', pre:'slope' },
+  { id:'q4', s:'4. 基础梁底部无外伸端（如 JL2(2)）的纵筋伸至端支座柱外侧保护层内后，通常应做多少倍直径的封边弯折？', o:['5d','10d','12d','15d'], a:2, e:'无外伸端基础梁纵筋伸至端部支座外侧纵筋内侧后弯折 12d 封边锚固。', pre:'noext' }
+];
+
+const S = {
+  theme: (()=>{try{return localStorage.getItem('pf_c2_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'ext', p:{...PRESETS.ext}, pure:false,
+  cam:{yaw:-0.52,pitch:0.42,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const kgm = d => 0.00617 * d * d;
+
+function calc(p) {
+  const colW = 450, extLen = p.ext === 'yes' ? Math.max(400, p.a) : 0;
+  const totalL = p.ln + colW + (p.ext === 'yes' ? extLen * 2 : colW); // 2-edge symmetric 1-span demo segment
+  const bend = 12 * p.dl;
+  const isPlate = p.mode === 'plate';
+  const beamBarLen = totalL - 2 * p.c + 2 * bend;
+  const nB = isPlate ? 0 : 4, nT = isPlate ? 0 : 6;
+  const nExtra = isPlate ? 0 : 4;
+  const extraLen = Math.round(p.ln / 3) * 2 + colW;
+
+  const allowShrink = p.bf >= 2500;
+  const start = Math.min(75, p.sb / 2);
+  const nTrans = Math.floor((totalL - 2 * start) / p.sb) + 1;
+  const transFullN = allowShrink ? 2 : nTrans;
+  const transShortN = allowShrink ? Math.max(0, nTrans - 2) : 0;
+  const transFullLen = p.bf - 2 * p.c;
+  const transShortLen = Math.round(0.9 * p.bf);
+
+  // Distribution bars: skipped inside beam width (when JL present)
+  const flangeSide = isPlate ? p.bf / 2 : (p.bf - p.b) / 2;
+  const nDistPerSide = Math.max(2, Math.floor((flangeSide - 50) / 250) + 1);
+  const nDist = isPlate ? Math.floor((p.bf - 2 * 50) / 250) + 1 : nDistPerSide * 2;
+  const distLen = totalL - 2 * p.c;
+
+  // Stirrups (only when JL present)
+  const nStir = isPlate ? 0 : Math.floor((totalL - 100) / 150) + 1;
+  const stirLen = isPlate ? 0 : 2 * ((p.b - 2 * p.c) + (p.h - 2 * p.c)) + 2 * 100;
+
+  const bM = (nB * beamBarLen) / 1000, tM = (nT * beamBarLen) / 1000, exM = (nExtra * extraLen) / 1000;
+  const stM = (nStir * stirLen) / 1000;
+  const trFM = (transFullN * transFullLen) / 1000, trSM = (transShortN * transShortLen) / 1000;
+  const dsM = (nDist * distLen) / 1000;
+  const totWt = (bM + tM + exM) * kgm(p.dl) + stM * kgm(10) + (trFM + trSM) * kgm(p.db) + dsM * kgm(8);
+  const baseTrWt = (nTrans * transFullLen / 1000) * kgm(p.db);
+  const saveWt = Math.max(0, baseTrWt - (trFM + trSM) * kgm(p.db));
+  return {
+    colW, extLen, totalL, bend, isPlate, beamBarLen, nB, nT, nExtra, extraLen,
+    nStir, stirLen, allowShrink, nTrans, transFullN, transShortN, transFullLen, transShortLen,
+    nDist, distLen, bM, tM, exM, stM, trFM, trSM, dsM, totWt, saveWt
+  };
+}
+
+function draw2D() {
+  const svg = document.getElementById('svg-2d'); svg.innerHTML = '';
+  const p = S.p, k = calc(p), dark = S.theme === 'dark';
+  const ink = dark ? '#E2E8F0' : '#0F172A', sub = dark ? '#94A3B8' : '#475569';
+  const concFill = dark ? '#1E293B' : '#E2E8F0', concTop = dark ? '#273549' : '#CBD5E1';
+  const cardBg = dark ? '#131F36' : '#F8FAFC';
+
+  // Top: Inverted beam elevation (倒楼盖立面)
+  svg.appendChild(se('text',{x:220,y:22,'text-anchor':'middle',fill:ink,'font-size':12.5,'font-weight':800}, k.isPlate ? '无梁板式条基纵剖面（剪力墙/砌体下）' : '基础梁 JL “倒楼盖”立面图（红=支座底拉 / 蓝=跨中顶拉）'));
+
+  const exPx = p.ext === 'yes' ? 56 : 0;
+  const xStart = 76 - exPx * 0.45, xCol1 = 76 + (p.ext === 'yes' ? 40 : 0), spanPx = 220;
+  const xCol2 = xCol1 + spanPx, xEnd = xCol2 + 32 + (p.ext === 'yes' ? 40 : 0);
+  const yBot = 165, beamH = k.isPlate ? 28 : 68, yTop = yBot - beamH;
+
+  // Soil upward arrows
+  for (let x = xStart + 10; x < xEnd - 4; x += 28) {
+    svg.appendChild(se('line',{x1:x,y1:yBot+26,x2:x,y2:yBot+7,stroke:'#D97706','stroke-width':1.5}));
+    svg.appendChild(se('polygon',{points:`${x},${yBot+4} ${x-4},${yBot+11} ${x+4},${yBot+11}`,fill:'#D97706'}));
+  }
+  svg.appendChild(se('text',{x:(xStart+xEnd)/2,y:yBot+40,'text-anchor':'middle',fill:'#B45309','font-size':10.5,'font-weight':800},'↑ ↑ 地基向上净反力（弯矩方向与普通框架梁 KL 相反！） ↑ ↑'));
+
+  // Beam & columns
+  svg.appendChild(se('rect',{x:xStart,y:yTop,width:xEnd-xStart,height:beamH,fill:concFill,stroke:ink,'stroke-width':2}));
+  svg.appendChild(se('rect',{x:xCol1,y:yTop-34,width:30,height:34,fill:concTop,stroke:ink,'stroke-width':1.8}));
+  svg.appendChild(se('rect',{x:xCol2,y:yTop-34,width:30,height:34,fill:concTop,stroke:ink,'stroke-width':1.8}));
+  // Downward column load arrows
+  [xCol1+15, xCol2+15].forEach(cx => {
+    svg.appendChild(se('line',{x1:cx,y1:yTop-52,x2:cx,y2:yTop-38,stroke:'#DC2626','stroke-width':2.2}));
+    svg.appendChild(se('polygon',{points:`${cx},${yTop-34} ${cx-4},${yTop-41} ${cx+4},${yTop-41}`,fill:'#DC2626'}));
+  });
+
+  if (!k.isPlate) {
+    // B bottom continuous bar with 12d hooks
+    svg.appendChild(se('path',{d:`M${xStart+8},${yBot-22} L${xStart+8},${yBot-8} L${xEnd-8},${yBot-8} L${xEnd-8},${yBot-22}`,fill:'none',stroke:'#DC2626','stroke-width':2.8}));
+    // T top continuous bar
+    svg.appendChild(se('path',{d:`M${xStart+8},${yTop+22} L${xStart+8},${yTop+8} L${xEnd-8},${yTop+8} L${xEnd-8},${yTop+22}`,fill:'none',stroke:'#2563EB','stroke-width':2.6}));
+    // Bottom support extra bar (Ln/3)
+    svg.appendChild(se('line',{x1:xCol1-12,y1:yBot-16,x2:xCol1+spanPx*0.33+18,y2:yBot-16,stroke:'#DC2626','stroke-width':2,'stroke-dasharray':'6,3'}));
+    svg.appendChild(se('line',{x1:xCol2-spanPx*0.33+12,y1:yBot-16,x2:xCol2+30+12,y2:yBot-16,stroke:'#DC2626','stroke-width':2,'stroke-dasharray':'6,3'}));
+    // Inverted stirrups
+    for (let x = xStart + 18; x < xEnd - 10; x += (x < xCol1 + 75 || x > xCol2 - 45) ? 11 : 20) {
+      svg.appendChild(se('line',{x1:x,y1:yTop+8,x2:x,y2:yBot-8,stroke:'#059669','stroke-width':1.1}));
+    }
+    // Labels
+    svg.appendChild(se('text',{x:xCol1+spanPx/2,y:yTop-8,'text-anchor':'middle',fill:'#2563EB','font-size':10,'font-weight':800},`跨中上部受拉 T: 6C${p.dl}`));
+    svg.appendChild(se('text',{x:xCol1+45,y:yBot-24,'text-anchor':'start',fill:'#DC2626','font-size':9.8,'font-weight':800},`支座下部原位附加筋`));
+    svg.appendChild(se('text',{x:xStart+12,y:yBot-28,fill:'#B45309','font-size':9.5,'font-weight':800},p.ext==='yes'?'外伸端12d封边':'无外伸12d弯折'));
+    // Inverted hanger bar symbol at midspan
+    const mx = xCol1 + spanPx * 0.55;
+    svg.appendChild(se('path',{d:`M${mx-16},${yBot-10} L${mx-8},${yTop+10} L${mx+8},${yTop+10} L${mx+16},${yBot-10}`,fill:'none',stroke:'#7C3AED','stroke-width':2}));
+    svg.appendChild(se('text',{x:mx,y:yTop+38,'text-anchor':'middle',fill:'#7C3AED','font-size':9.5,'font-weight':800},'反扣吊筋'));
+  } else {
+    svg.appendChild(se('line',{x1:xStart+8,y1:yBot-8,x2:xEnd-8,y2:yBot-8,stroke:'#0284C7','stroke-width':2.4}));
+    svg.appendChild(se('text',{x:(xStart+xEnd)/2,y:yTop-8,'text-anchor':'middle',fill:sub,'font-size':10.5,'font-weight':700},'无基础梁，由墙体直接传力至条基底板'));
+  }
+
+  // Right top: KL vs JL mini contrast card
+  svg.appendChild(se('rect',{x:452,y:34,width:232,height:152,rx:10,fill:cardBg,stroke:'#B45309','stroke-width':1.4}));
+  svg.appendChild(se('text',{x:568,y:54,'text-anchor':'middle',fill:'#B45309','font-size':11.5,'font-weight':800},'对比：普通 KL vs 基础梁 JL'));
+  // Mini KL diagram
+  svg.appendChild(se('text',{x:466,y:76,fill:sub,'font-size':10.5,'font-weight':800},'KL (荷载向下↓)'));
+  svg.appendChild(se('path',{d:'M466,86 Q568,110 670,86',fill:'none',stroke:'#2563EB','stroke-width':2}));
+  svg.appendChild(se('text',{x:568,y:108,'text-anchor':'middle',fill:'#2563EB','font-size':9.5,'font-weight':700},'跨中下弯(底拉) / 支座顶拉'));
+  // Mini JL diagram
+  svg.appendChild(se('line',{x1:466,y1:119,x2:670,y2:119,stroke:sub,'stroke-width':0.9,'stroke-dasharray':'3,3'}));
+  svg.appendChild(se('text',{x:466,y:137,fill:'#DC2626','font-size':10.5,'font-weight':800},'JL (反力向上↑)'));
+  svg.appendChild(se('path',{d:'M466,162 Q568,136 670,162',fill:'none',stroke:'#DC2626','stroke-width':2.4}));
+  svg.appendChild(se('text',{x:568,y:176,'text-anchor':'middle',fill:'#DC2626','font-size':9.5,'font-weight':700},'跨中上拱(顶拉) / 支座底拉'));
+
+  // Bottom: Strip footing cross-section (TJBj / TJBz)
+  const csX = 215, csY = 352, fSc = Math.min(310 / p.bf, 0.125);
+  const fW = p.bf * fSc, bW = p.b * fSc, h1Px = p.h1 * 0.12, hBPx = k.isPlate ? h1Px : p.h * 0.115;
+  svg.appendChild(se('text',{x:csX,y:236,'text-anchor':'middle',fill:ink,'font-size':12.5,'font-weight':800},`横断面详图（${k.isPlate?'无梁板式 TJBj':(p.mode==='slope'?'坡形条基 TJBz':'阶形条基 TJBj')} · Bf=${p.bf}mm）`));
+
+  let poly = '';
+  if (k.isPlate) {
+    poly = `${csX-fW/2},${csY} ${csX+fW/2},${csY} ${csX+fW/2},${csY-h1Px} ${csX-fW/2},${csY-h1Px}`;
+  } else if (p.mode === 'slope') {
+    poly = `${csX-fW/2},${csY} ${csX+fW/2},${csY} ${csX+fW/2},${csY-h1Px*0.65} ${csX+bW/2+10},${csY-h1Px*1.3} ${csX+bW/2},${csY-hBPx} ${csX-bW/2},${csY-hBPx} ${csX-bW/2-10},${csY-h1Px*1.3} ${csX-fW/2},${csY-h1Px*0.65}`;
+  } else {
+    poly = `${csX-fW/2},${csY} ${csX+fW/2},${csY} ${csX+fW/2},${csY-h1Px} ${csX+bW/2},${csY-h1Px} ${csX+bW/2},${csY-hBPx} ${csX-bW/2},${csY-hBPx} ${csX-bW/2},${csY-h1Px} ${csX-fW/2},${csY-h1Px}`;
+  }
+  svg.appendChild(se('polygon',{points:poly,fill:concFill,stroke:ink,'stroke-width':2}));
+  // Transverse main bar (orange if 0.9L shrink active)
+  svg.appendChild(se('line',{x1:csX-fW/2+6,y1:csY-6,x2:csX+fW/2-6,y2:csY-6,stroke:k.allowShrink?'#D97706':'#0284C7','stroke-width':3}));
+  // Distribution dots (skip inside beam width if beam present!)
+  const nShow = 10;
+  for (let i = 0; i <= nShow; i++) {
+    const x = csX - fW/2 + 12 + i * (fW - 24) / nShow;
+    if (!k.isPlate && Math.abs(x - csX) < bW / 2) continue; // SKIP inside JL width!
+    svg.appendChild(se('circle',{cx:x,cy:csY-11,r:2.6,fill:'#059669'}));
+  }
+  if (!k.isPlate) {
+    svg.appendChild(se('rect',{x:csX-bW/2+5,y:csY-hBPx+6,width:bW-10,height:hBPx-14,fill:'none',stroke:'#059669','stroke-width':1.8}));
+    svg.appendChild(se('text',{x:csX,y:csY-hBPx-6,'text-anchor':'middle',fill:ink,'font-size':10,'font-weight':800},`JL ${p.b}×${p.h}`));
+  }
+  svg.appendChild(se('text',{x:csX,y:csY+20,'text-anchor':'middle',fill:k.allowShrink?'#D97706':ink,'font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`Bf=${p.bf}mm ${k.allowShrink?'(≥2500已触发0.9L缩尺)':'(全长 Bf-2c)'}`));
+  svg.appendChild(se('text',{x:csX,y:csY+37,'text-anchor':'middle',fill:'#059669','font-size':10,'font-weight':700},'绿点=底板分布筋（梁宽范围内不设置，搭接150mm）'));
+
+  // Bottom right summary box
+  const m = v => S.mask ? '???' : v;
+  svg.appendChild(se('rect',{x:452,y:212,width:232,height:178,rx:10,fill:cardBg,stroke:sub,'stroke-width':1.2}));
+  svg.appendChild(se('text',{x:466,y:236,fill:ink,'font-size':12,'font-weight':800},'本段集中注写摘要'));
+  const lines = [
+    [k.isPlate?`TJBj1  h1=${p.h1}`:`JL1(${p.ext==='yes'?'1A':'1'})  ${p.b}×${p.h}`, '#B45309'],
+    [k.isPlate?'无基础梁 (板式条基)':`10A16@150/250(4)`, '#059669'],
+    [k.isPlate?`—`:`B:4C${p.dl}; T:6C${p.dl}`, '#2563EB'],
+    [`底板: B C${p.db}@${p.sb}/A8@250`, '#0284C7'],
+    [`翼缘: ${m(k.allowShrink?'0.9Bf交错缩尺':'全长Bf-2c')}`, '#D97706'],
+    [`总重: ${m(k.totWt.toFixed(1)+' kg')}`, ink]
+  ];
+  lines.forEach(([t,c],i)=>svg.appendChild(se('text',{x:466,y:262+i*21,fill:c,'font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},t)));
+}
+
+function draw3D() {
+  const cv = document.getElementById('c3d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), rc = cv.getBoundingClientRect();
+  if (rc.width < 10) return;
+  cv.width = Math.round(rc.width * dpr); cv.height = Math.round(rc.height * dpr);
+  const ctx = cv.getContext('2d'); ctx.save(); ctx.scale(dpr, dpr);
+  const W = rc.width, H = rc.height, dark = S.theme === 'dark', p = S.p, k = calc(p);
+  ctx.fillStyle = dark ? '#0B1220' : '#F4F7FC'; ctx.fillRect(0, 0, W, H);
+  const cyaw = Math.cos(S.cam.yaw), syaw = Math.sin(S.cam.yaw), cp = Math.cos(S.cam.pitch), sp = Math.sin(S.cam.pitch);
+  const proj = (x,y,z) => {
+    const yy=-y, x1=x*cyaw+z*syaw, z1=-x*syaw+z*cyaw, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp;
+    const s=(780/(780+z2+280))*S.cam.zoom; return {x:W/2+x1*s,y:H/2+24+y2*s};
+  };
+  const line = (a,b,col,lw) => { const p1=proj(...a),p2=proj(...b); ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); };
+  const box = (x0,y0,z0,x1,y1,z1,fill,stroke) => {
+    [[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],
+     [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],[[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],
+     [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]]].forEach(f=>{
+      const q=f.map(a=>proj(...a)); ctx.beginPath(); q.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y)); ctx.closePath();
+      ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke();
+    });
+  };
+  const L = 190, fz = p.bf * 0.042, bz = p.b * 0.042, h1 = 22, hB = k.isPlate ? 22 : 66, yB = -45;
+  if (!S.pure) {
+    const cf = dark ? 'rgba(245,158,11,0.12)' : 'rgba(180,83,9,0.09)';
+    const cs = dark ? 'rgba(251,191,36,0.4)' : 'rgba(120,53,15,0.42)';
+    box(-L, yB, -fz, L, yB + h1, fz, cf, cs);
+    if (!k.isPlate) {
+      box(-L, yB + h1, -bz, L, yB + hB, bz, cf, cs);
+      const colX = p.ext === 'yes' ? 120 : 165;
+      box(-colX-16, yB+hB, -16, -colX+16, yB+hB+50, 16, 'rgba(148,163,184,0.2)', cs);
+      box(colX-16, yB+hB, -16, colX+16, yB+hB+50, 16, 'rgba(148,163,184,0.2)', cs);
+    }
+  }
+  // Transverse strip footing bars
+  for (let i = 0; i <= 16; i++) {
+    const x = -L + 10 + i * (2 * L - 20) / 16;
+    const isEdge = i === 0 || i === 16;
+    let z1 = -fz + 5, z2 = fz - 5, col = '#0284C7';
+    if (k.allowShrink && !isEdge) {
+      const sh = 0.9 * (2 * fz); z1 = i % 2 === 1 ? -fz : fz - sh; z2 = z1 + sh; col = '#F59E0B';
+    }
+    line([x, yB + 6, z1], [x, yB + 6, z2], col, isEdge ? 2.6 : 1.9);
+  }
+  // Distribution bars (skip inside beam)
+  [-fz+12, -fz*0.58, fz*0.58, fz-12].forEach(z => line([-L+8, yB+9, z], [L-8, yB+9, z], '#059669', 1.6));
+  if (!k.isPlate) {
+    // JL bottom B bars + 12d hooks
+    [-bz+6, bz-6].forEach(z => {
+      line([-L+8, yB+13, z], [L-8, yB+13, z], '#DC2626', 2.8);
+      line([-L+8, yB+13, z], [-L+8, yB+30, z], '#DC2626', 2.4);
+      line([L-8, yB+13, z], [L-8, yB+30, z], '#DC2626', 2.4);
+    });
+    // JL top T bars
+    [-bz+6, bz-6].forEach(z => line([-L+8, yB+hB-7, z], [L-8, yB+hB-7, z], '#2563EB', 2.6));
+    // Stirrups
+    for (let x = -L + 18; x <= L - 18; x += 22) {
+      line([x, yB+12, -bz+5], [x, yB+12, bz-5], '#059669', 1.3);
+      line([x, yB+12, bz-5], [x, yB+hB-6, bz-5], '#059669', 1.3);
+      line([x, yB+hB-6, bz-5], [x, yB+hB-6, -bz+5], '#059669', 1.3);
+      line([x, yB+hB-6, -bz+5], [x, yB+12, -bz+5], '#059669', 1.3);
+    }
+  }
+  ctx.restore();
+}
+
+function render() {
+  const p = S.p, k = calc(p);
+  document.getElementById('in-bf').value = p.bf; document.getElementById('v-bf').textContent = `${p.bf} mm`;
+  document.getElementById('in-ln').value = p.ln; document.getElementById('v-ln').textContent = `${p.ln} mm`;
+  document.getElementById('in-h1').value = p.h1; document.getElementById('v-h1').textContent = `${p.h1} mm`;
+  document.getElementById('in-b').value = p.b; document.getElementById('v-b').textContent = `${p.b} mm`;
+  document.getElementById('in-h').value = p.h; document.getElementById('v-h').textContent = `${p.h} mm`;
+  document.getElementById('in-a').value = p.a; document.getElementById('v-a').textContent = `${p.a} mm`;
+  document.getElementById('in-dl').value = String(p.dl);
+  document.getElementById('in-db').value = String(p.db);
+  document.getElementById('in-sb').value = String(p.sb);
+  document.getElementById('in-c').value = p.c; document.getElementById('v-c').textContent = `${p.c} mm`;
+  document.getElementById('dim-lbl').textContent = `Bf=${p.bf}`;
+  document.getElementById('code-badge').textContent = k.isPlate ? 'TJBj1' : `JL1(${p.ext==='yes'?'1A':'1'})+${p.mode==='slope'?'TJBz':'TJBj'}`;
+  document.getElementById('bar-lbl').textContent = `c=${p.c} mm`;
+  document.querySelectorAll('[data-pre]').forEach(b => b.classList.toggle('active', b.dataset.pre === S.pre));
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === p.mode));
+  document.querySelectorAll('[data-ext]').forEach(b => b.classList.toggle('active', b.dataset.ext === p.ext));
+  document.getElementById('btn-mask').classList.toggle('mask-on', S.mask);
+
+  document.getElementById('top-badges').innerHTML = `<span class="badge b-info tnum">${k.isPlate?'无梁板式条基':'倒楼盖 JL'}</span>` +
+    (k.allowShrink ? `<span class="badge b-warn">翼缘≥2500 已缩尺0.9</span>` : `<span class="badge b-ok">翼缘全长 Bf-2c</span>`);
+
+  const mv = s => S.mask ? '<span class="curtain">点击揭晓</span>' : s;
+  document.getElementById('kpi-strip').innerHTML = `
+    <div class="kpi"><div class="kl">12d 弯折长度</div><div class="kv">${mv(k.isPlate?'—':k.bend+' mm')}</div></div>
+    <div class="kpi"><div class="kl">底板受力筋根数</div><div class="kv">${mv(k.nTrans+' 根')}</div></div>
+    <div class="kpi hl"><div class="kl">本段总重</div><div class="kv">${mv(k.totWt.toFixed(1)+' kg')}</div></div>
+    <div class="kpi ok"><div class="kl">缩尺省钢量</div><div class="kv">${mv(k.saveWt.toFixed(1)+' kg')}</div></div>`;
+
+  document.getElementById('readout-strip').innerHTML = `<strong>构造要点：</strong><span class="fp">${p.ext==='yes'?'有外伸端':'无外伸(12d封边)'}</span><span class="fp">${k.isPlate?'无梁分布筋满布':'分布筋扣减梁宽 b='+p.b}</span><span class="fp">总长 L=${k.totalL}mm</span>`;
+
+  const cell = v => S.mask ? '?' : v;
+  let rows = '';
+  if (!k.isPlate) {
+    rows += `<tr><td class="hl">JL 底部贯通筋 (B)</td><td class="mono">C${p.dl}</td><td class="mono">${k.nB}</td><td class="mono">${cell(k.beamBarLen)}</td><td class="mono">${cell(k.bM.toFixed(2))}</td><td class="mono">${cell((k.bM*kgm(p.dl)).toFixed(2))}</td></tr>`;
+    rows += `<tr><td class="hl">JL 顶部贯通筋 (T)</td><td class="mono">C${p.dl}</td><td class="mono">${k.nT}</td><td class="mono">${cell(k.beamBarLen)}</td><td class="mono">${cell(k.tM.toFixed(2))}</td><td class="mono">${cell((k.tM*kgm(p.dl)).toFixed(2))}</td></tr>`;
+    rows += `<tr><td>支座下部附加筋 (Ln/3)</td><td class="mono">C${p.dl}</td><td class="mono">${k.nExtra}</td><td class="mono">${cell(k.extraLen)}</td><td class="mono">${cell(k.exM.toFixed(2))}</td><td class="mono">${cell((k.exM*kgm(p.dl)).toFixed(2))}</td></tr>`;
+    rows += `<tr><td>基础梁箍筋 (@150均值)</td><td class="mono">A10</td><td class="mono">${cell(k.nStir)}</td><td class="mono">${cell(k.stirLen)}</td><td class="mono">${cell(k.stM.toFixed(2))}</td><td class="mono">${cell((k.stM*kgm(10)).toFixed(2))}</td></tr>`;
+  }
+  rows += `<tr><td>底板受力筋(全长Bf-2c)</td><td class="mono">C${p.db}</td><td class="mono">${cell(k.transFullN)}</td><td class="mono">${cell(k.transFullLen)}</td><td class="mono">${cell(k.trFM.toFixed(2))}</td><td class="mono">${cell((k.trFM*kgm(p.db)).toFixed(2))}</td></tr>`;
+  if (k.transShortN > 0) rows += `<tr><td class="hl">底板受力筋(0.9Bf缩尺)</td><td class="mono">C${p.db}</td><td class="mono">${cell(k.transShortN)}</td><td class="mono">${cell(k.transShortLen)}</td><td class="mono">${cell(k.trSM.toFixed(2))}</td><td class="mono">${cell((k.trSM*kgm(p.db)).toFixed(2))}</td></tr>`;
+  rows += `<tr><td>底板分布筋(@250,扣梁宽)</td><td class="mono">A8</td><td class="mono">${cell(k.nDist)}</td><td class="mono">${cell(k.distLen)}</td><td class="mono">${cell(k.dsM.toFixed(2))}</td><td class="mono">${cell((k.dsM*kgm(8)).toFixed(2))}</td></tr>`;
+  rows += `<tr class="sum"><td colspan="5">本段条形基础钢筋总重</td><td class="mono">${cell(k.totWt.toFixed(2))} kg</td></tr>`;
+  document.getElementById('sched-tbl').innerHTML = `<thead><tr><th>钢筋分项</th><th>规格</th><th>根数</th><th>单根长(mm)</th><th>总长(m)</th><th>重量(kg)</th></tr></thead><tbody>${rows}</tbody>`;
+
+  let ok = 0; QUIZ.forEach(q => { if (S.qans[q.id] === q.a) ok++; });
+  document.getElementById('qscore').textContent = `${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML = QUIZ.map(q => {
+    const ch = S.qans[q.id], d = ch !== undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { S.qans[b.dataset.q] = Number(b.dataset.i); render(); }));
+  document.querySelectorAll('[data-ql]').forEach(b => b.addEventListener('click', () => { S.pre = b.dataset.ql; S.p = {...PRESETS[b.dataset.ql]}; S.mask = false; render(); }));
+
+  draw2D(); if (S.view === '3d') draw3D();
+}
+
+function init() {
+  document.documentElement.setAttribute('data-theme', S.theme);
+  document.getElementById('btn-theme').textContent = S.theme === 'dark' ? '☀ 浅色' : '🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    S.theme = S.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('pf_c2_theme', S.theme); } catch {}
+    document.documentElement.setAttribute('data-theme', S.theme);
+    document.getElementById('btn-theme').textContent = S.theme === 'dark' ? '☀ 浅色' : '🌙 深色';
+    render();
+  });
+  document.getElementById('btn-mask').addEventListener('click', () => { S.mask = !S.mask; render(); });
+  document.getElementById('btn-proj').addEventListener('click', () => { S.proj = !S.proj; document.body.classList.toggle('proj-mode', S.proj); document.getElementById('btn-proj').classList.toggle('active', S.proj); });
+  document.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => { S.pre = b.dataset.pre; S.p = {...PRESETS[b.dataset.pre]}; render(); }));
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { S.pre = null; S.p.mode = b.dataset.mode; render(); }));
+  document.querySelectorAll('[data-ext]').forEach(b => b.addEventListener('click', () => { S.pre = null; S.p.ext = b.dataset.ext; render(); }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    S.view = b.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === S.view));
+    document.getElementById('v-2d').classList.toggle('hidden', S.view !== '2d');
+    document.getElementById('v-3d').classList.toggle('hidden', S.view !== '3d');
+    if (S.view === '3d') draw3D();
+  }));
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.tp').forEach(x => x.classList.toggle('active', x.id === `tp-${b.dataset.tab}`));
+  }));
+  const bind = (id, k) => document.getElementById(id).addEventListener('input', e => { S.pre = null; S.p[k] = Number(e.target.value); render(); });
+  bind('in-bf','bf'); bind('in-ln','ln'); bind('in-h1','h1'); bind('in-b','b'); bind('in-h','h'); bind('in-a','a'); bind('in-dl','dl'); bind('in-db','db'); bind('in-sb','sb'); bind('in-c','c');
+  document.getElementById('chk-pure').addEventListener('change', e => { S.pure = e.target.checked; draw3D(); });
+  document.getElementById('cam-rst').addEventListener('click', () => { S.cam = {yaw:-0.52,pitch:0.42,zoom:1}; draw3D(); });
+  const cv = document.getElementById('c3d'); let drag = false, lx = 0, ly = 0;
+  cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; S.cam.yaw += (e.clientX - lx) * 0.009; S.cam.pitch = clamp(S.cam.pitch + (e.clientY - ly) * 0.009, -0.3, 1.35); lx = e.clientX; ly = e.clientY; draw3D(); });
+  cv.addEventListener('pointerup', () => drag = false);
+  cv.addEventListener('wheel', e => { e.preventDefault(); S.cam.zoom = clamp(S.cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.55, 2.2); draw3D(); }, {passive:false});
+  window.addEventListener('resize', () => { if (S.view === '3d') draw3D(); });
+  render();
+}
+init();
+</script>
+</body>
+</html>

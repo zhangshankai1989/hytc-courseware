@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第3章 3.4.1a · 楼层框架梁 KL 纵筋构造与算量</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(2,132,199,.05);--accent:#0284C7;--accent-2:#2563EB;--accent-soft:rgba(2,132,199,.11);--aura-1:rgba(2,132,199,.13);--aura-2:rgba(37,99,235,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(56,189,248,.05);--accent:#38BDF8;--accent-2:#60A5FA;--accent-soft:rgba(56,189,248,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0284C7,#2563EB);display:grid;place-items:center;color:#fff;font-weight:900;font-size:12.5px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{background:#38BDF8;color:#0F172A;border-color:#38BDF8}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.8px;min-width:580px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:5px 5px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.f label{display:flex;justify-content:space-between;font-size:11.8px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="number"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:5px 7px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:11.5px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .sb.active{color:#0F172A}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.tipbox.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">3.4</div>
+    <div>
+      <h1>楼层框架梁 KL 纵筋构造与算量 <span class="pill">第3章 · 3.4.1a · 【例3-1~3-7】</span></h1>
+      <div class="sub">直锚/弯锚自动翻转 · 端/中支座负筋 · 架立筋搭接150 · 腰筋 G/N · 下部不伸入支座筋</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="ex31" type="button">① 【例3-1~3-4】KL15(3) 一级C30</button>
+    <button class="chip" data-pre="wide" type="button">② 宽柱触发直锚 (hcL=950)</button>
+    <button class="chip" data-pre="erectN" type="button">③ 带架立筋 + 抗扭腰筋 N</button>
+    <button class="chip" data-pre="noent" type="button">④ 下部不伸入支座 6C22 2(-2)/4</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 工程详图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 构件钢筋骨架</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass">3D 三跨框架梁 KL 纵筋骨架（含直/弯锚与负筋）</span>
+          <span class="glass"><label style="display:inline-flex;align-items:center;gap:4px"><input id="chk-pure" type="checkbox" style="margin:0">纯骨架</label></span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 左/右端自动翻转直弯锚</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#0284C7"></span>上部通长筋</span>
+        <span class="lg-i"><span class="lg-d" style="background:#DC2626"></span>端/中支座负筋(1/2排)</span>
+        <span class="lg-i"><span class="lg-d" style="background:#7C3AED"></span>架立筋(+150×2)</span>
+        <span class="lg-i"><span class="lg-d" style="background:#D97706"></span>腰筋 G(15d)/N(laE)</span>
+        <span class="lg-i"><span class="lg-d" style="background:#059669"></span>下部通长筋</span>
+        <span class="lg-i"><span class="lg-d" style="background:#0F766E"></span>不伸入支座(0.8Ln)</span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">KL15(3) 三跨纵筋实时算量明细表（点击「讲课遮罩」隐藏计算结果）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 参数与构造</button>
+        <button class="tb" data-tab="c" type="button">2. 22G101 规范速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>规范口径 &amp; 抗震参数</span><span class="badge b-info tnum" id="lae-lbl">laE=825</span></div>
+          <div class="seg" style="margin-bottom:8px">
+            <button class="sb active" data-std="ppt" type="button">PPT/例题口径 (laE=33d)</button>
+            <button class="sb" data-std="g22" type="button">22G101-1 (C30一二级 40d)</button>
+          </div>
+          <div class="g3">
+            <div class="f"><label><span>主筋 d (mm)</span><span class="val" id="v-d">25</span></label><input id="in-d" type="range" min="16" max="32" step="2" value="25"></div>
+            <div class="f"><label><span>保护层 c</span><span class="val" id="v-c">20</span></label><input id="in-c" type="range" min="15" max="35" step="5" value="20"></div>
+            <div class="f"><label><span>柱纵筋 dc</span><span class="val" id="v-dc">25</span></label><input id="in-dc" type="range" min="18" max="28" step="2" value="25"></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:6px">注：例3-1 采用 C30 一级抗震、HRB400 Φ25，PPT 取 <code>laE=33d=825mm</code>；22G101-1 表中一二级 <code>laE≈40d=1000mm</code>。</div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>三跨轴线跨度 &amp; 端柱宽度 (mm)</span><span class="tnum" id="sum-lbl">全跨净跨=17250</span></div>
+          <div class="g3">
+            <div class="f"><label><span>第1跨</span><span class="val" id="v-l1">7000</span></label><input id="in-l1" type="range" min="4000" max="9000" step="200" value="7000"></div>
+            <div class="f"><label><span>第2跨</span><span class="val" id="v-l2">5000</span></label><input id="in-l2" type="range" min="3600" max="8000" step="200" value="5000"></div>
+            <div class="f"><label><span>第3跨</span><span class="val" id="v-l3">6000</span></label><input id="in-l3" type="range" min="4000" max="9000" step="200" value="6000"></div>
+          </div>
+          <div class="g2" style="margin-top:8px">
+            <div class="f"><label><span>左端柱 hcL (直/弯临界!)</span><span class="val" id="v-hcl">600</span></label><input id="in-hcl" type="range" min="400" max="1100" step="50" value="600"></div>
+            <div class="f"><label><span>右端柱 hcR (直/弯临界!)</span><span class="val" id="v-hcr">900</span></label><input id="in-hcr" type="range" min="400" max="1200" step="50" value="900"></div>
+          </div>
+          <div class="g2" style="margin-top:8px">
+            <div class="f"><label><span>左端锚固判定</span><span class="badge b-warn tnum" id="anc-l">弯锚</span></label></div>
+            <div class="f"><label><span>右端锚固判定</span><span class="badge b-ok tnum" id="anc-r">直锚</span></label></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>特殊构造开关（架立 / 腰筋 / 不伸入）</span></div>
+          <div class="g2">
+            <div class="f"><label><span>架立筋（四肢箍跨中）</span></label>
+              <select id="in-erect">
+                <option value="1">配置架立筋 2C12 (搭接150)</option>
+                <option value="0">全跨通长筋（无架立筋）</option>
+              </select>
+            </div>
+            <div class="f"><label><span>侧面腰筋类型</span></label>
+              <select id="in-side">
+                <option value="G">G4C12 构造腰筋 (锚15d)</option>
+                <option value="N">N4C14 抗扭腰筋 (锚laE)</option>
+                <option value="0">不配置</option>
+              </select>
+            </div>
+          </div>
+          <div class="f" style="margin-top:8px"><label><span>下部钢筋形式</span></label>
+            <select id="in-bot">
+              <option value="all">全部通长伸入支座</option>
+              <option value="noent">6C22 2(-2)/4（上排2根不伸入支座，长0.8Ln）</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>钢筋部位</th><th>核心算量公式（22G101-1）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>端支座直锚</strong></td><td class="tnum">hc-c ≥ laE → max(laE, 0.5hc+5d)</td></tr>
+            <tr><td><strong>端支座弯锚</strong></td><td class="tnum">hc-c &lt; laE → hc-c+15d（PPT扣dc等至柱筋内侧）</td></tr>
+            <tr><td><strong>上部通长筋</strong></td><td class="tnum">全跨净跨长 + 左锚 + 右锚</td></tr>
+            <tr><td><strong>端支座负筋</strong></td><td class="tnum">一排：锚 + Ln/3；二排：锚 + Ln/4</td></tr>
+            <tr><td><strong>中间支座负筋</strong></td><td class="tnum">一排：2×max(LnL,LnR)/3 + hc；二排：2×max/4 + hc</td></tr>
+            <tr><td><strong>架立筋</strong></td><td class="tnum">Ln - 左负伸入 - 右负伸入 + 2×150</td></tr>
+            <tr><td><strong>腰筋 G / N</strong></td><td class="tnum">G：Ln + 2×15d；N：同通长（laE或弯锚）</td></tr>
+            <tr><td><strong>下部不伸入</strong></td><td class="tnum">Ln - 2×0.1Ln = 0.8Ln（各跨单算）</td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox">
+          <strong>📌 【例3-1】核对说明（p.140~142）：</strong><br>
+          • 轴线总长 = <code>7000+5000+6000 = 18000mm</code>；全跨净跨长 = <code>18000-300-450 = 17250mm</code><br>
+          • 左支座 <code>hc-c=580 &lt; 825</code> → 弯锚！PPT 细算扣柱纵筋与间距得 <code>600-20-25-25+15×25 = 905mm</code>（标准简化式 <code>hc-c+15d=955mm</code>）<br>
+          • 右支座 <code>hc-c=880 ≥ 825</code> → 直锚！<code>max(825, 450+125) = 825mm</code><br>
+          • 合计：<code>17250+905+825 = 18980mm</code>
+        </div>
+        <div class="tipbox warn">
+          <strong>🔄 22G101-1 vs 16G101-1 提示：</strong><br>
+          • 16G 与 22G 对 KL 端支座直/弯锚判据完全一致，注意 22G 更新了 C30~C60 混凝土与 HRB400/500 抗震锚固修正系数，且弯锚平直段仍需满足 <code>≥0.4labE</code>。<br>
+          • 口诀：「端看支座直弯判，中支座取大净跨；负筋三四架立百五，下筋不进扣两零一。」
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const PRESETS = {
+  ex31:   { std:'ppt', d:25, c:20, dc:25, l1:7000, l2:5000, l3:6000, hcL:600, hcR:900, hcM:600, erect:1, side:'G', bot:'all' },
+  wide:   { std:'ppt', d:25, c:20, dc:25, l1:7000, l2:5000, l3:6000, hcL:950, hcR:950, hcM:600, erect:0, side:'G', bot:'all' },
+  erectN: { std:'ppt', d:25, c:20, dc:25, l1:6600, l2:5400, l3:6000, hcL:600, hcR:800, hcM:600, erect:1, side:'N', bot:'all' },
+  noent:  { std:'g22', d:22, c:20, dc:25, l1:7000, l2:5000, l3:6000, hcL:600, hcR:900, hcM:600, erect:1, side:'G', bot:'noent' }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 【例3-1】KL15(3) 左端柱宽 hc=600，c=20，laE=825，d=25，该端上部纵筋应采用？', o:['直锚 825mm','弯锚（hc-c=580 < laE）','只伸入 0.5hc+5d','不需弯折'], a:1, e:'判据：hc-c = 600-20 = 580 < laE(825)，直锚长度不足，必须采用 90° 弯锚（PPT 细算得 905mm，简化式 hc-c+15d=955mm）。', pre:'ex31' },
+  { id:'q2', s:'2. 当 KL 端柱足够宽（hc-c ≥ laE）采取直锚时，直锚长度应取？', o:['固定 15d','min(laE, 0.5hc+5d)','max(laE, 0.5hc+5d)','固定 hc-c'], a:2, e:'满足直锚条件时必须伸过柱中心线 ≥5d 且 ≥laE，即 max(laE, 0.5hc+5d)。', pre:'wide' },
+  { id:'q3', s:'3. 中间支座上部负筋计算时，公式中的净跨 Ln 应取什么值？', o:['左跨净跨','右跨净跨','左右两跨净跨平均值','左右两跨净跨较大值'], a:3, e:'规范规定：端支座取本跨净跨；中间支座取支座左右相邻两跨净跨中的较大值 max(Ln_L, Ln_R)。', pre:'ex31' },
+  { id:'q4', s:'4. 某跨净跨 Ln=5000mm，下部含不伸入支座钢筋 2(-2)，则每根不伸入支座钢筋长度为？', o:['4000 mm','4500 mm','5000 mm','3500 mm'], a:0, e:'不伸入支座的下部纵筋距两端支座边各 0.1Ln 截断，故单根长度 = Ln - 2×0.1Ln = 0.8Ln = 4000mm。', pre:'noent' }
+];
+
+const S = {
+  theme:(()=>{try{return localStorage.getItem('pf_c2_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'ex31', p:{...PRESETS.ex31}, pure:false,
+  cam:{yaw:-0.25,pitch:0.28,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function calcKL(p){
+  const laE = (p.std==='ppt' ? 33 : 40) * p.d;
+  const ln1 = p.l1 - p.hcL/2 - p.hcM/2;
+  const ln2 = p.l2 - p.hcM/2 - p.hcM/2;
+  const ln3 = p.l3 - p.hcM/2 - p.hcR/2;
+  const totalClear = p.l1 + p.l2 + p.l3 - p.hcL/2 - p.hcR/2; // 全跨净跨长 (含中柱宽)
+  // Left anchor
+  const availL = p.hcL - p.c;
+  const isStrL = availL >= laE;
+  const ancLStd = isStrL ? Math.max(laE, Math.round(0.5*p.hcL + 5*p.d)) : Math.round(p.hcL - p.c + 15*p.d);
+  const ancLPpt = isStrL ? ancLStd : Math.round(p.hcL - p.c - p.dc - 25 + 15*p.d); // matches PPT 600-20-25-25+375=905
+  const ancL = (p.std==='ppt' && !isStrL) ? ancLPpt : ancLStd;
+  // Right anchor
+  const availR = p.hcR - p.c;
+  const isStrR = availR >= laE;
+  const ancRStd = isStrR ? Math.max(laE, Math.round(0.5*p.hcR + 5*p.d)) : Math.round(p.hcR - p.c + 15*p.d);
+  const ancRPpt = isStrR ? ancRStd : Math.round(p.hcR - p.c - p.dc - 25 + 15*p.d);
+  const ancR = (p.std==='ppt' && !isStrR) ? ancRPpt : ancRStd;
+
+  const topThrough = totalClear + ancL + ancR;
+  // End negative bars
+  const endL1 = ancL + Math.round(ln1/3), endL2 = ancL + Math.round(ln1/4);
+  const endR1 = ancR + Math.round(ln3/3), endR2 = ancR + Math.round(ln3/4);
+  // Mid negative bars (max adjacent ln)
+  const maxM1 = Math.max(ln1, ln2), maxM2 = Math.max(ln2, ln3);
+  const mid1r1 = Math.round(2*maxM1/3 + p.hcM), mid1r2 = Math.round(2*maxM1/4 + p.hcM);
+  const mid2r1 = Math.round(2*maxM2/3 + p.hcM), mid2r2 = Math.round(2*maxM2/4 + p.hcM);
+  // Erecting bar span 2 (most typical) & span 1 & 3
+  const er1 = Math.max(0, ln1 - Math.round(ln1/3) - Math.round(maxM1/3) + 300);
+  const er2 = Math.max(0, ln2 - Math.round(maxM1/3) - Math.round(maxM2/3) + 300);
+  const er3 = Math.max(0, ln3 - Math.round(maxM2/3) - Math.round(ln3/3) + 300);
+  // Side bars G / N
+  const sd = p.side==='G' ? 12 : (p.side==='N' ? 14 : 0);
+  const sideLen = p.side==='G' ? (ln1 + 2*15*sd) : (p.side==='N' ? (totalClear + (isStrL?Math.round(laE*sd/p.d):Math.round(p.hcL-p.c+15*sd)) + (isStrR?Math.round(laE*sd/p.d):Math.round(p.hcR-p.c+15*sd))) : 0);
+  // Bottom bars
+  const botThrough = topThrough;
+  const noEnt1 = Math.round(ln1*0.8), noEnt2 = Math.round(ln2*0.8), noEnt3 = Math.round(ln3*0.8);
+  return { laE, ln1, ln2, ln3, totalClear, isStrL, isStrR, availL, availR, ancL, ancR, ancLStd, ancRStd, topThrough, endL1, endL2, endR1, endR2, maxM1, maxM2, mid1r1, mid1r2, mid2r1, mid2r2, er1, er2, er3, sideLen, sd, botThrough, noEnt1, noEnt2, noEnt3 };
+}
+
+function draw2D(){
+  const svg = document.getElementById('svg-2d'); svg.innerHTML = '';
+  const p = S.p, dark = S.theme==='dark', r = calcKL(p);
+  const ink = dark?'#E2E8F0':'#0F172A', sub = dark?'#94A3B8':'#475569';
+  const concFill = dark?'#1E293B':'#E2E8F0', colFill = dark?'#0F172A':'#CBD5E1';
+
+  svg.appendChild(se('text',{x:16,y:20,fill:ink,'font-size':12,'font-weight':800},'三跨框架梁纵剖面（实时联动直锚/弯锚 · 负筋截断 · 架立筋搭接）'));
+  svg.appendChild(se('text',{x:684,y:20,'text-anchor':'end',fill:sub,'font-size':10.5,'font-weight':700},`laE = ${r.laE}mm (${p.std==='ppt'?'33d':'40d'})`));
+
+  // Proportional X layout
+  const totalAxis = p.l1 + p.l2 + p.l3;
+  const xPad = 56, drawW = 588;
+  const xsc = drawW / totalAxis;
+  const colCenters = [xPad, xPad + p.l1*xsc, xPad + (p.l1+p.l2)*xsc, xPad + drawW];
+  const colWidths = [Math.max(22, p.hcL*xsc), Math.max(18, p.hcM*xsc), Math.max(18, p.hcM*xsc), Math.max(22, p.hcR*xsc)];
+  const cols = colCenters.map((cx,i)=>({cx, w:colWidths[i], x0:cx-colWidths[i]/2, x1:cx+colWidths[i]/2}));
+
+  const by = 148, bh = 104;
+  // Grid axes
+  cols.forEach((c,i)=>{
+    svg.appendChild(se('line',{x1:c.cx,y1:44,x2:c.cx,y2:332,stroke:'#DC2626','stroke-width':0.9,'stroke-dasharray':'5,4',opacity:.5}));
+    svg.appendChild(se('circle',{cx:c.cx,cy:38,r:9,fill:dark?'#0F172A':'#fff',stroke:'#DC2626','stroke-width':1.2}));
+    svg.appendChild(se('text',{x:c.cx,y:42,'text-anchor':'middle',fill:'#DC2626','font-size':10,'font-weight':800},String(i+1)));
+  });
+
+  // Beam & columns concrete
+  svg.appendChild(se('rect',{x:cols[0].x0,y:by,width:cols[3].x1-cols[0].x0,height:bh,fill:concFill,stroke:ink,'stroke-width':1.6}));
+  cols.forEach((c,i)=>{
+    svg.appendChild(se('rect',{x:c.x0,y:by-44,width:c.w,height:bh+96,fill:colFill,stroke:ink,'stroke-width':1.5}));
+    const hcVal = i===0?p.hcL:(i===3?p.hcR:p.hcM);
+    svg.appendChild(se('text',{x:c.cx,y:by+bh+68,'text-anchor':'middle',fill:sub,'font-size':10,'font-weight':700,'font-family':'var(--font-mono)'},`hc=${hcVal}`));
+  });
+
+  // Top through bar (with auto bend vs straight anchor!)
+  const ty = by + 13;
+  const lEndX = r.isStrL ? cols[0].x0 + 6 : cols[0].x0 + 5;
+  const rEndX = r.isStrR ? cols[3].x1 - 6 : cols[3].x1 - 5;
+  if(r.isStrL){
+    svg.appendChild(se('line',{x1:lEndX,y1:ty,x2:cols[0].x1,y2:ty,stroke:'#0284C7','stroke-width':3.2}));
+    svg.appendChild(se('text',{x:cols[0].cx,y:by-50,'text-anchor':'middle',fill:'#059669','font-size':10.5,'font-weight':800},'直锚 ✓'));
+  } else {
+    svg.appendChild(se('polyline',{points:`${lEndX},${ty+34} ${lEndX},${ty} ${cols[0].x1},${ty}`,fill:'none',stroke:'#0284C7','stroke-width':3.2}));
+    svg.appendChild(se('text',{x:cols[0].cx,y:by-50,'text-anchor':'middle',fill:'#D97706','font-size':10.5,'font-weight':800},'弯锚 15d'));
+  }
+  if(r.isStrR){
+    svg.appendChild(se('line',{x1:cols[3].x0,y1:ty,x2:rEndX,y2:ty,stroke:'#0284C7','stroke-width':3.2}));
+    svg.appendChild(se('text',{x:cols[3].cx,y:by-50,'text-anchor':'middle',fill:'#059669','font-size':10.5,'font-weight':800},'直锚 ✓'));
+  } else {
+    svg.appendChild(se('polyline',{points:`${cols[3].x0},${ty} ${rEndX},${ty} ${rEndX},${ty+34}`,fill:'none',stroke:'#0284C7','stroke-width':3.2}));
+    svg.appendChild(se('text',{x:cols[3].cx,y:by-50,'text-anchor':'middle',fill:'#D97706','font-size':10.5,'font-weight':800},'弯锚 15d'));
+  }
+  // Span through-bar segment (continuous)
+  svg.appendChild(se('line',{x1:cols[0].x1,y1:ty,x2:cols[3].x0,y2:ty,stroke:'#0284C7','stroke-width':3.2}));
+
+  // Negative bars row 1 (Ln/3) & row 2 (Ln/4)
+  const w1 = (cols[1].x0 - cols[0].x1), w2 = (cols[2].x0 - cols[1].x1), w3 = (cols[3].x0 - cols[2].x1);
+  const ny1 = by + 25, ny2 = by + 37;
+  // End supports
+  svg.appendChild(se('line',{x1:cols[0].x0+8,y1:ny1,x2:cols[0].x1+w1/3,y2:ny1,stroke:'#DC2626','stroke-width':2.5}));
+  svg.appendChild(se('line',{x1:cols[0].x0+8,y1:ny2,x2:cols[0].x1+w1/4,y2:ny2,stroke:'#DC2626','stroke-width':2,'stroke-dasharray':'6,2'}));
+  svg.appendChild(se('line',{x1:cols[3].x0-w3/3,y1:ny1,x2:cols[3].x1-8,y2:ny1,stroke:'#DC2626','stroke-width':2.5}));
+  svg.appendChild(se('line',{x1:cols[3].x0-w3/4,y1:ny2,x2:cols[3].x1-8,y2:ny2,stroke:'#DC2626','stroke-width':2,'stroke-dasharray':'6,2'}));
+  // Mid supports (use max adjacent ln visually!)
+  const m1Ext = Math.max(w1,w2);
+  const m2Ext = Math.max(w2,w3);
+  svg.appendChild(se('line',{x1:Math.max(cols[0].x1+6, cols[1].x0-m1Ext/3),y1:ny1,x2:Math.min(cols[2].x0-6, cols[1].x1+m1Ext/3),y2:ny1,stroke:'#DC2626','stroke-width':2.5}));
+  svg.appendChild(se('line',{x1:Math.max(cols[0].x1+6, cols[1].x0-m1Ext/4),y1:ny2,x2:Math.min(cols[2].x0-6, cols[1].x1+m1Ext/4),y2:ny2,stroke:'#DC2626','stroke-width':2,'stroke-dasharray':'6,2'}));
+  svg.appendChild(se('line',{x1:Math.max(cols[1].x1+6, cols[2].x0-m2Ext/3),y1:ny1,x2:Math.min(cols[3].x0-6, cols[2].x1+m2Ext/3),y2:ny1,stroke:'#DC2626','stroke-width':2.5}));
+  svg.appendChild(se('line',{x1:Math.max(cols[1].x1+6, cols[2].x0-m2Ext/4),y1:ny2,x2:Math.min(cols[3].x0-6, cols[2].x1+m2Ext/4),y2:ny2,stroke:'#DC2626','stroke-width':2,'stroke-dasharray':'6,2'}));
+
+  // Erecting bar (if enabled) in spans
+  if(p.erect){
+    const ey = by + 29;
+    const drawEr=(xa,xb)=>{ if(xb-xa>18) svg.appendChild(se('line',{x1:xa,y1:ey,x2:xb,y2:ey,stroke:'#7C3AED','stroke-width':2.5})); };
+    drawEr(cols[0].x1+w1/3-8, Math.max(cols[0].x1+w1/3+10, cols[1].x0-m1Ext/3+8));
+    drawEr(cols[1].x1+m1Ext/3-8, Math.max(cols[1].x1+m1Ext/3+10, cols[2].x0-m2Ext/3+8));
+    drawEr(cols[2].x1+m2Ext/3-8, Math.max(cols[2].x1+m2Ext/3+10, cols[3].x0-w3/3+8));
+    svg.appendChild(se('text',{x:(cols[1].x1+cols[2].x0)/2,y:by-12,'text-anchor':'middle',fill:'#7C3AED','font-size':9.5,'font-weight':800},'架立筋搭接150×2'));
+  }
+
+  // Side bars G / N
+  if(p.side!=='0'){
+    const sy = by + bh*0.54;
+    svg.appendChild(se('line',{x1:cols[0].x0+(p.side==='N'?10:colWidths[0]-8),y1:sy,x2:cols[3].x1-(p.side==='N'?10:colWidths[3]-8),y2:sy,stroke:'#D97706','stroke-width':2.2,'stroke-dasharray':p.side==='G'?'8,4':'none'}));
+    svg.appendChild(se('text',{x:(cols[1].x1+cols[2].x0)/2,y:sy-5,'text-anchor':'middle',fill:'#D97706','font-size':9.5,'font-weight':800},p.side==='G'?'构造腰筋 G (锚15d)':'抗扭腰筋 N (锚laE)'));
+  }
+
+  // Bottom through bar
+  const boty = by + bh - 12;
+  svg.appendChild(se('line',{x1:cols[0].x0+10,y1:boty,x2:cols[3].x1-10,y2:boty,stroke:'#059669','stroke-width':3}));
+  if(p.bot==='noent'){
+    const b2y = boty - 12;
+    [[cols[0].x1,cols[1].x0],[cols[1].x1,cols[2].x0],[cols[2].x1,cols[3].x0]].forEach(([a,b])=>{
+      const off = (b-a)*0.1;
+      svg.appendChild(se('line',{x1:a+off,y1:b2y,x2:b-off,y2:b2y,stroke:'#0F766E','stroke-width':2.4,'stroke-dasharray':'6,2'}));
+    });
+    svg.appendChild(se('text',{x:(cols[1].x1+cols[2].x0)/2,y:b2y-5,'text-anchor':'middle',fill:'#0F766E','font-size':9,'font-weight':800},'不伸入 0.8Ln'));
+  }
+
+  // Span labels below
+  const spansInfo = [
+    [cols[0].x1, cols[1].x0, `Ln1=${r.ln1}`, `轴${p.l1}`],
+    [cols[1].x1, cols[2].x0, `Ln2=${r.ln2}`, `轴${p.l2}`],
+    [cols[2].x1, cols[3].x0, `Ln3=${r.ln3}`, `轴${p.l3}`]
+  ];
+  spansInfo.forEach(([a,b,lnT,axT])=>{
+    const mx = (a+b)/2;
+    svg.appendChild(se('line',{x1:a,y1:by+bh+22,x2:b,y2:by+bh+22,stroke:sub,'stroke-width':1}));
+    svg.appendChild(se('text',{x:mx,y:by+bh+18,'text-anchor':'middle',fill:'#0284C7','font-size':10,'font-weight':800,'font-family':'var(--font-mono)'},lnT));
+    svg.appendChild(se('text',{x:mx,y:by+bh+38,'text-anchor':'middle',fill:sub,'font-size':9.5,'font-weight':700,'font-family':'var(--font-mono)'},axT));
+  });
+
+  // Bottom callout summary bar (Ln/3, Ln/4, anchor comparison)
+  svg.appendChild(se('rect',{x:28,y:348,width:644,height:54,rx:9,fill:dark?'#132038':'#F8FAFC',stroke:'#0284C7','stroke-width':1.2}));
+  svg.appendChild(se('text',{x:42,y:370,fill:ink,'font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`左端 hc-c=${r.availL} ${r.isStrL?'≥':'<'} laE=${r.laE} → ${r.isStrL?'直锚':'弯锚'} ${mk(r.ancL)}mm`));
+  svg.appendChild(se('text',{x:42,y:390,fill:ink,'font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`右端 hc-c=${r.availR} ${r.isStrR?'≥':'<'} laE=${r.laE} → ${r.isStrR?'直锚':'弯锚'} ${mk(r.ancR)}mm`));
+  svg.appendChild(se('text',{x:656,y:370,'text-anchor':'end',fill:'#0284C7','font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`上部通长总长 = ${mk(r.topThrough)} mm`));
+  svg.appendChild(se('text',{x:656,y:390,'text-anchor':'end',fill:'#DC2626','font-size':10.5,'font-weight':700,'font-family':'var(--font-mono)'},`中支座1负筋(取max=${r.maxM1}): ${mk(r.mid1r1)} / ${mk(r.mid1r2)}`));
+}
+
+function draw3D(){
+  const cv = document.getElementById('c3d');
+  const dpr = Math.min(window.devicePixelRatio||1,2), rc = cv.getBoundingClientRect();
+  if(rc.width<10) return;
+  cv.width = Math.round(rc.width*dpr); cv.height = Math.round(rc.height*dpr);
+  const ctx = cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark', p=S.p, r=calcKL(p);
+  ctx.fillStyle = dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+  const cyaw=Math.cos(S.cam.yaw), syaw=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cyaw+z*syaw, z1=-x*syaw+z*cyaw, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(820/(820+z2+260))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+10+y2*s};};
+  const line=(a,b,col,lw,dash=null)=>{const p1=proj(...a),p2=proj(...b);ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.restore();};
+  const poly=(pts,fill,stroke)=>{const q=pts.map(a=>proj(...a));ctx.beginPath();q.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}};
+
+  const sc = 0.025, tot = p.l1+p.l2+p.l3, ox = -tot*sc/2;
+  const cx = [ox, ox+p.l1*sc, ox+(p.l1+p.l2)*sc, ox+tot*sc];
+  const cw = [p.hcL*sc, p.hcM*sc, p.hcM*sc, p.hcR*sc];
+  const by0=-28, by1=28, bz0=-14, bz1=14;
+
+  if(!S.pure){
+    // Columns translucent
+    cx.forEach((x,i)=>{
+      const hw=cw[i]/2;
+      poly([[x-hw,by0-48,bz1+4],[x+hw,by0-48,bz1+4],[x+hw,by1+48,bz1+4],[x-hw,by1+48,bz1+4]],dark?'rgba(148,163,184,.16)':'rgba(100,116,139,.13)',dark?'rgba(203,213,225,.35)':'rgba(51,65,85,.35)');
+    });
+    // Beam translucent
+    poly([[cx[0]-cw[0]/2,by0,bz1],[cx[3]+cw[3]/2,by0,bz1],[cx[3]+cw[3]/2,by1,bz1],[cx[0]-cw[0]/2,by1,bz1]],dark?'rgba(56,189,248,.12)':'rgba(2,132,199,.09)',dark?'rgba(203,213,225,.4)':'rgba(51,65,85,.4)');
+    poly([[cx[0]-cw[0]/2,by1,bz0],[cx[3]+cw[3]/2,by1,bz0],[cx[3]+cw[3]/2,by1,bz1],[cx[0]-cw[0]/2,by1,bz1]],dark?'rgba(56,189,248,.10)':'rgba(2,132,199,.08)',dark?'rgba(203,213,225,.35)':'rgba(51,65,85,.35)');
+  }
+
+  // Stirrups spaced across beam
+  for(let x=cx[0]+14; x<cx[3]-12; x+=26){
+    line([x,by0+4,bz0+3],[x,by1-4,bz0+3],'#059669',1.1);
+    line([x,by1-4,bz0+3],[x,by1-4,bz1-3],'#059669',1.1);
+    line([x,by1-4,bz1-3],[x,by0+4,bz1-3],'#059669',1.1);
+    line([x,by0+4,bz1-3],[x,by0+4,bz0+3],'#059669',1.1);
+  }
+  // Top through bars + auto bent/straight ends
+  const lx = cx[0]-cw[0]/2+3, rx = cx[3]+cw[3]/2-3;
+  [bz0+4, bz1-4].forEach(z=>{
+    line([lx,by1-5,z],[rx,by1-5,z],'#0284C7',3);
+    if(!r.isStrL) line([lx,by1-5,z],[lx,by1-34,z],'#0284C7',3);
+    if(!r.isStrR) line([rx,by1-5,z],[rx,by1-34,z],'#0284C7',3);
+    // Bottom through bars
+    line([lx,by0+5,z],[rx,by0+5,z],'#059669',2.8);
+    // Mid & end negative bars
+    line([lx,by1-12,z],[cx[0]+p.l1*sc/3,by1-12,z],'#DC2626',2.2);
+    line([cx[3]-p.l3*sc/3,by1-12,z],[rx,by1-12,z],'#DC2626',2.2);
+    line([cx[1]-Math.max(p.l1,p.l2)*sc/3,by1-12,z],[cx[1]+Math.max(p.l1,p.l2)*sc/3,by1-12,z],'#DC2626',2.2);
+    line([cx[2]-Math.max(p.l2,p.l3)*sc/3,by1-12,z],[cx[2]+Math.max(p.l2,p.l3)*sc/3,by1-12,z],'#DC2626',2.2);
+    // Side bars G / N
+    if(p.side!=='0') line([p.side==='N'?lx:cx[0]+cw[0]/2,0,z],[p.side==='N'?rx:cx[3]-cw[3]/2,0,z],'#D97706',1.8,p.side==='G'?[6,3]:null);
+  });
+  // Erecting bar in center z=0
+  if(p.erect){
+    line([cx[0]+p.l1*sc/3-8,by1-6,0],[cx[1]-Math.max(p.l1,p.l2)*sc/3+8,by1-6,0],'#7C3AED',2.2);
+    line([cx[1]+Math.max(p.l1,p.l2)*sc/3-8,by1-6,0],[cx[2]-Math.max(p.l2,p.l3)*sc/3+8,by1-6,0],'#7C3AED',2.2);
+  }
+  ctx.restore();
+}
+
+function render(){
+  const p = S.p, r = calcKL(p);
+  document.getElementById('in-d').value=p.d; document.getElementById('v-d').textContent=p.d;
+  document.getElementById('in-c').value=p.c; document.getElementById('v-c').textContent=p.c;
+  document.getElementById('in-dc').value=p.dc; document.getElementById('v-dc').textContent=p.dc;
+  document.getElementById('in-l1').value=p.l1; document.getElementById('v-l1').textContent=p.l1;
+  document.getElementById('in-l2').value=p.l2; document.getElementById('v-l2').textContent=p.l2;
+  document.getElementById('in-l3').value=p.l3; document.getElementById('v-l3').textContent=p.l3;
+  document.getElementById('in-hcl').value=p.hcL; document.getElementById('v-hcl').textContent=p.hcL;
+  document.getElementById('in-hcr').value=p.hcR; document.getElementById('v-hcr').textContent=p.hcR;
+  document.getElementById('in-erect').value=String(p.erect);
+  document.getElementById('in-side').value=p.side;
+  document.getElementById('in-bot').value=p.bot;
+  document.getElementById('lae-lbl').textContent=`laE=${r.laE}`;
+  document.getElementById('sum-lbl').textContent=`全跨净跨=${r.totalClear}`;
+  const al = document.getElementById('anc-l'), ar = document.getElementById('anc-r');
+  al.textContent = `${r.isStrL?'直锚':'弯锚'} (${r.ancL}mm)`; al.className=`badge tnum ${r.isStrL?'b-ok':'b-warn'}`;
+  ar.textContent = `${r.isStrR?'直锚':'弯锚'} (${r.ancR}mm)`; ar.className=`badge tnum ${r.isStrR?'b-ok':'b-warn'}`;
+
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.querySelectorAll('[data-std]').forEach(b=>b.classList.toggle('active',b.dataset.std===p.std));
+  document.getElementById('btn-mask').classList.toggle('mask-on', S.mask);
+  document.getElementById('top-badges').innerHTML = `<span class="badge b-info tnum">laE=${r.laE}</span><span class="badge ${r.isStrL?'b-ok':'b-warn'}">左${r.isStrL?'直':'弯'}</span><span class="badge ${r.isStrR?'b-ok':'b-warn'}">右${r.isStrR?'直':'弯'}</span>`;
+
+  const m = s => S.mask ? '<span class="curtain">点击揭晓</span>' : s;
+  document.getElementById('readout-strip').innerHTML = `<strong>关键结果：</strong><span class="fp">全跨净跨=${r.totalClear}</span><span class="fp">左锚=${m(r.ancL)}</span><span class="fp">右锚=${m(r.ancR)}</span><span class="fp">上部通长=${m(r.topThrough+'mm')}</span>`;
+
+  const rows = [
+    ['上部通长筋', '全跨净跨 + 左锚 + 右锚', `${r.totalClear} + ${r.ancL} + ${r.ancR}`, mk(r.topThrough)],
+    ['左端负筋 (1排/2排)', '左锚 + Ln1/3 (或 Ln1/4)', `${r.ancL} + ${Math.round(r.ln1/3)} / ${Math.round(r.ln1/4)}`, `${mk(r.endL1)} / ${mk(r.endL2)}`],
+    ['右端负筋 (1排/2排)', '右锚 + Ln3/3 (或 Ln3/4)', `${r.ancR} + ${Math.round(r.ln3/3)} / ${Math.round(r.ln3/4)}`, `${mk(r.endR1)} / ${mk(r.endR2)}`],
+    ['中支座1负筋 (1/2排)', `2×max(${r.ln1},${r.ln2})/3 + hc`, `2×${r.maxM1}/3(或/4) + ${p.hcM}`, `${mk(r.mid1r1)} / ${mk(r.mid1r2)}`],
+    ['中支座2负筋 (1/2排)', `2×max(${r.ln2},${r.ln3})/3 + hc`, `2×${r.maxM2}/3(或/4) + ${p.hcM}`, `${mk(r.mid2r1)} / ${mk(r.mid2r2)}`],
+    ['架立筋 (第2跨示例)', 'Ln2 - 左负 - 右负 + 2×150', p.erect?`${r.ln2} - ${Math.round(r.maxM1/3)} - ${Math.round(r.maxM2/3)} + 300`:'未设置', p.erect?mk(r.er2):'—'],
+    ['侧面腰筋 ('+ (p.side==='0'?'无':p.side) +')', p.side==='G'?'Ln + 2×15d (第1跨)':(p.side==='N'?'全跨净跨 + 双端laE/弯锚':'—'), p.side==='G'?`${r.ln1} + 2×15×${r.sd}`:(p.side==='N'?`d=${r.sd}mm 抗扭`:'—'), p.side==='0'?'—':mk(r.sideLen)],
+    ['下部纵筋', p.bot==='noent'?'不伸入筋: 0.8×Ln1 / Ln2 / Ln3':'同上部通长锚固计算', p.bot==='noent'?`0.8×(${r.ln1}/${r.ln2}/${r.ln3})`:`${r.totalClear} + ${r.ancL} + ${r.ancR}`, p.bot==='noent'?`${mk(r.noEnt1)}/${mk(r.noEnt2)}/${mk(r.noEnt3)}`:mk(r.botThrough)]
+  ];
+  document.getElementById('sched-tbl').innerHTML = `<thead><tr><th>钢筋项</th><th>计算公式</th><th>代入数值</th><th>长度 (mm)</th></tr></thead><tbody>${rows.map(rw=>`<tr><td class="hl" style="text-align:left">${rw[0]}</td><td>${rw[1]}</td><td class="mono" style="font-size:11px">${S.mask?'···':rw[2]}</td><td class="mono">${rw[3]}</td></tr>`).join('')}</tbody>`;
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('pf_c2_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-std]').forEach(b=>b.addEventListener('click',()=>{S.p.std=b.dataset.std;render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  const bind=(id,k,n=true)=>document.getElementById(id).addEventListener('input',e=>{S.pre=null;S.p[k]=n?Number(e.target.value):e.target.value;render();});
+  bind('in-d','d');bind('in-c','c');bind('in-dc','dc');bind('in-l1','l1');bind('in-l2','l2');bind('in-l3','l3');bind('in-hcl','hcL');bind('in-hcr','hcR');bind('in-erect','erect');bind('in-side','side',false);bind('in-bot','bot',false);
+  document.getElementById('chk-pure').addEventListener('change',e=>{S.pure=e.target.checked;draw3D();});
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.25,pitch:0.28,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.7,1.2);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>

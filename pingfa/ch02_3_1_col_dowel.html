@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>第2章 2.2.1/2.3.1 · 柱基础插筋构造与钢筋算量（22G101）</title>
+<style>
+:root {
+  --bg: #F3F6FB;
+  --bg-elev: rgba(255,255,255,0.86);
+  --card: #FFFFFF;
+  --card-soft: #F8FAFC;
+  --card-muted: #F1F5F9;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #64748B;
+  --line: rgba(15,23,42,0.09);
+  --line-strong: rgba(15,23,42,0.16);
+  --grid-line: rgba(30,64,175,0.045);
+
+  --accent: #1D4ED8;
+  --accent-soft: rgba(29,78,216,0.11);
+  --aura-1: rgba(37,99,235,0.12);
+  --aura-2: rgba(13,148,136,0.09);
+
+  /* 5-Color Semantic Mapping (consistent across 2D, 3D, Formula & Table) */
+  --c-bend: #D97706; --c-bend-bg: #FFFBEB; --c-bend-bd: #FCD34D;
+  --c-base: #2563EB; --c-base-bg: #EFF6FF; --c-base-bd: #93C5FD;
+  --c-non: #059669;  --c-non-bg: #ECFDF5;  --c-non-bd: #6EE7B7;
+  --c-lap: #7C3AED;  --c-lap-bg: #F5F3FF;  --c-lap-bd: #C4B5FD;
+  --c-stg: #DC2626;  --c-stg-bg: #FEF2F2;  --c-stg-bd: #FCA5A5;
+
+  --ok: #059669; --ok-bg: #ECFDF5; --ok-bd: #6EE7B7;
+  --warn: #D97706; --warn-bg: #FFFBEB; --warn-bd: #FCD34D;
+  --err: #DC2626; --err-bg: #FEF2F2; --err-bd: #FCA5A5;
+
+  --radius: 15px;
+  --radius-md: 11px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+  --shadow-md: 0 10px 28px -16px rgba(15,23,42,0.16), 0 2px 6px rgba(15,23,42,0.04);
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #080E1A;
+  --bg-elev: rgba(15,23,42,0.82);
+  --card: #0F172A;
+  --card-soft: #131F36;
+  --card-muted: #1E293B;
+  --ink: #F1F5F9;
+  --ink-2: #CBD5E1;
+  --muted: #94A3B8;
+  --line: rgba(148,163,184,0.14);
+  --line-strong: rgba(148,163,184,0.26);
+  --grid-line: rgba(56,189,248,0.045);
+
+  --accent: #60A5FA;
+  --accent-soft: rgba(96,165,250,0.16);
+  --aura-1: rgba(37,99,235,0.16);
+  --aura-2: rgba(13,148,136,0.10);
+
+  --c-bend: #FBBF24; --c-bend-bg: rgba(245,158,11,0.16); --c-bend-bd: rgba(251,191,36,0.45);
+  --c-base: #60A5FA; --c-base-bg: rgba(59,130,246,0.16); --c-base-bd: rgba(96,165,250,0.45);
+  --c-non: #34D399;  --c-non-bg: rgba(16,185,129,0.16); --c-non-bd: rgba(52,211,153,0.45);
+  --c-lap: #A78BFA;  --c-lap-bg: rgba(139,92,246,0.18); --c-lap-bd: rgba(167,139,250,0.45);
+  --c-stg: #F87171;  --c-stg-bg: rgba(239,68,68,0.16);  --c-stg-bd: rgba(248,113,113,0.45);
+
+  --ok: #34D399; --ok-bg: rgba(16,185,129,0.15); --ok-bd: rgba(52,211,153,0.42);
+  --warn: #FBBF24; --warn-bg: rgba(245,158,11,0.15); --warn-bd: rgba(251,191,36,0.42);
+  --err: #F87171; --err-bg: rgba(239,68,68,0.16); --err-bd: rgba(248,113,113,0.45);
+}
+
+body.proj-mode { font-size: 15.5px; }
+body.proj-mode .teacher-note { display: none !important; }
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 8% -6%, var(--aura-1), transparent 70%),
+    radial-gradient(ellipse 760px 460px at 94% 4%, var(--aura-2), transparent 68%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px; line-height: 1.5;
+  overflow-x: hidden;
+}
+button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+
+/* Header */
+.shell-header {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--bg-elev);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { max-width: 1480px; margin: 0 auto; padding: 10px 18px; }
+.header-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: linear-gradient(135deg, #1D4ED8, #0D9488);
+  display: grid; place-items: center; color: #fff; flex-shrink: 0;
+  box-shadow: 0 6px 16px -6px rgba(29,78,216,0.55);
+}
+.brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.std-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line-strong); }
+.brand .sub { font-size: 11.5px; color: var(--muted); }
+.top-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+.icon-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-2);
+  font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+  cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.icon-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.icon-btn.active-mask { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+[data-theme="dark"] .icon-btn.active { background: #60A5FA; border-color: #60A5FA; color: #0F172A; }
+
+/* Main */
+.app-main { max-width: 1480px; margin: 0 auto; padding: 14px 18px 36px; }
+@media (max-width: 520px) { .app-main { padding: 10px 10px 28px; } .header-inner { padding: 8px 10px; } }
+
+.preset-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.pill-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chip {
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-2);
+  font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+.studio { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(370px, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1080px) { .studio { grid-template-columns: 1fr; } }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+.panel-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--card-soft); }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.badge-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+.badge-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.badge-info { background: var(--c-base-bg); color: var(--c-base); border-color: var(--c-base-bd); }
+.badge-purple { background: var(--c-lap-bg); color: var(--c-lap); border-color: var(--c-lap-bd); }
+.badge-neutral { background: var(--card-muted); color: var(--ink-2); border-color: var(--line-strong); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-2);
+  font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+  cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff !important; }
+
+/* Stage (2D / 3D Switcher) */
+.view-switch {
+  display: inline-flex; padding: 3px; border-radius: 10px;
+  background: var(--card-muted); border: 1px solid var(--line);
+}
+.view-btn {
+  border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 800;
+  padding: 5px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s;
+}
+.view-btn.active { background: var(--card); color: var(--accent); box-shadow: var(--shadow-sm); }
+
+.svg-frame {
+  padding: 10px 12px;
+  background:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    var(--card);
+  background-size: 20px 20px;
+  border-bottom: 1px solid var(--line);
+}
+#elev-svg { width: 100%; height: auto; display: block; user-select: none; }
+.seg-hit { cursor: pointer; transition: opacity 0.14s ease, filter 0.14s ease; }
+.svg-dimmed { opacity: 0.25; }
+.svg-active-glow { filter: drop-shadow(0 0 5px rgba(37,99,235,0.45)); }
+
+/* 3D Component Skeleton Stage */
+.stage-3d-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--card-soft), var(--card-muted));
+  touch-action: none;
+}
+#skel-canvas { display: block; width: 100%; height: 470px; cursor: grab; }
+#skel-canvas:active { cursor: grabbing; }
+@media (max-width: 600px) { #skel-canvas { height: 340px; } }
+.hud-top, .hud-bot {
+  position: absolute; left: 10px; right: 10px; display: flex; justify-content: space-between;
+  align-items: center; gap: 6px; flex-wrap: wrap; pointer-events: none;
+}
+.hud-top { top: 10px; } .hud-bot { bottom: 10px; }
+.hud-top > *, .hud-bot > * { pointer-events: auto; }
+.hud-glass {
+  background: var(--bg-elev); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong); border-radius: 9px; padding: 5px 9px;
+  font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+}
+
+/* Formula Bar */
+.formula-box { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.formula-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+.f-head { font-weight: 800; min-width: 66px; }
+.f-pill {
+  display: inline-flex; align-items: center; gap: 4px; border-radius: 8px; padding: 3px 8px;
+  border: 1.5px solid transparent; font-weight: 700; font-family: var(--font-mono); font-size: 12px; cursor: pointer;
+}
+.f-pill .lbl { font-family: var(--font-sans); font-weight: 600; font-size: 11px; }
+.f-pill:hover, .f-pill.hl { transform: translateY(-1px); box-shadow: 0 3px 9px rgba(15,23,42,0.14); }
+.f-pill[data-seg="bend"] { background: var(--c-bend-bg); color: var(--c-bend); border-color: var(--c-bend-bd); }
+.f-pill[data-seg="base"] { background: var(--c-base-bg); color: var(--c-base); border-color: var(--c-base-bd); }
+.f-pill[data-seg="nonconn"] { background: var(--c-non-bg); color: var(--c-non); border-color: var(--c-non-bd); }
+.f-pill[data-seg="lap"] { background: var(--c-lap-bg); color: var(--c-lap); border-color: var(--c-lap-bd); }
+.f-pill[data-seg="stagger"] { background: var(--c-stg-bg); color: var(--c-stg); border-color: var(--c-stg-bd); }
+.f-res { margin-left: auto; font-family: var(--font-mono); font-weight: 800; font-size: 13.5px; padding: 3px 10px; border-radius: 8px; color: #fff; white-space: nowrap; }
+.f-res.low { background: #1E40AF; } .f-res.high { background: #BE123C; }
+.f-res.masked { background: var(--warn-bg); color: var(--warn); border: 1.5px dashed var(--warn); cursor: pointer; }
+
+.cross-strip { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; padding: 12px 14px; align-items: center; }
+@media (max-width: 600px) { .cross-strip { grid-template-columns: 1fr; } }
+.cross-box { border: 1px solid var(--line); border-radius: 10px; background: var(--card-soft); padding: 6px; }
+#cross-svg { width: 100%; height: auto; display: block; }
+
+/* Right Panel Tabs */
+.tab-bar { display: flex; border-bottom: 1px solid var(--line); background: var(--card-soft); overflow-x: auto; white-space: nowrap; }
+.tab-btn {
+  flex: 1 0 auto; border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 12.5px;
+  padding: 11px 10px; cursor: pointer; border-bottom: 2.5px solid transparent; transition: all 0.14s;
+}
+.tab-btn.active { color: var(--accent); background: var(--card); border-bottom-color: var(--accent); }
+.tab-pane { display: none; padding: 14px; }
+.tab-pane.active { display: block; animation: pIn 0.2s ease; }
+@keyframes pIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.ctrl-group { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 11px 12px; margin-bottom: 10px; background: var(--card-soft); }
+.ctrl-group:last-child { margin-bottom: 0; }
+.ctrl-title { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 800; margin-bottom: 8px; gap: 6px; }
+.ctrl-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.field label { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.field label > span:first-child { white-space: nowrap; }
+.field label .val { font-family: var(--font-mono); font-weight: 800; color: var(--ink); }
+.field select { width: 100%; border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 8px; background: var(--card); font-weight: 600; font-size: 12.5px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+.seg-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.seg-group.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.seg-btn {
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-2);
+  font-size: 12px; font-weight: 600; padding: 6px 5px; border-radius: 8px; cursor: pointer; text-align: center; line-height: 1.25;
+}
+.seg-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+.thresh-box { margin-top: 8px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; }
+.thresh-track { position: relative; height: 11px; border-radius: 99px; background: var(--card-muted); margin: 20px 0 6px; }
+.tz-d { position: absolute; left: 0; top: 0; bottom: 0; background: #F87171; border-radius: 99px 0 0 99px; }
+.tz-b { position: absolute; top: 0; bottom: 0; background: #FBBF24; }
+.tz-s { position: absolute; top: 0; bottom: 0; right: 0; background: #34D399; border-radius: 0 99px 99px 0; }
+.tm { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.tm-lbl { position: absolute; top: -18px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.t-cur { position: absolute; top: -5px; width: 11px; height: 21px; border-radius: 4px; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4); transform: translateX(-50%); }
+
+.info-banner { margin-top: 8px; padding: 7px 10px; border-radius: 8px; font-size: 12px; background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn); font-weight: 600; }
+
+/* Atlas Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table.atlas { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 450px; text-align: center; }
+table.atlas th, table.atlas td { border: 1px solid var(--line); padding: 6px 4px; font-family: var(--font-mono); }
+table.atlas th { background: var(--card-muted); font-family: var(--font-sans); font-weight: 700; }
+table.atlas td.lbl { font-family: var(--font-sans); font-weight: 700; background: var(--card-soft); white-space: nowrap; padding: 5px 6px; }
+table.atlas td.vc { cursor: pointer; } table.atlas td.vc:hover { background: var(--c-base-bg); }
+table.atlas td.na { color: var(--muted); background: var(--card-soft); cursor: not-allowed; }
+table.atlas .hl-r, table.atlas .hl-c { background: var(--err-bg) !important; }
+table.atlas th.hl-ch { background: #DC2626 !important; color: #fff !important; }
+table.atlas td.hl-cell { background: #DC2626 !important; color: #fff !important; font-weight: 900; }
+table.atlas tr.legacy td.lbl { color: var(--warn); }
+
+/* 7-step table */
+.step-card {
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card);
+  cursor: pointer; display: grid; grid-template-columns: 27px minmax(0,1fr); gap: 9px; margin-bottom: 7px;
+}
+.step-card.active { border-color: var(--accent); background: var(--accent-soft); }
+.step-num { width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; font-weight: 800; font-size: 12px; background: var(--card-muted); }
+.step-curtain { display: inline-flex; background: var(--warn-bg); border: 1.5px dashed var(--warn); color: var(--warn); font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 6px; }
+.teacher-note { margin-top: 10px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--card-soft); padding: 8px 11px; font-size: 12px; color: var(--ink-2); }
+.teacher-note summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+
+/* Quiz */
+.q-card { border: 1px solid var(--line); border-radius: 11px; padding: 11px 12px; margin-bottom: 10px; background: var(--card); }
+.q-stem { font-weight: 700; font-size: 13px; margin-bottom: 8px; line-height: 1.45; }
+.q-opts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+@media (max-width: 520px) { .q-opts { grid-template-columns: 1fr; } }
+.q-opt { border: 1px solid var(--line-strong); background: var(--card-soft); font-size: 12px; font-weight: 600; text-align: left; padding: 7px 9px; border-radius: 8px; cursor: pointer; }
+.q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.q-opt.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+.q-exp { margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-size: 12px; background: var(--card-soft); border-left: 3px solid var(--accent); line-height: 1.5; }
+
+.k-tip { border-bottom: 1.5px dotted var(--accent); cursor: help; color: var(--accent); font-weight: 700; }
+.tooltip-pop { position: fixed; max-width: 280px; background: var(--ink); color: #F8FAFC; font-size: 12px; padding: 8px 11px; border-radius: 9px; z-index: 260; pointer-events: none; opacity: 0; transition: opacity 0.14s; }
+.tooltip-pop.show { opacity: 1; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(18px); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 280; }
+[data-theme="dark"] .toast { background: #60A5FA; color: #0F172A; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="shell-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3v14c0 1.5-1 2-3 2H4M15 3v14c0 1.5 1 2 3 2h2M3 21h18"/>
+          </svg>
+        </div>
+        <div>
+          <h1>柱基础插筋构造与钢筋算量 <span class="std-pill">第2章 · 2.2.1 / 2.3.1 · 22G101</span></h1>
+          <div class="sub">单节精讲交互母版 · 2D 平法剖面 + 3D 构件钢筋骨架透视 + 例题/习题一键切换</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-mask" class="icon-btn" type="button" title="遮罩答案，按空格键逐步揭晓">🙈 讲课遮罩</button>
+        <button id="btn-theme" class="icon-btn" type="button">🌙 深色</button>
+        <button id="btn-proj" class="icon-btn" type="button">📽 全屏投影</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- Preset & 16G Compat Bar -->
+  <div class="preset-bar">
+    <div class="pill-bar">
+      <span style="font-size:12px;font-weight:800;color:var(--muted);">例题与习题：</span>
+      <button class="chip active" data-preset="ex21" type="button">【例2-1·22G版】KZ1 (HRB400 Φ25)</button>
+      <button class="chip" data-preset="ex216" type="button">【习题2.16】KZ3 (三级抗震)</button>
+      <button class="chip" data-preset="ex217" type="button">【习题2.17】KZ1 (底板嵌固)</button>
+      <button class="chip" data-preset="compare" type="button">【综合对比】厚基础直锚+绑扎+非嵌固</button>
+    </div>
+    <label class="chip" style="display:inline-flex;align-items:center;gap:6px;">
+      <input id="chk-compat16g" type="checkbox" style="margin:0;accent-color:var(--warn);" />
+      <span>显示 16G 兼容项 (HRB335/C20)</span>
+    </label>
+  </div>
+
+  <div class="studio">
+    <!-- LEFT: Dual Visual Engine (2D / 3D Skeleton) + Formula + Cross-section -->
+    <section class="panel">
+      <div class="panel-hd">
+        <div class="view-switch" role="tablist">
+          <button class="view-btn active" data-stage="2d" type="button">📐 2D 平法剖面</button>
+          <button class="view-btn" data-stage="3d" type="button">🧊 3D 构件骨架透视</button>
+        </div>
+        <div id="status-badges" class="pill-bar"></div>
+      </div>
+
+      <!-- 2D Blueprint Elevation -->
+      <div id="stage-2d" class="svg-frame">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span style="font-size:12px;font-weight:700;color:var(--ink-2);">悬停或点击钢筋段 / 公式色块 / 计算步骤同步高亮 · <span class="k-tip" data-tip="22G101-1 编制说明第9条：90°弯折锚固的平直段与弯折段长度均指含弯弧在内的外包投影长度。">22G弯弧外包口径</span></span>
+          <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input id="chk-midbar" type="checkbox" checked style="margin:0;accent-color:var(--accent);" />
+            <span>显示中部筋直锚截断示意</span>
+          </label>
+        </div>
+        <svg id="elev-svg" viewBox="0 0 700 540" aria-label="柱基础插筋构造立面图"></svg>
+      </div>
+
+      <!-- 3D Transparent Concrete Foundation + Rebar Cage Canvas -->
+      <div id="stage-3d" class="stage-3d-wrap hidden">
+        <div class="hud-top">
+          <div class="hud-glass">
+            <span>独立基础 + 柱插筋骨架</span>
+            <span id="skel-mode-tag" class="badge badge-warn">弯锚 15d</span>
+          </div>
+          <div class="hud-glass">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <span>混凝土透明</span>
+              <input id="skel-alpha" type="range" min="0" max="75" value="28" style="width:74px;" />
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+              <input id="skel-hide-conc" type="checkbox" style="margin:0;accent-color:var(--accent);" />
+              <span>纯骨架</span>
+            </label>
+          </div>
+        </div>
+        <canvas id="skel-canvas" width="900" height="470"></canvas>
+        <div class="hud-bot">
+          <div class="hud-glass" style="color:var(--muted);">拖动 360° 旋转 · 滚轮/双指缩放 · 角筋插底弯折，中部筋直锚时截断</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="btn" data-cam="iso" type="button">等轴测</button>
+            <button class="btn" data-cam="front" type="button">正立面</button>
+            <button class="btn" data-cam="top" type="button">俯视透视</button>
+            <button class="btn" data-cam="reset" type="button">复位</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Five-color Interactive Formula Bar -->
+      <div id="formula-box" class="formula-box"></div>
+
+      <!-- Cross-section Inspector -->
+      <div class="cross-strip">
+        <div class="cross-box"><svg id="cross-svg" viewBox="0 0 260 190" aria-label="柱截面高低位交错排布图"></svg></div>
+        <div>
+          <h3 style="margin:0 0 4px;font-size:13.5px;font-weight:800;">柱截面高低位交错排布（点击圆点检视）</h3>
+          <p id="cross-desc" style="margin:0 0 7px;font-size:12.5px;color:var(--ink-2);"></p>
+          <div style="display:flex;gap:10px;font-size:12px;font-weight:700;margin-bottom:7px;">
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:99px;background:#2563EB;margin-right:4px;"></i>低位 (<span id="lg-low">6</span>根)</span>
+            <span><i style="display:inline-block;width:10px;height:10px;border-radius:99px;background:#DC2626;margin-right:4px;"></i>高位 (<span id="lg-high">6</span>根)</span>
+          </div>
+          <div id="bar-inspector" style="background:var(--card-soft);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;color:var(--ink-2);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 4 Focused Single-Lesson Tabs -->
+    <section class="panel">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="params" type="button">1. 参数与构造</button>
+        <button class="tab-btn" data-tab="atlas" type="button">2. 22G查表</button>
+        <button class="tab-btn" data-tab="steps" type="button">3. 七步算量</button>
+        <button class="tab-btn" data-tab="quiz" type="button">4. 本节随堂测</button>
+      </div>
+
+      <!-- Tab 1: Params -->
+      <div id="tab-params" class="tab-pane active">
+        <div class="ctrl-group">
+          <div class="ctrl-title"><span>材料与抗震参数</span><button id="goto-atlas" class="btn" type="button">去查图集表 →</button></div>
+          <div class="ctrl-grid-2">
+            <div class="field"><label for="inp-steel"><span>钢筋级别</span></label><select id="inp-steel"></select></div>
+            <div class="field"><label for="inp-seismic"><span>抗震等级</span></label><select id="inp-seismic"><option value="12">一、二级抗震</option><option value="3">三级抗震</option><option value="4">四级/非抗震</option></select></div>
+            <div class="field"><label for="inp-concrete"><span>基础混凝土强度</span></label><select id="inp-concrete"></select></div>
+            <div class="field"><label for="inp-d"><span>纵筋直径 d</span><span id="val-d" class="val">25 mm</span></label><input id="inp-d" type="range" min="12" max="32" step="1" value="25" /></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:12px;color:var(--muted);font-weight:600;">抗震锚固长度 l<sub>aE</sub>：</span>
+            <span id="lae-chip" class="badge badge-err tnum">laE = 40d = 1000 mm</span>
+          </div>
+          <div id="mat-warn" class="info-banner hidden"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-title"><span>基础厚度与锚固构造</span><span id="anch-lbl" style="font-size:12px;font-weight:800;"></span></div>
+          <div class="field"><label for="inp-hj"><span>基础厚度 h<sub>j</sub></span><span id="val-hj" class="val">800 mm</span></label><input id="inp-hj" type="range" min="400" max="1800" step="20" value="800" /></div>
+          <div class="thresh-box">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;">
+              <span>直锚门槛 (h<sub>1</sub> = h<sub>j</sub> − c)</span>
+              <span id="thresh-readout" class="tnum"></span>
+            </div>
+            <div class="thresh-track">
+              <div id="tz-d" class="tz-d"></div><div id="tz-b" class="tz-b"></div><div id="tz-s" class="tz-s"></div>
+              <div id="tm-06" class="tm"><span class="tm-lbl">0.6l<sub>abE</sub></span></div>
+              <div id="tm-lae" class="tm"><span class="tm-lbl">l<sub>aE</sub></span></div>
+              <div id="t-cur" class="t-cur"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;">
+              <span style="color:var(--err);">不足0.6l<sub>abE</sub></span>
+              <span style="color:var(--warn);">弯锚 15d</span>
+              <span style="color:var(--ok);">直锚 max(6d,150)</span>
+            </div>
+          </div>
+          <div class="ctrl-grid-2" style="margin-top:9px;">
+            <div class="field"><label for="inp-c"><span>基础保护层 c</span><span id="val-c" class="val">40 mm</span></label><input id="inp-c" type="range" min="35" max="100" step="5" value="40" /></div>
+            <div class="field"><label><span>柱侧保护层（基础箍筋）</span></label><div class="seg-group two"><button class="seg-btn active" data-sidecover="gt5d" type="button">&gt;5d 疏箍</button><button class="seg-btn" data-sidecover="le5d" type="button">≤5d 密箍</button></div></div>
+          </div>
+          <div id="hj-warn" class="info-banner hidden"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-title"><span>层高、嵌固部位与连接方式</span></div>
+          <div class="seg-group" style="margin-bottom:8px;">
+            <button class="seg-btn active" data-embed="no_basement" type="button">无地下室<br>基础顶嵌固</button>
+            <button class="seg-btn" data-embed="basement_bottom" type="button">有地下室<br>底板嵌固</button>
+            <button class="seg-btn" data-embed="basement_firstfloor" type="button">有地下室<br>首层嵌固</button>
+          </div>
+          <div class="ctrl-grid-2">
+            <div class="field"><label for="inp-layerh"><span>底层层高</span><span id="val-layerh" class="val">4500 mm</span></label><input id="inp-layerh" type="range" min="2800" max="6000" step="100" value="4500" /></div>
+            <div id="wrap-elev" class="field"><label for="inp-elev"><span>基础顶标高</span><span id="val-elev" class="val">-0.80 m</span></label><input id="inp-elev" type="range" min="-2000" max="0" step="100" value="-800" /></div>
+            <div class="field"><label for="inp-beamh"><span>梁高 h<sub>b</sub></span><span id="val-beamh" class="val">700 mm</span></label><input id="inp-beamh" type="range" min="350" max="1200" step="50" value="700" /></div>
+            <div class="field"><label for="inp-barcnt"><span>纵筋根数 N</span><span id="val-barcnt" class="val">12 根</span></label><input id="inp-barcnt" type="range" min="4" max="24" step="2" value="12" /></div>
+            <div class="field"><label for="inp-b"><span>柱宽 b</span><span id="val-b" class="val">600 mm</span></label><input id="inp-b" type="range" min="300" max="1000" step="50" value="600" /></div>
+            <div class="field"><label for="inp-h"><span>柱高 h<sub>c</sub></span><span id="val-h" class="val">600 mm</span></label><input id="inp-h" type="range" min="300" max="1000" step="50" value="600" /></div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label><span>连接方式</span></label>
+            <div class="seg-group">
+              <button class="seg-btn active" data-splice="weld" type="button">焊接<br>max(35d,500)</button>
+              <button class="seg-btn" data-splice="mech" type="button">机械连接<br>35d</button>
+              <button class="seg-btn" data-splice="lap" type="button">绑扎搭接<br>+l<sub>lE</sub> / 1.3l<sub>lE</sub></button>
+            </div>
+          </div>
+          <div id="wrap-rate" class="field hidden" style="margin-top:8px;">
+            <label><span>搭接面积百分率</span></label>
+            <div class="seg-group two"><button class="seg-btn active" data-rate="50" type="button">50% (ζ<sub>l</sub>=1.4)</button><button class="seg-btn" data-rate="25" type="button">≤25% (ζ<sub>l</sub>=1.2)</button></div>
+          </div>
+          <div id="lap-warn" class="info-banner hidden"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Atlas -->
+      <div id="tab-atlas" class="tab-pane">
+        <div class="pill-bar" style="margin-bottom:9px;">
+          <button class="chip active" data-atlassub="lae" type="button">表1：抗震锚固 l<sub>aE</sub></button>
+          <button class="chip" data-atlassub="lle" type="button">表2：抗震搭接 l<sub>lE</sub></button>
+        </div>
+        <div id="atlas-wrap" class="table-wrap"></div>
+        <div id="atlas-readout" class="info-banner" style="background:var(--err-bg);border-color:var(--err-bd);color:var(--err);"></div>
+        <p style="font-size:11.5px;color:var(--muted);margin:8px 2px 0;">点击表内任意有效单元格可同步参数至左侧 2D/3D 图纸。开启右上角「16G 兼容项」可对比旧教材 HRB335/C20。</p>
+      </div>
+
+      <!-- Tab 3: 7-Step -->
+      <div id="tab-steps" class="tab-pane">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px;">
+          <span style="font-size:12.5px;font-weight:800;">七步算量表（点击行同步高亮）</span>
+          <div style="display:flex;gap:5px;">
+            <button id="reveal-next" class="btn btn-primary" type="button">揭晓下一步</button>
+            <button id="reveal-all" class="btn" type="button">全揭晓</button>
+            <button id="remask" class="btn" type="button">遮罩</button>
+          </div>
+        </div>
+        <div id="steps-list"></div>
+        <details id="teacher-note" class="teacher-note">
+          <summary>教师核对备注：22G101 新版与原课件【例2-1】对比</summary>
+          <p style="margin:6px 0 0;line-height:1.55;">
+            • 原课件用 HRB335（22G101-1 已淘汰），<code>l<sub>aE</sub>=33d=825</code>；现行 HRB400 <code>l<sub>aE</sub>=40d=1000</code>。在 <code>h<sub>j</sub>=800</code> 下均为弯锚，结果同为 <strong>2669 / 3544 / 37278 mm</strong>。<br/>
+            • 原课件勘误：第 86 页误将 <code>2669</code> 抄成 <code>2699</code>（总长误算为 <code>37458</code>）；第 85 页 <code>46d</code> 误写为 <code>2250</code>（应为 <code>1150 mm</code>）。
+          </p>
+        </details>
+      </div>
+
+      <!-- Tab 4: Lesson Quiz -->
+      <div id="tab-quiz" class="tab-pane">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 11px;border-radius:9px;background:var(--accent-soft);font-size:12.5px;font-weight:800;color:var(--accent);">
+          <span>本节易错点随堂测（4 题）</span>
+          <span id="quiz-score" class="tnum">已答对：0 / 4</span>
+        </div>
+        <div id="quiz-list"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="tooltip-pop" class="tooltip-pop"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ==================== DATA & 22G101 LOOKUP ==================== */
+const ALL_CONCRETES = ['C20','C25','C30','C35','C40','C45','C50','C55','C60'];
+const CONC_22G = ['C25','C30','C35','C40','C45','C50','C55','C60'];
+const ALL_STEELS = ['HPB300','HRB335','HRB400','HRB500'];
+const STEELS_22G = ['HPB300','HRB400','HRB500'];
+const SEISMICS = [{id:'12',label:'一、二级抗震'},{id:'3',label:'三级抗震'},{id:'4',label:'四级/非抗震'}];
+
+const LAE_TABLE = {
+  HPB300: {
+    '12':{C20:45,C25:39,C30:35,C35:32,C40:29,C45:28,C50:26,C55:25,C60:24},
+    '3': {C20:41,C25:36,C30:32,C35:29,C40:26,C45:25,C50:24,C55:23,C60:22},
+    '4': {C20:39,C25:34,C30:30,C35:28,C40:25,C45:24,C50:23,C55:22,C60:21}
+  },
+  HRB335: {
+    '12':{C20:44,C25:38,C30:33,C35:31,C40:29,C45:26,C50:25,C55:24,C60:24},
+    '3': {C20:40,C25:35,C30:30,C35:28,C40:26,C45:24,C50:23,C55:22,C60:22},
+    '4': {C20:38,C25:33,C30:29,C35:27,C40:25,C45:23,C50:22,C55:21,C60:21}
+  },
+  HRB400: {
+    '12':{C20:null,C25:[46,51],C30:[40,45],C35:[37,40],C40:[33,37],C45:[32,36],C50:[31,35],C55:[30,33],C60:[29,32]},
+    '3': {C20:null,C25:[42,46],C30:[37,40],C35:[34,37],C40:[30,34],C45:[29,33],C50:[28,32],C55:[27,30],C60:[26,29]},
+    '4': {C20:null,C25:[40,44],C30:[35,39],C35:[32,35],C40:[29,32],C45:[28,31],C50:[27,30],C55:[26,29],C60:[25,28]}
+  },
+  HRB500: {
+    '12':{C20:null,C25:[55,61],C30:[49,54],C35:[45,49],C40:[41,46],C45:[39,43],C50:[37,41],C55:[36,39],C60:[35,38]},
+    '3': {C20:null,C25:[50,56],C30:[45,49],C35:[41,45],C40:[38,42],C45:[36,39],C50:[34,37],C55:[33,36],C60:[32,35]},
+    '4': {C20:null,C25:[48,53],C30:[43,47],C35:[39,43],C40:[36,40],C45:[34,37],C50:[32,35],C55:[31,34],C60:[30,33]}
+  }
+};
+
+const PRESETS = {
+  ex21: { name:'【例2-1·22G版】KZ1', steel:'HRB400', d:25, seismic:'12', concrete:'C30', hj:800, c:40, sideCover:'gt5d', b:600, h:600, barCount:12, layerH:4500, baseTopElev:-800, beamH:700, embedMode:'no_basement', spliceType:'weld', jointRate:50 },
+  ex216:{ name:'【习题2.16】KZ3', steel:'HRB400', d:22, seismic:'3', concrete:'C30', hj:800, c:40, sideCover:'gt5d', b:600, h:600, barCount:12, layerH:4200, baseTopElev:-1000, beamH:600, embedMode:'no_basement', spliceType:'weld', jointRate:50 },
+  ex217:{ name:'【习题2.17】KZ1', steel:'HRB400', d:20, seismic:'12', concrete:'C30', hj:700, c:40, sideCover:'gt5d', b:600, h:600, barCount:12, layerH:4200, baseTopElev:0, beamH:600, embedMode:'basement_bottom', spliceType:'weld', jointRate:50 },
+  compare:{ name:'【综合对比】直锚+绑扎+非嵌固', steel:'HRB400', d:20, seismic:'12', concrete:'C30', hj:1000, c:40, sideCover:'le5d', b:600, h:600, barCount:12, layerH:4200, baseTopElev:0, beamH:600, embedMode:'basement_firstfloor', spliceType:'lap', jointRate:50 }
+};
+
+const QUIZ_DATA = [
+  { id:'q1', stem:'1. 无地下室工程，首层层高 4.5m，基础顶标高 -0.80m，首层梁高 700mm。底层柱净高 Hn 是多少？', opts:['3800 mm','4600 mm','5300 mm','4500 mm'], ans:1, exp:'柱全高 = 4500 − (−800) = 5300 mm；扣除梁高 700 mm，净高 Hn = 4600 mm。', preset:'ex21', seg:'nonconn' },
+  { id:'q2', stem:'2. HRB400 Φ20、一二级抗震、C30（laE=800mm），基础保护层 c=40mm。基础厚度 hj 至少多少满足直锚？', opts:['760 mm','800 mm','840 mm','900 mm'], ans:2, exp:'直锚判据 h1 = hj − c ≥ laE，即 hj ≥ 800 + 40 = 840 mm。', custom:{...PRESETS.ex217, hj:840}, seg:'base' },
+  { id:'q3', stem:'3. 采用电渣压力焊（焊接）时，柱纵筋相邻接头错开距离（同一连接区段长度）取值为？', opts:['35d','max(35d, 500 mm)','1.3 llE','0.3 llE'], ans:1, exp:'焊接错开 max(35d, 500mm)，机械连接 35d，绑扎搭接 1.3 llE。', preset:'ex21', seg:'stagger' },
+  { id:'q4', stem:'4. 地下室 -1 层层高 4.2m、梁高 600mm、柱 600×600，嵌固部位在首层楼面。柱底非连接区取多少？', opts:['1200 mm (Hn/3)','600 mm (三控取大)','500 mm','700 mm'], ans:1, exp:'基础顶面属于非嵌固部位，取 max(Hn/6, hc, 500) = max(600, 600, 500) = 600 mm。', preset:'compare', seg:'nonconn' }
+];
+
+/* ==================== PURE ENGINEERING CALCULATIONS ==================== */
+function lookupLaEMult(steel, seismic, concrete, d, compat16G = false) {
+  let effSteel = steel, effConc = concrete, effD = Math.max(6, Number(d) || 12), notes = [], adjusted = false;
+  if (!compat16G && effSteel === 'HRB335') { effSteel = 'HRB400'; adjusted = true; notes.push('22G101-1 已取消 HRB335，自动切为 HRB400。'); }
+  if (!compat16G && effConc === 'C20') { effConc = 'C25'; adjusted = true; notes.push('22G101-1 取消 C20 锚固表项，自动按 C25 取值。'); }
+  let cell = LAE_TABLE[effSteel][seismic][effConc];
+  if (cell == null) { effConc = 'C25'; cell = LAE_TABLE[effSteel][seismic].C25; adjusted = true; notes.push(`${effSteel} 要求混凝土不低于 C25。`); }
+  if (effSteel === 'HPB300' && effD > 25) { effD = 22; adjusted = true; notes.push('HPB300 常用直径 ≤ 22mm。'); }
+  let mult, labMult;
+  if (Array.isArray(cell)) { labMult = cell[0]; mult = effD > 25 ? cell[1] : cell[0]; }
+  else { labMult = cell; mult = (effSteel === 'HRB335' && effD > 25) ? Math.round(cell * 1.1) : cell; }
+  return { mult, labMult, effSteel, effConc, effD, adjusted, note: notes.join(' ') };
+}
+
+function computeState(params, compat16G = false) {
+  const p = { ...params };
+  const lk = lookupLaEMult(p.steel, p.seismic, p.concrete, p.d, compat16G);
+  p.steel = lk.effSteel; p.concrete = lk.effConc; p.d = lk.effD;
+  const laEMult = lk.mult, labEMult = lk.labMult, laE = laEMult * p.d, labE = labEMult * p.d;
+  const min06LabE = Math.round(0.6 * labE);
+  const h1 = p.hj - p.c, isStraight = h1 >= laE, minVertOk = isStraight || h1 >= min06LabE;
+  const bendLen = isStraight ? Math.max(6 * p.d, 150) : Math.max(15 * p.d, 150);
+  const bendFormula = isStraight ? `max(6×${p.d}, 150)` : `max(15×${p.d}, 150)`;
+
+  const colTotalH = p.embedMode === 'no_basement' ? (p.layerH - p.baseTopElev) : p.layerH;
+  const Hn = colTotalH - p.beamH;
+  const isEmbeddedBase = p.embedMode !== 'basement_firstfloor';
+  const hnFormula = p.embedMode === 'no_basement' ? `${p.layerH}−(${p.baseTopElev})−${p.beamH}` : `${p.layerH}−${p.beamH}`;
+  const hcMax = Math.max(p.b, p.h);
+  const nonConnH = isEmbeddedBase ? Math.ceil(Hn / 3) : Math.max(Math.ceil(Hn / 6), hcMax, 500);
+  const nonConnFormula = isEmbeddedBase ? `${Hn}/3 (向上取整)` : `max(${Math.ceil(Hn/6)}, ${hcMax}, 500)`;
+
+  const zetaL = p.jointRate === 25 ? 1.2 : 1.4;
+  const llEMult = Math.round(laEMult * zetaL);
+  let lapLen = 0, stagger = 0, lapWarn = false, spliceLabel = '', staggerFormula = '';
+  if (p.spliceType === 'weld') { stagger = Math.max(35 * p.d, 500); spliceLabel = '焊接（电渣压力焊）'; staggerFormula = `max(35×${p.d}, 500)`; }
+  else if (p.spliceType === 'mech') { stagger = 35 * p.d; spliceLabel = '机械连接（套筒）'; staggerFormula = `35×${p.d}`; }
+  else { lapLen = llEMult * p.d; stagger = Math.round(1.3 * lapLen); lapWarn = p.d > 25; spliceLabel = `绑扎搭接（${p.jointRate === 25 ? '≤25%' : '50%'}）`; staggerFormula = `1.3×l<sub>lE</sub> = 1.3×${lapLen}`; }
+
+  const L_low = bendLen + h1 + nonConnH + lapLen, L_high = L_low + stagger;
+  const nLow = Math.floor(p.barCount / 2), nHigh = p.barCount - nLow;
+  const totalLenMm = nLow * L_low + nHigh * L_high;
+  const totalWeightKg = (totalLenMm / 1000) * 0.00617 * p.d * p.d;
+  const stirrupSpacing = p.sideCover === 'gt5d' ? 500 : Math.min(10 * p.d, 100);
+  const stirrupCount = Math.max(2, Math.floor(Math.max(0, h1 - 100) / stirrupSpacing) + 1);
+  const stirrupRule = p.sideCover === 'gt5d'
+    ? `非复合封闭箍，间距 ≤500 mm 且 ≥2 道（${stirrupCount} 道）`
+    : `非复合封闭箍，d箍≥${Math.ceil(p.d/4)} mm，间距 ≤min(10d,100)=${stirrupSpacing} mm（${stirrupCount} 道）`;
+
+  return { params:p, lookNote:lk.note, lookAdjusted:lk.adjusted, laEMult, labEMult, laE, labE, min06LabE, h1, isStraight, minVertOk, bendLen, bendFormula, colTotalH, Hn, isEmbeddedBase, hnFormula, nonConnH, nonConnFormula, hcMax, zetaL, llEMult, lapLen, stagger, lapWarn, spliceLabel, staggerFormula, L_low, L_high, nLow, nHigh, totalLenMm, totalWeightKg, stirrupSpacing, stirrupCount, stirrupRule };
+}
+
+// Generate perimeter bar positions (shared by cross-section SVG & 3D Skeleton!)
+function getPerimeterBars(b, h, barCount) {
+  const n = Math.max(4, Math.floor(barCount / 2) * 2);
+  let perX = Math.floor((n - 4) / 4), perY = Math.floor((n - 4) / 4), ex = n - 4 - (perX + perY) * 2;
+  while (ex >= 2) { if (b >= h) perX++; else perY++; ex -= 2; }
+  const hx = b / 2, hy = h / 2;
+  const pts = [{ x: -hx, y: -hy, isCorner: true, nx: -1, ny: -1, lbl: '左上角筋' }];
+  for (let i = 1; i <= perX; i++) pts.push({ x: -hx + (b * i) / (perX + 1), y: -hy, isCorner: false, nx: 0, ny: -1, lbl: `后边中部筋#${i}` });
+  pts.push({ x: hx, y: -hy, isCorner: true, nx: 1, ny: -1, lbl: '右上角筋' });
+  for (let i = 1; i <= perY; i++) pts.push({ x: hx, y: -hy + (h * i) / (perY + 1), isCorner: false, nx: 1, ny: 0, lbl: `右边中部筋#${i}` });
+  pts.push({ x: hx, y: hy, isCorner: true, nx: 1, ny: 1, lbl: '右下角筋' });
+  for (let i = perX; i >= 1; i--) pts.push({ x: -hx + (b * i) / (perX + 1), y: hy, isCorner: false, nx: 0, ny: 1, lbl: `前边中部筋#${perX - i + 1}` });
+  pts.push({ x: -hx, y: hy, isCorner: true, nx: -1, ny: 1, lbl: '左下角筋' });
+  for (let i = perY; i >= 1; i--) pts.push({ x: -hx, y: -hy + (h * i) / (perY + 1), isCorner: false, nx: -1, ny: 0, lbl: `左边中部筋#${perY - i + 1}` });
+  return pts;
+}
+
+/* ==================== APP STATE ==================== */
+const S = {
+  theme: (()=>{ try { return localStorage.getItem('pf_c2_theme') || 'light'; } catch { return 'light'; } })(),
+  proj: false, compat16G: false,
+  preset: 'ex21', params: { ...PRESETS.ex21 },
+  stage: '2d', tab: 'params', atlasSub: 'lae',
+  mask: false, revealed: 7, midBar: true,
+  hoverSeg: null, lockedSeg: null, selBarIdx: null,
+  quizAns: {},
+  // 3D Skeleton camera & transparency
+  cam: { yaw: -0.62, pitch: 0.36, zoom: 1.0, tyaw: -0.62, tpitch: 0.36, tzoom: 1.0 },
+  concAlpha: 0.28, hideConc: false
+};
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function svgEl(tag, attrs = {}, txt = null) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  if (txt !== null) el.textContent = txt;
+  return el;
+}
+function toast(msg) {
+  const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+const activeSeg = () => S.hoverSeg || S.lockedSeg || null;
+const isRev = n => !S.mask || n <= S.revealed;
+
+/* ==================== 3D TRANSPARENT FOUNDATION + REBAR SKELETON ENGINE ==================== */
+let skelRAF = null;
+const drag = { active: false, lx: 0, ly: 0, pinch: 0 };
+
+function resizeSkelCanvas() {
+  const cv = document.getElementById('skel-canvas');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const r = cv.getBoundingClientRect();
+  if (r.width < 10) return;
+  cv.width = Math.round(r.width * dpr);
+  cv.height = Math.round(r.height * dpr);
+}
+function kick3D() {
+  if (S.stage !== '3d' || skelRAF) return;
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const sp = 1 - Math.exp(-dt * 11);
+    S.cam.yaw += (S.cam.tyaw - S.cam.yaw) * sp;
+    S.cam.pitch += (S.cam.tpitch - S.cam.pitch) * sp;
+    S.cam.zoom += (S.cam.tzoom - S.cam.zoom) * sp;
+    drawSkeleton3D(computeState(S.params, S.compat16G));
+    const settled = Math.abs(S.cam.tyaw - S.cam.yaw) < 0.002 && Math.abs(S.cam.tpitch - S.cam.pitch) < 0.002 && Math.abs(S.cam.tzoom - S.cam.zoom) < 0.002;
+    if (!settled && S.stage === '3d') skelRAF = requestAnimationFrame(tick);
+    else { S.cam.yaw = S.cam.tyaw; S.cam.pitch = S.cam.tpitch; S.cam.zoom = S.cam.tzoom; drawSkeleton3D(computeState(S.params, S.compat16G)); skelRAF = null; }
+  }
+  skelRAF = requestAnimationFrame(tick);
+}
+
+function drawSkeleton3D(res) {
+  const cv = document.getElementById('skel-canvas');
+  if (!cv || cv.width === 0) return;
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.width / dpr, H = cv.height / dpr;
+  ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, W, H);
+  const p = res.params, dark = S.theme === 'dark';
+
+  // Background gradient + subtle grid
+  const bg = ctx.createRadialGradient(W/2, H*0.48, 30, W/2, H/2, Math.max(W,H)*0.68);
+  if (dark) { bg.addColorStop(0,'#172542'); bg.addColorStop(1,'#080F1D'); }
+  else { bg.addColorStop(0,'#FFFFFF'); bg.addColorStop(1,'#E6EEF8'); }
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = dark ? 'rgba(56,189,248,0.055)' : 'rgba(29,78,216,0.045)';
+  for (let gx = 0; gx < W; gx += 30) { ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+  for (let gy = 0; gy < H; gy += 30) { ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+
+  // World coordinate units (scaled proportionally so foundation + lower column fill canvas gracefully)
+  // Y goes UP: 0 = foundation top, -hjPx = foundation bottom, +colPx = top of cropped shaft
+  const sScale = 0.105; // 1000mm -> 105px (base unit before zoom)
+  const fx = clamp(Math.max(p.b, 600) * 1.45, 920, 1280) * sScale; // half-width X of foundation
+  const fz = clamp(Math.max(p.h, 600) * 1.45, 920, 1280) * sScale; // half-depth Z of foundation
+  const hjPx = clamp(p.hj * 0.115, 62, 162);
+  const cPx = clamp(p.c * 0.15, 9, 18);
+  const yBot = -hjPx;
+  const yMesh = yBot + cPx;
+  const colW = clamp(p.b * 0.088, 38, 72) / 2;
+  const colD = clamp(p.h * 0.088, 38, 72) / 2;
+  const nonPx = clamp(res.nonConnH * 0.072, 58, 128);
+  const stgPx = clamp(res.stagger * 0.052, 34, 72);
+  const lapPx = p.spliceType === 'lap' ? clamp(res.lapLen * 0.042, 32, 54) : 0;
+  const yTopShaft = nonPx + stgPx + lapPx + 58;
+  const yMidCenter = (yBot + yTopShaft) * 0.5;
+
+  const cyaw = Math.cos(S.cam.yaw), syaw = Math.sin(S.cam.yaw);
+  const cp = Math.cos(S.cam.pitch), sp = Math.sin(S.cam.pitch);
+  const fov = 780;
+  const proj = (x, y, z) => {
+    const yy = -(y - yMidCenter); // canvas Y down
+    const x1 = x * cyaw + z * syaw;
+    const z1 = -x * syaw + z * cyaw;
+    const y2 = yy * cp - z1 * sp;
+    const z2 = yy * sp + z1 * cp;
+    const sc = (fov / (fov + z2 + 240)) * S.cam.zoom;
+    return { x: W / 2 + x1 * sc, y: H / 2 + y2 * sc, z: z2, s: sc };
+  };
+
+  // Painter draw queue
+  const queue = [];
+  const pushLine = (a, b, col, lw, seg, dash = null, alpha = 1) => {
+    const p1 = proj(a[0], a[1], a[2]), p2 = proj(b[0], b[1], b[2]);
+    queue.push({ z: (p1.z + p2.z) / 2, draw: () => {
+      const hl = activeSeg();
+      ctx.save();
+      ctx.globalAlpha = (hl && seg && hl !== seg) ? alpha * 0.28 : alpha;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = (hl && seg === hl ? lw + 2.5 : lw) * Math.min(1.4, p1.s);
+      ctx.lineCap = 'round';
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      ctx.restore();
+    }});
+  };
+  const pushDot = (pt, r, fill, stroke, zBias = 0) => {
+    const pp = proj(pt[0], pt[1], pt[2]);
+    queue.push({ z: pp.z + zBias, draw: () => {
+      ctx.beginPath(); ctx.arc(pp.x, pp.y, r * pp.s, 0, Math.PI * 2);
+      ctx.fillStyle = fill; ctx.fill();
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); }
+    }});
+  };
+  const pushFace = (pts3, fill, stroke, zOff = 0) => {
+    const p2 = pts3.map(q => proj(q[0], q[1], q[2]));
+    const zm = p2.reduce((s, q) => s + q.z, 0) / p2.length + zOff;
+    queue.push({ z: zm, draw: () => {
+      ctx.beginPath(); p2.forEach((q, i) => i === 0 ? ctx.moveTo(q.x, q.y) : ctx.lineTo(q.x, q.y));
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); }
+    }});
+  };
+
+  function pushBox(x0, x1, y0, y1, z0, z1, fill, edge, zOff = 0) {
+    const faces = [
+      [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], // front
+      [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]], // back
+      [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]], // left
+      [[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]], // right
+      [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], // top
+      [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]  // bottom
+    ];
+    faces.forEach(f => pushFace(f, fill, edge, zOff));
+  }
+
+  // 1. Concrete Foundation & Column translucent shell (if not hidden)
+  if (!S.hideConc && S.concAlpha > 0.01) {
+    const a = S.concAlpha;
+    const fFill = dark ? `rgba(148,163,184,${a * 0.42})` : `rgba(148,163,184,${a * 0.65})`;
+    const fEdge = dark ? 'rgba(203,213,225,0.48)' : 'rgba(51,65,85,0.55)';
+    pushBox(-fx, fx, yBot, 0, -fz, fz, fFill, fEdge, 14);
+    const cFill = dark ? `rgba(96,165,250,${a * 0.25})` : `rgba(100,116,139,${a * 0.42})`;
+    pushBox(-colW, colW, 0, yTopShaft, -colD, colD, cFill, fEdge, 10);
+  } else {
+    // Wireframe footprint guide
+    pushBox(-fx, fx, yBot, 0, -fz, fz, null, dark ? 'rgba(148,163,184,0.28)' : 'rgba(51,65,85,0.25)', 14);
+  }
+
+  // 2. Non-connection zone translucent green volume inside column
+  pushBox(-colW + 1, colW - 1, 0, nonPx, -colD + 1, colD - 1,
+    dark ? 'rgba(16,185,129,0.10)' : 'rgba(16,185,129,0.12)',
+    'rgba(16,185,129,0.42)', 8);
+
+  // 3. Foundation bottom rebar mesh (bidirectional X & Z)
+  const meshCol = dark ? '#64748B' : '#475569';
+  const gxN = 7, gzN = 7;
+  for (let i = 0; i < gxN; i++) {
+    const x = -fx + 10 + ((fx * 2 - 20) * i) / (gxN - 1);
+    pushLine([x, yMesh - 1.5, -fz + 10], [x, yMesh - 1.5, fz - 10], meshCol, 1.5, null, null, 0.72);
+  }
+  for (let k = 0; k < gzN; k++) {
+    const z = -fz + 10 + ((fz * 2 - 20) * k) / (gzN - 1);
+    pushLine([-fx + 10, yMesh, z], [fx - 10, yMesh, z], meshCol, 1.5, null, null, 0.72);
+  }
+
+  // 4. Straight-anchorage laE translucent reference plane when straight
+  const laEPx = clamp((res.laE / Math.max(1, res.h1)) * (hjPx - cPx), 20, hjPx - cPx - 6);
+  const yLaE = -laEPx;
+  if (res.isStraight) {
+    pushFace([[-fx+6,yLaE,-fz+6],[fx-6,yLaE,-fz+6],[fx-6,yLaE,fz-6],[-fx+6,yLaE,fz-6]],
+      'rgba(16,185,129,0.10)', 'rgba(16,185,129,0.75)', 2);
+  }
+
+  // 5. Foundation anchorage zone closed rectangular stirrups (>5d sparse vs <=5d dense)
+  const stN = p.sideCover === 'gt5d' ? clamp(res.stirrupCount, 2, 4) : clamp(Math.round((hjPx - cPx) / 14), 5, 9);
+  const scCol = p.sideCover === 'gt5d' ? (dark ? '#94A3B8' : '#475569') : '#0D9488';
+  const sxR = colW - 5, szR = colD - 5;
+  for (let i = 0; i < stN; i++) {
+    const sy = -10 - (stN === 1 ? 0.5 : i / (stN - 1)) * Math.max(12, hjPx - cPx - 20);
+    pushLine([-sxR, sy, -szR], [sxR, sy, -szR], scCol, 2.0, null);
+    pushLine([sxR, sy, -szR], [sxR, sy, szR], scCol, 2.0, null);
+    pushLine([sxR, sy, szR], [-sxR, sy, szR], scCol, 2.0, null);
+    pushLine([-sxR, sy, szR], [-sxR, sy, -szR], scCol, 2.0, null);
+  }
+
+  // 6. Real N perimeter 3D column starter bars (corner hooks + middle straight truncation + staggered splice joints!)
+  const bars = getPerimeterBars((colW - 6) * 2, (colD - 6) * 2, p.barCount);
+  const hookPx = res.isStraight ? 18 : clamp(res.bendLen * 0.095, 28, 46);
+  const selPos = S.selBarIdx !== null ? (S.selBarIdx % 2 === 0 ? 'low' : 'high') : null;
+
+  bars.forEach((b, idx) => {
+    const isLow = idx % 2 === 0;
+    const bx = b.x, bz = b.y;
+    const lw = (selPos === (isLow ? 'low' : 'high')) ? 5.2 : 3.6;
+    const midTrunc = res.isStraight && !b.isCorner && S.midBar;
+
+    if (midTrunc) {
+      // Middle bar cleanly terminates at depth laE!
+      pushLine([bx, yLaE, bz], [bx, 0, bz], '#0D9488', lw, 'base');
+      pushDot([bx, yLaE, bz], 3.3, '#0D9488', '#fff', -1);
+    } else {
+      // Full descent to bottom mesh + outward 90° bend hook
+      pushLine([bx, yMesh, bz], [bx, 0, bz], '#2563EB', lw, 'base');
+      const len = Math.hypot(b.nx, b.ny) || 1;
+      const hx = bx + (b.nx / len) * hookPx, hz = bz + (b.ny / len) * hookPx;
+      pushLine([bx, yMesh, bz], [hx, yMesh, hz], '#F59E0B', lw, 'bend');
+    }
+
+    // Exposed non-connection zone segment
+    pushLine([bx, 0, bz], [bx, nonPx, bz], '#10B981', lw, 'nonconn');
+
+    // High bar stagger increment + splice icon
+    const yJoint = isLow ? nonPx : (nonPx + stgPx);
+    if (!isLow) pushLine([bx, nonPx, bz], [bx, yJoint, bz], '#DC2626', lw, 'stagger');
+
+    if (p.spliceType === 'lap') {
+      pushLine([bx, yJoint, bz], [bx, yJoint + lapPx, bz], '#7C3AED', lw, 'lap');
+      pushLine([bx + 3.2, yJoint, bz], [bx + 3.2, yTopShaft, bz], dark ? '#94A3B8' : '#64748B', 2.2, null, [5, 4], 0.65);
+    } else {
+      pushLine([bx, yJoint, bz], [bx, yTopShaft, bz], dark ? '#94A3B8' : '#64748B', 2.2, null, [5, 4], 0.6);
+      if (p.spliceType === 'weld') pushDot([bx, yJoint, bz], 4.2, isLow ? '#2563EB' : '#DC2626', '#fff', -2);
+      else pushDot([bx, yJoint, bz], 4.6, '#334155', '#E2E8F0', -2);
+    }
+  });
+
+  // Sort back-to-front and render!
+  queue.sort((a, b) => b.z - a.z);
+  queue.forEach(item => item.draw());
+
+  // 3D Axis elevation markers with subtle opaque backdrop pills
+  const tag3D = (pt, text, col, align = 'left') => {
+    const pp = proj(pt[0], pt[1], pt[2]);
+    ctx.font = '700 11px var(--font-mono)';
+    const tw = ctx.measureText(text).width + 10;
+    const x = align === 'right' ? clamp(pp.x - tw, 8, W - tw - 8) : clamp(pp.x, 8, W - tw - 8);
+    const y = clamp(pp.y - 9, 44, H - 56);
+    ctx.fillStyle = dark ? 'rgba(9,17,31,0.84)' : 'rgba(255,255,255,0.88)';
+    ctx.fillRect(x, y, tw, 17);
+    ctx.fillStyle = col; ctx.textAlign = 'left';
+    ctx.fillText(text, x + 5, y + 12.5);
+  };
+  tag3D([fx + 14, 0, fz], '基础顶面', dark ? '#E2E8F0' : '#334155', 'left');
+  tag3D([fx + 14, yBot, fz], `基础底 (hj=${p.hj})`, dark ? '#E2E8F0' : '#334155', 'left');
+  if (res.isStraight) tag3D([-fx - 14, yLaE, fz], `laE=${res.laE}`, '#059669', 'right');
+  ctx.restore();
+}
+
+/* ==================== 2D SVG RENDERER (Zero-Overlap Verified) ==================== */
+function drawElev2D(res) {
+  const svg = document.getElementById('elev-svg'); svg.innerHTML = '';
+  const p = res.params, dark = S.theme === 'dark';
+  const concFill = dark ? '#1E293B' : '#E2E8F0', concStroke = dark ? '#94A3B8' : '#334155';
+  const colFill = dark ? '#162238' : '#F1F5F9', paper = dark ? '#0F172A' : '#FFFFFF';
+  const txtMain = dark ? '#E2E8F0' : '#0F172A', txtSub = dark ? '#94A3B8' : '#475569';
+  const hl = activeSeg(), dim = s => (hl && hl !== s ? 'svg-dimmed' : ''), glow = s => (hl === s ? 'svg-active-glow' : '');
+  const showV = (st, s) => (S.mask && !isRev(st) ? '??? mm' : s);
+
+  const defs = svgEl('defs');
+  const pC = svgEl('pattern', { id:'ch2', width:10, height:10, patternUnits:'userSpaceOnUse', patternTransform:'rotate(45)' });
+  pC.appendChild(svgEl('line', { x1:0,y1:0,x2:0,y2:10,stroke:concStroke,'stroke-width':1,opacity:0.28 }));
+  defs.appendChild(pC); svg.appendChild(defs);
+
+  const yFoundBot = 478, foundPxH = clamp(72 + (p.hj - 400) * 0.055, 72, 148), yFoundTop = yFoundBot - foundPxH;
+  const coverPx = clamp(12 + (p.c - 35) * 0.14, 12, 22), yRebarBot = yFoundBot - coverPx;
+  const yBeamTop = 44, beamPxH = clamp(40 + (p.beamH - 350) * 0.032, 40, 66), yBeamBot = yBeamTop + beamPxH;
+  const shaftPxH = yFoundTop - yBeamBot;
+  const yLowTip = yFoundTop - clamp(shaftPxH * clamp(res.nonConnH / Math.max(res.Hn, 1200), 0.18, 0.56), 68, Math.max(76, shaftPxH * 0.58));
+  const staggerPx = clamp(p.spliceType === 'lap' ? 66 + (res.stagger - 900) * 0.025 : 44 + (res.stagger - 500) * 0.026, 40, Math.max(46, Math.min(90, (yLowTip - yBeamBot - 16) * 0.62)));
+  const yHighTip = Math.max(yBeamBot + 16, yLowTip - staggerPx);
+  const lapPx = p.spliceType === 'lap' ? clamp(36 + (res.lapLen - 600) * 0.022, 34, 52) : 0;
+  const xColL = 250, xColR = 390, xColMid = 320, xFoundL = 172, xFoundR = 468;
+
+  svg.appendChild(svgEl('line', { x1:146,y1:yFoundBot,x2:494,y2:yFoundBot,stroke:concStroke,'stroke-width':1.8 }));
+  svg.appendChild(svgEl('rect', { x:xFoundL,y:yFoundTop,width:xFoundR-xFoundL,height:foundPxH,fill:concFill,stroke:concStroke,'stroke-width':2 }));
+  svg.appendChild(svgEl('rect', { x:xFoundL,y:yFoundTop,width:xFoundR-xFoundL,height:foundPxH,fill:'url(#ch2)' }));
+  svg.appendChild(svgEl('rect', { x:192,y:yBeamTop,width:256,height:beamPxH,fill:concFill,stroke:concStroke,'stroke-width':1.8 }));
+  svg.appendChild(svgEl('text', { x:202,y:yBeamTop+beamPxH/2+4,fill:txtMain,'font-size':11,'font-weight':700 }, `梁 hb=${p.beamH}`));
+  svg.appendChild(svgEl('rect', { x:xColL,y:yBeamBot,width:xColR-xColL,height:shaftPxH,fill:colFill,stroke:concStroke,'stroke-width':1.8 }));
+
+  // Non-connection shaded zone (text backed by soft pill so center bar doesn't cut through)
+  const gNon = svgEl('g', { class:`seg-hit ${dim('nonconn')}`, 'data-seg':'nonconn' });
+  gNon.appendChild(svgEl('rect', { x:xColL+2,y:yLowTip,width:xColR-xColL-4,height:yFoundTop-yLowTip,fill:dark?'rgba(16,185,129,0.16)':'#ECFDF5',opacity:0.9 }));
+  const nMid = Math.max(yLowTip+18, Math.min(yFoundTop-42, (yLowTip+yFoundTop-24)/2));
+  gNon.appendChild(svgEl('rect', { x:xColMid-38,y:nMid-16,width:76,height:32,rx:5,fill:dark?'rgba(6,78,59,0.92)':'rgba(236,253,245,0.94)',stroke:'#10B981','stroke-width':0.9 }));
+  gNon.appendChild(svgEl('text', { x:xColMid,y:nMid-3,'text-anchor':'middle',fill:'#10B981','font-size':10.8,'font-weight':800 }, '非连接区'));
+  gNon.appendChild(svgEl('text', { x:xColMid,y:nMid+11,'text-anchor':'middle',fill:'#059669','font-size':9.8,'font-weight':700 }, res.isEmbeddedBase ? '嵌固 ≥Hn/3' : '非嵌固三控'));
+  svg.appendChild(gNon);
+
+  if (p.embedMode === 'no_basement' && p.baseTopElev < 0) {
+    const yZ = yFoundTop - Math.max(28, shaftPxH * clamp((-p.baseTopElev)/res.colTotalH, 0.14, 0.34));
+    svg.appendChild(svgEl('line', { x1:158,y1:yZ,x2:xColL,y2:yZ,stroke:txtSub,'stroke-width':1.2,'stroke-dasharray':'6,3' }));
+    svg.appendChild(svgEl('rect', { x:158,y:yZ-18,width:84,height:15,rx:3,fill:paper,opacity:0.92 }));
+    svg.appendChild(svgEl('text', { x:240,y:yZ-6.5,'text-anchor':'end',fill:txtMain,'font-size':10,'font-weight':700,'font-family':'var(--font-mono)' }, '±0.000 地坪'));
+  }
+
+  // Bottom mesh & c
+  svg.appendChild(svgEl('line', { x1:xFoundL+10,y1:yRebarBot+3,x2:xFoundR-10,y2:yRebarBot+3,stroke:concStroke,'stroke-width':3 }));
+  for (let dx = xFoundL+22; dx <= xFoundR-22; dx += 24) svg.appendChild(svgEl('circle', { cx:dx,cy:yRebarBot+6.5,r:2.2,fill:concStroke }));
+  svg.appendChild(svgEl('line', { x1:xFoundL+14,y1:yRebarBot+4,x2:xFoundL+14,y2:yFoundBot,stroke:concStroke,'stroke-width':1.3 }));
+  svg.appendChild(svgEl('rect', { x:xFoundL+20,y:yFoundBot+2,width:42,height:15,rx:3,fill:paper,stroke:concStroke,'stroke-width':0.8 }));
+  svg.appendChild(svgEl('text', { x:xFoundL+41,y:yFoundBot+13,'text-anchor':'middle',fill:txtMain,'font-size':10,'font-weight':700,'font-family':'var(--font-mono)' }, `c=${p.c}`));
+
+  // Stirrups
+  const stN = p.sideCover === 'gt5d' ? clamp(res.stirrupCount, 2, 4) : clamp(Math.round((yRebarBot - yFoundTop - 10) / 11), 5, 10);
+  for (let i = 0; i < stN; i++) {
+    const sy = yFoundTop + 14 + (stN === 1 ? 0.5 : i/(stN-1)) * Math.max(12, yRebarBot - yFoundTop - 28);
+    const sc = p.sideCover === 'gt5d' ? txtSub : '#0D9488';
+    svg.appendChild(svgEl('line', { x1:xColL+16,y1:sy,x2:xColR-16,y2:sy,stroke:sc,'stroke-width':p.sideCover==='gt5d'?1.8:2.1 }));
+  }
+  svg.appendChild(svgEl('rect', { x:xFoundL+5,y:yFoundTop+8,width:xColL-xFoundL-12,height:29,rx:4,fill:paper,opacity:0.92,stroke:p.sideCover==='gt5d'?concStroke:'#0D9488','stroke-width':0.8 }));
+  svg.appendChild(svgEl('text', { x:(xFoundL+xColL)/2-1,y:yFoundTop+20,'text-anchor':'middle',fill:p.sideCover==='gt5d'?txtMain:'#0D9488','font-size':10,'font-weight':800 }, p.sideCover==='gt5d'?'>5d 疏箍':'≤5d 密箍'));
+  svg.appendChild(svgEl('text', { x:(xFoundL+xColL)/2-1,y:yFoundTop+32,'text-anchor':'middle',fill:txtSub,'font-size':10,'font-weight':700,'font-family':'var(--font-mono)' }, `(${res.stirrupCount}道)`));
+
+  // laE / bent callout
+  const yLaE = res.isStraight ? yFoundTop + (yRebarBot - yFoundTop) * clamp(res.laE / Math.max(1, res.h1), 0.34, 0.9) : yRebarBot;
+  if (res.isStraight) {
+    svg.appendChild(svgEl('line', { x1:xFoundL+6,y1:yLaE,x2:xFoundR-6,y2:yLaE,stroke:'#10B981','stroke-width':1.3,'stroke-dasharray':'5,3' }));
+    const py = clamp(yLaE-17, yFoundTop+42, yFoundBot-22);
+    svg.appendChild(svgEl('rect', { x:xFoundL+6,y:py,width:66,height:15,rx:3,fill:dark?'#064E3B':'#ECFDF5',stroke:'#10B981','stroke-width':0.9 }));
+    svg.appendChild(svgEl('text', { x:xFoundL+39,y:py+11,'text-anchor':'middle',fill:dark?'#6EE7B7':'#047857','font-size':9.8,'font-weight':800,'font-family':'var(--font-mono)' }, `laE=${res.laE}`));
+  } else {
+    svg.appendChild(svgEl('rect', { x:xFoundL+6,y:yFoundTop+42,width:xColL-xFoundL-12,height:30,rx:4,fill:dark?'#451A03':'#FFFBEB',stroke:'#F59E0B','stroke-width':1 }));
+    svg.appendChild(svgEl('text', { x:(xFoundL+xColL)/2,y:yFoundTop+54,'text-anchor':'middle',fill:dark?'#FCD34D':'#92400E','font-size':9.8,'font-weight':800 }, 'h1<laE'));
+    svg.appendChild(svgEl('text', { x:(xFoundL+xColL)/2,y:yFoundTop+67,'text-anchor':'middle',fill:dark?'#FBBF24':'#B45309','font-size':9.8,'font-weight':700 }, '弯锚15d'));
+  }
+
+  const xLow = xColL + 24, xMid = xColMid, xHigh = xColR - 24;
+  const bendPx = res.isStraight ? 24 : clamp(46 + (res.bendLen - 200) * 0.06, 46, 66);
+  const selPos = S.selBarIdx !== null ? (S.selBarIdx % 2 === 0 ? 'low' : 'high') : null;
+  if (S.midBar) {
+    if (res.isStraight) {
+      svg.appendChild(svgEl('line', { x1:xMid,y1:yLaE,x2:xMid,y2:yLowTip,stroke:'#0D9488','stroke-width':3.5 }));
+      svg.appendChild(svgEl('line', { x1:xMid-5,y1:yLaE,x2:xMid+5,y2:yLaE,stroke:'#0D9488','stroke-width':2.2 }));
+      const lY = clamp(yLaE-14, yFoundTop+14, yFoundBot-32);
+      svg.appendChild(svgEl('line', { x1:xMid+5,y1:yLaE,x2:xColR+6,y2:lY+7,stroke:'#0D9488','stroke-width':1,'stroke-dasharray':'2,2' }));
+      svg.appendChild(svgEl('rect', { x:xColR+6,y:lY-6,width:66,height:26,rx:4,fill:dark?'#042F2E':'#F0FDFA',stroke:'#14B8A6' }));
+      svg.appendChild(svgEl('text', { x:xColR+39,y:lY+5,'text-anchor':'middle',fill:'#14B8A6','font-size':9.8,'font-weight':800 }, '中部筋可'));
+      svg.appendChild(svgEl('text', { x:xColR+39,y:lY+16,'text-anchor':'middle',fill:'#14B8A6','font-size':9.8,'font-weight':800 }, '截断于laE'));
+    } else {
+      svg.appendChild(svgEl('path', { d:`M ${xMid} ${yLowTip} L ${xMid} ${yRebarBot-6} Q ${xMid} ${yRebarBot} ${xMid+6} ${yRebarBot} L ${xMid+bendPx*0.65} ${yRebarBot}`, fill:'none',stroke:txtSub,'stroke-width':3,'stroke-dasharray':'5,3' }));
+    }
+  }
+
+  const segL = (x1,y1,x2,y2,c,seg,w=5.5) => svg.appendChild(svgEl('line',{x1,y1,x2,y2,stroke:c,'stroke-width':hl===seg?w+2.5:w,'stroke-linecap':'round',class:`seg-hit ${dim(seg)} ${glow(seg)}`,'data-seg':seg}));
+  const segB = (xv,xt,c,seg,w=5.5) => { const d=xt<xv?-1:1; svg.appendChild(svgEl('path',{d:`M ${xv} ${yRebarBot-8} Q ${xv} ${yRebarBot} ${xv+d*6} ${yRebarBot} L ${xt} ${yRebarBot}`,fill:'none',stroke:c,'stroke-width':hl===seg?w+2.5:w,'stroke-linecap':'round',class:`seg-hit ${dim(seg)} ${glow(seg)}`,'data-seg':seg})); };
+
+  const wL = selPos==='low'?7:5.5, wH = selPos==='high'?7:5.5;
+  segB(xLow,xLow-bendPx,'#F59E0B','bend',wL); segL(xLow,yRebarBot-8,xLow,yFoundTop,'#3B82F6','base',wL); segL(xLow,yFoundTop,xLow,yLowTip,'#10B981','nonconn',wL);
+  if (p.spliceType==='lap') { segL(xLow,yLowTip,xLow,yLowTip-lapPx,'#8B5CF6','lap',wL); svg.appendChild(svgEl('line',{x1:xLow+8,y1:yLowTip,x2:xLow+8,y2:yBeamTop+10,stroke:txtSub,'stroke-width':3,'stroke-dasharray':'6,4',opacity:0.7})); }
+  else { svg.appendChild(svgEl('line',{x1:xLow,y1:yLowTip,x2:xLow,y2:yBeamTop+10,stroke:txtSub,'stroke-width':3,'stroke-dasharray':'6,4',opacity:0.65})); if(p.spliceType==='weld') svg.appendChild(svgEl('ellipse',{cx:xLow,cy:yLowTip,rx:6.5,ry:4.5,fill:'#2563EB',stroke:paper})); else svg.appendChild(svgEl('rect',{x:xLow-6,y:yLowTip-9,width:12,height:18,rx:2,fill:'#334155',stroke:paper})); }
+  svg.appendChild(svgEl('rect',{x:xLow-18,y:yFoundTop-22,width:36,height:16,rx:4,fill:'#1D4ED8'}));
+  svg.appendChild(svgEl('text',{x:xLow,y:yFoundTop-10.5,'text-anchor':'middle',fill:'#fff','font-size':10,'font-weight':800},'低位'));
+
+  segB(xHigh,xHigh+bendPx,'#F59E0B','bend',wH); segL(xHigh,yRebarBot-8,xHigh,yFoundTop,'#3B82F6','base',wH); segL(xHigh,yFoundTop,xHigh,yLowTip,'#10B981','nonconn',wH); segL(xHigh,yLowTip,xHigh,yHighTip,'#EF4444','stagger',wH);
+  if (p.spliceType==='lap') { const e=Math.max(yBeamTop+16,yHighTip-lapPx); segL(xHigh,yHighTip,xHigh,e,'#8B5CF6','lap',wH); svg.appendChild(svgEl('line',{x1:xHigh-8,y1:yHighTip,x2:xHigh-8,y2:yBeamTop+10,stroke:txtSub,'stroke-width':3,'stroke-dasharray':'6,4',opacity:0.7})); }
+  else { svg.appendChild(svgEl('line',{x1:xHigh,y1:yHighTip,x2:xHigh,y2:yBeamTop+10,stroke:txtSub,'stroke-width':3,'stroke-dasharray':'6,4',opacity:0.65})); if(p.spliceType==='weld') svg.appendChild(svgEl('ellipse',{cx:xHigh,cy:yHighTip,rx:6.5,ry:4.5,fill:'#DC2626',stroke:paper})); else svg.appendChild(svgEl('rect',{x:xHigh-6,y:yHighTip-9,width:12,height:18,rx:2,fill:'#334155',stroke:paper})); }
+  svg.appendChild(svgEl('rect',{x:xHigh-18,y:yFoundTop-22,width:36,height:16,rx:4,fill:'#BE123C'}));
+  svg.appendChild(svgEl('text',{x:xHigh,y:yFoundTop-10.5,'text-anchor':'middle',fill:'#fff','font-size':10,'font-weight':800},'高位'));
+
+  const drawE = (y,lbl,t) => { svg.appendChild(svgEl('polygon',{points:`118,${y} 112,${y-9} 124,${y-9}`,fill:paper,stroke:txtSub,'stroke-width':1.3})); svg.appendChild(svgEl('line',{x1:72,y1:y-9,x2:130,y2:y-9,stroke:txtSub})); svg.appendChild(svgEl('text',{x:74,y:y-13,fill:txtMain,'font-size':11.5,'font-weight':700,'font-family':'var(--font-mono)'},t)); svg.appendChild(svgEl('text',{x:74,y:y+12,fill:txtSub,'font-size':10.5,'font-weight':600},lbl)); };
+  drawE(yBeamTop,'首层顶',p.embedMode==='no_basement'?`${(p.layerH/1000).toFixed(2)}m`:(p.embedMode==='basement_bottom'?'±0.00m':'嵌固面'));
+  drawE(yFoundTop,'基础顶',p.embedMode==='no_basement'?`${(p.baseTopElev/1000).toFixed(2)}m`:'底板顶');
+  drawE(yFoundBot,'基础底',p.embedMode==='no_basement'?`${((p.baseTopElev-p.hj)/1000).toFixed(2)}m`:`-${(p.hj/1000).toFixed(2)}m`);
+
+  svg.appendChild(svgEl('line',{x1:148,y1:yBeamBot,x2:148,y2:yFoundTop,stroke:txtMain,'stroke-width':1.3}));
+  svg.appendChild(svgEl('rect',{x:16,y:(yBeamBot+yFoundTop)/2-18,width:122,height:35,rx:6,fill:paper,stroke:concStroke}));
+  svg.appendChild(svgEl('text',{x:77,y:(yBeamBot+yFoundTop)/2-3,'text-anchor':'middle',fill:txtSub,'font-size':10,'font-weight':700},'柱净高 Hn'));
+  svg.appendChild(svgEl('text',{x:77,y:(yBeamBot+yFoundTop)/2+12,'text-anchor':'middle',fill:txtMain,'font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},showV(4,`${res.Hn} mm`)));
+  svg.appendChild(svgEl('line',{x1:148,y1:yFoundTop,x2:148,y2:yFoundBot,stroke:'#3B82F6','stroke-width':1.4}));
+  svg.appendChild(svgEl('rect',{x:16,y:(yFoundTop+yFoundBot)/2-12,width:122,height:24,rx:6,fill:dark?'#1E3A8A':'#EFF6FF',stroke:'#60A5FA'}));
+  svg.appendChild(svgEl('text',{x:77,y:(yFoundTop+yFoundBot)/2+4,'text-anchor':'middle',fill:dark?'#BFDBFE':'#1E40AF','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`hj=${p.hj} mm`));
+
+  const addD = (y1,y2,lbl,val,col,seg,bl,bd) => {
+    const g=svgEl('g',{class:`seg-hit ${dim(seg)} ${glow(seg)}`,'data-seg':seg}); const x=492;
+    g.appendChild(svgEl('line',{x1:x,y1,x2:x,y2,stroke:col,'stroke-width':hl===seg?2.5:1.7}));
+    g.appendChild(svgEl('line',{x1:x-5,y1,x2:x+5,y2:y1,stroke:col,'stroke-width':1.7})); g.appendChild(svgEl('line',{x1:x-5,y1:y2,x2:x+5,y2:y2,stroke:col,'stroke-width':1.7}));
+    const py=clamp((y1+y2)/2-17,10,500);
+    g.appendChild(svgEl('rect',{x:x+8,y:py,width:184,height:34,rx:6,fill:dark?bd:bl,stroke:col,'stroke-width':1.3}));
+    g.appendChild(svgEl('text',{x:x+100,y:py+13,'text-anchor':'middle',fill:col,'font-size':10.8,'font-weight':700},lbl));
+    g.appendChild(svgEl('text',{x:x+100,y:py+27,'text-anchor':'middle',fill:txtMain,'font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},val));
+    svg.appendChild(g);
+  };
+  addD(yFoundTop,yRebarBot,'基础内高度 h1 = hj − c',showV(3,`${res.h1} mm`),'#3B82F6','base','#EFF6FF','#172554');
+  addD(yLowTip,yFoundTop,res.isEmbeddedBase?'非连接区 Hn/3':'非连接区 三控取大',showV(4,`${res.nonConnH} mm`),'#10B981','nonconn','#ECFDF5','#064E3B');
+  addD(yHighTip,yLowTip,p.spliceType==='weld'?'焊接错开 max(35d,500)':p.spliceType==='mech'?'机械错开 35d':'绑扎错开 1.3 llE',showV(6,`+${res.stagger} mm`),'#EF4444','stagger','#FEF2F2','#450A0A');
+  if(p.spliceType==='lap') addD(Math.max(yBeamTop+16,yHighTip-lapPx),yHighTip,`绑扎搭接 llE=${res.llEMult}d`,showV(5,`${res.lapLen} mm`),'#8B5CF6','lap','#F5F3FF','#2E1065');
+
+  const bTxt=`弯折a(外包)=${res.isStraight?'max(6d,150)':'15d'}=${showV(2,res.bendLen+'mm')}`, bW=Math.max(216,bTxt.length*7.6+22), bX=Math.min(690-bW,xHigh+bendPx+10);
+  const gB=svgEl('g',{class:`seg-hit ${dim('bend')} ${glow('bend')}`,'data-seg':'bend'});
+  gB.appendChild(svgEl('line',{x1:xHigh,y1:yFoundBot+24,x2:xHigh+bendPx,y2:yFoundBot+24,stroke:'#F59E0B','stroke-width':1.8}));
+  gB.appendChild(svgEl('rect',{x:bX,y:yFoundBot+9,width:bW,height:30,rx:6,fill:dark?'#451A03':'#FFFBEB',stroke:'#F59E0B','stroke-width':1.4}));
+  gB.appendChild(svgEl('text',{x:bX+bW/2,y:yFoundBot+28,'text-anchor':'middle',fill:dark?'#FCD34D':'#92400E','font-size':10.8,'font-weight':800,'font-family':'var(--font-mono)'},bTxt));
+  svg.appendChild(gB);
+
+  svg.querySelectorAll('.seg-hit').forEach(n=>{
+    const seg=n.getAttribute('data-seg');
+    n.addEventListener('mouseenter',()=>{S.hoverSeg=seg;refreshVisuals(res);});
+    n.addEventListener('mouseleave',()=>{S.hoverSeg=null;refreshVisuals(res);});
+    n.addEventListener('click',()=>{S.lockedSeg=S.lockedSeg===seg?null:seg;refreshVisuals(res);});
+  });
+}
+
+function drawCrossSVG(res) {
+  const svg = document.getElementById('cross-svg'); svg.innerHTML = '';
+  const p = res.params, dark = S.theme === 'dark', txt = dark ? '#E2E8F0' : '#334155';
+  const sc = Math.min(156 / p.b, 118 / p.h), rw = p.b * sc, rh = p.h * sc, cx = 132, cy = 90, rx = cx - rw / 2, ry = cy - rh / 2;
+  svg.appendChild(svgEl('rect',{x:rx,y:ry,width:rw,height:rh,rx:3,fill:dark?'#1E293B':'#E2E8F0',stroke:txt,'stroke-width':2}));
+  svg.appendChild(svgEl('text',{x:cx,y:ry-8,'text-anchor':'middle',fill:txt,'font-size':11,'font-weight':700,'font-family':'var(--font-mono)'},`b=${p.b}mm`));
+  svg.appendChild(svgEl('text',{x:rx-10,y:cy,'text-anchor':'middle',fill:txt,'font-size':11,'font-weight':700,'font-family':'var(--font-mono)',transform:`rotate(-90 ${rx-10} ${cy})`},`hc=${p.h}`));
+  svg.appendChild(svgEl('rect',{x:rx+12,y:ry+12,width:rw-24,height:rh-24,rx:5,fill:'none',stroke:txt,'stroke-width':2}));
+  const pts = getPerimeterBars(rw-34, rh-34, p.barCount);
+  pts.forEach((pt, idx) => {
+    const px = cx + pt.x, py = cy + pt.y, low = idx % 2 === 0;
+    const g = svgEl('g', { style:'cursor:pointer' });
+    if (S.selBarIdx === idx) g.appendChild(svgEl('circle',{cx:px,cy:py,r:9.5,fill:'none',stroke:'#F59E0B','stroke-width':2.2}));
+    g.appendChild(svgEl('circle',{cx:px,cy:py,r:pt.isCorner?5.6:4.8,fill:low?'#2563EB':'#DC2626',stroke:'#fff','stroke-width':1.4}));
+    g.addEventListener('click', () => { S.selBarIdx = S.selBarIdx === idx ? null : idx; renderAll(); });
+    svg.appendChild(g);
+  });
+  svg.appendChild(svgEl('text',{x:cx,y:176,'text-anchor':'middle',fill:txt,'font-size':10.8,'font-weight':700},`${p.barCount}根 ${p.steel} Φ${p.d}`));
+  document.getElementById('lg-low').textContent = res.nLow;
+  document.getElementById('lg-high').textContent = res.nHigh;
+  document.getElementById('cross-desc').textContent = `截面 ${p.b}×${p.h} mm，相邻分两批交错连接。`;
+  const insp = document.getElementById('bar-inspector');
+  if (S.selBarIdx !== null && S.selBarIdx < pts.length) {
+    const b = pts[S.selBarIdx], low = S.selBarIdx % 2 === 0;
+    insp.innerHTML = `<strong>${b.lbl}</strong> · <span style="color:${low?'#2563EB':'#DC2626'};font-weight:800;">${low?'低位':'高位'}</span> · 单根 <strong>${S.mask && !isRev(low?5:7)?'???':(low?res.L_low:res.L_high)} mm</strong><br/>${b.isCorner?'角筋必须伸至底板钢筋网上并弯折。':(res.isStraight?`直锚工况中部筋可截断于 laE=${res.laE}mm。`:'弯锚工况所有插筋均须伸至底板弯折 15d。')}`;
+  } else insp.innerHTML = `基础内箍筋：<strong>${res.stirrupRule}</strong>`;
+}
+
+function refreshVisuals(res) {
+  if (S.stage === '2d') drawElev2D(res);
+  else drawSkeleton3D(res);
+  const hl = activeSeg();
+  document.querySelectorAll('#formula-box .f-pill').forEach(b => b.classList.toggle('hl', b.dataset.seg === hl));
+  document.querySelectorAll('#steps-list .step-card').forEach(c => c.classList.toggle('active', c.dataset.seg === hl));
+}
+
+/* ==================== RENDER RIGHT TABS & SHELL ==================== */
+function renderAll() {
+  // Sync selects for 22G101 vs 16G compat
+  const steels = S.compat16G ? ALL_STEELS : STEELS_22G;
+  const concs = S.compat16G ? ALL_CONCRETES : CONC_22G;
+  document.getElementById('inp-steel').innerHTML = steels.map(s => `<option value="${s}">${s}${s==='HRB335'?' [16G旧标]':''}</option>`).join('');
+  document.getElementById('inp-concrete').innerHTML = concs.map(c => `<option value="${c}">${c==='C60'?'≥C60':c}${c==='C20'?' [16G旧标]':''}</option>`).join('');
+
+  const res = computeState(S.params, S.compat16G);
+  if (res.lookAdjusted) { S.params = { ...res.params }; toast(res.lookNote); }
+  const p = res.params;
+
+  document.getElementById('inp-steel').value = p.steel;
+  document.getElementById('inp-seismic').value = p.seismic;
+  document.getElementById('inp-concrete').value = p.concrete;
+  document.getElementById('inp-d').value = p.d; document.getElementById('val-d').textContent = `${p.d} mm`;
+  document.getElementById('inp-hj').value = p.hj; document.getElementById('val-hj').textContent = `${p.hj} mm`;
+  document.getElementById('inp-c').value = p.c; document.getElementById('val-c').textContent = `${p.c} mm`;
+  document.getElementById('inp-layerh').value = p.layerH; document.getElementById('val-layerh').textContent = `${p.layerH} mm`;
+  document.getElementById('inp-elev').value = p.baseTopElev; document.getElementById('val-elev').textContent = `${(p.baseTopElev/1000).toFixed(2)} m`;
+  document.getElementById('inp-beamh').value = p.beamH; document.getElementById('val-beamh').textContent = `${p.beamH} mm`;
+  document.getElementById('inp-barcnt').value = p.barCount; document.getElementById('val-barcnt').textContent = `${p.barCount} 根`;
+  document.getElementById('inp-b').value = p.b; document.getElementById('val-b').textContent = `${p.b} mm`;
+  document.getElementById('inp-h').value = p.h; document.getElementById('val-h').textContent = `${p.h} mm`;
+  document.getElementById('wrap-elev').classList.toggle('hidden', p.embedMode !== 'no_basement');
+  document.getElementById('wrap-rate').classList.toggle('hidden', p.spliceType !== 'lap');
+  document.getElementById('lae-chip').textContent = `laE = ${res.laEMult}d = ${res.laE} mm`;
+  document.getElementById('mat-warn').classList.toggle('hidden', !res.lookNote); document.getElementById('mat-warn').textContent = res.lookNote;
+  document.getElementById('hj-warn').classList.toggle('hidden', res.minVertOk);
+  if (!res.minVertOk) document.getElementById('hj-warn').textContent = `⚠ h1=${res.h1} < 0.6labE=${res.min06LabE}mm，不满足弯锚最小直锚段！请加厚至 ≥${res.min06LabE+p.c}mm。`;
+  document.getElementById('lap-warn').classList.toggle('hidden', !res.lapWarn);
+  if (res.lapWarn) document.getElementById('lap-warn').textContent = `d=${p.d}>25mm 受拉不宜绑扎搭接。`;
+
+  const anchL = document.getElementById('anch-lbl');
+  anchL.textContent = res.isStraight ? `✓ 直锚 max(6d,150)=${res.bendLen}` : (res.minVertOk ? `↺ 弯锚 15d=${res.bendLen}` : '⚠ 不足 0.6labE');
+  anchL.style.color = res.isStraight ? 'var(--ok)' : (res.minVertOk ? 'var(--warn)' : 'var(--err)');
+  const maxSc = Math.max(1500, res.laE * 1.45, res.h1 * 1.08), pct = v => clamp((v / maxSc) * 100, 0, 100);
+  document.getElementById('tz-d').style.width = `${pct(res.min06LabE)}%`;
+  document.getElementById('tz-b').style.left = `${pct(res.min06LabE)}%`;
+  document.getElementById('tz-b').style.width = `${Math.max(0, pct(res.laE) - pct(res.min06LabE))}%`;
+  document.getElementById('tz-s').style.left = `${pct(res.laE)}%`;
+  document.getElementById('tm-06').style.left = `${pct(res.min06LabE)}%`;
+  document.getElementById('tm-lae').style.left = `${pct(res.laE)}%`;
+  document.getElementById('t-cur').style.left = `${pct(Math.max(0, res.h1))}%`;
+  document.getElementById('thresh-readout').textContent = `h1=${res.h1} | laE=${res.laE}`;
+
+  document.querySelectorAll('[data-sidecover]').forEach(b=>b.classList.toggle('active',b.dataset.sidecover===p.sideCover));
+  document.querySelectorAll('[data-embed]').forEach(b=>b.classList.toggle('active',b.dataset.embed===p.embedMode));
+  document.querySelectorAll('[data-splice]').forEach(b=>b.classList.toggle('active',b.dataset.splice===p.spliceType));
+  document.querySelectorAll('[data-rate]').forEach(b=>b.classList.toggle('active',Number(b.dataset.rate)===p.jointRate));
+  document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b.dataset.preset===S.preset));
+  document.getElementById('btn-mask').classList.toggle('active-mask', S.mask);
+  document.getElementById('teacher-note').classList.toggle('hidden', S.preset !== 'ex21');
+
+  document.getElementById('status-badges').innerHTML =
+    `<span class="badge ${res.isStraight?'badge-ok':'badge-warn'}">${res.isStraight?`✓ 直锚 (${res.bendLen})`:`↺ 弯锚 15d (${res.bendLen})`}</span>` +
+    `<span class="badge ${res.isEmbeddedBase?'badge-info':'badge-purple'}">${res.isEmbeddedBase?`嵌固 Hn/3=${res.nonConnH}`:`非嵌固 三控=${res.nonConnH}`}</span>` +
+    `<span class="badge badge-neutral">${p.sideCover==='gt5d'?`>5d 疏箍`:`≤5d 密箍`}</span>`;
+
+  const skelTag = document.getElementById('skel-mode-tag');
+  skelTag.className = `badge ${res.isStraight ? 'badge-ok' : 'badge-warn'}`;
+  skelTag.textContent = res.isStraight ? '直锚（中部筋可截断）' : '弯锚 15d（全部伸底）';
+
+  // Formula bar
+  const m = (st, v) => (S.mask && !isRev(st) ? '???' : v), lowM = S.mask && !isRev(5), hiM = S.mask && !isRev(7);
+  document.getElementById('formula-box').innerHTML = `
+    <div class="formula-row">
+      <span class="f-head" style="color:var(--c-base);">L<sub>低位</sub> =</span>
+      <button class="f-pill" data-seg="bend" type="button"><span class="lbl">弯折a</span><span>${m(2,res.bendLen)}</span></button>+
+      <button class="f-pill" data-seg="base" type="button"><span class="lbl">基础内h<sub>1</sub></span><span>${m(3,res.h1)}</span></button>+
+      <button class="f-pill" data-seg="nonconn" type="button"><span class="lbl">外露区</span><span>${m(4,res.nonConnH)}</span></button>
+      ${p.spliceType==='lap'?`+<button class="f-pill" data-seg="lap" type="button"><span class="lbl">搭接l<sub>lE</sub></span><span>${m(5,res.lapLen)}</span></button>`:''}=
+      <span class="f-res low ${lowM?'masked':''}" id="res-low">${lowM?'点击揭晓':`${res.L_low} mm`}</span>
+    </div>
+    <div class="formula-row">
+      <span class="f-head" style="color:var(--c-stg);">L<sub>高位</sub> =</span>
+      <button class="f-pill" data-seg="base" type="button"><span class="lbl">L<sub>低位</sub></span><span>${lowM?'???':res.L_low}</span></button>+
+      <button class="f-pill" data-seg="stagger" type="button"><span class="lbl">错开ΔL</span><span>${m(6,res.stagger)}</span></button>=
+      <span class="f-res high ${hiM?'masked':''}" id="res-high">${hiM?'点击揭晓':`${res.L_high} mm`}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;">
+      <span>总长度：<strong class="tnum">${hiM?'???':`${res.totalLenMm} mm`}</strong></span>
+      <span>总米数：<strong class="tnum">${hiM?'??':`${(res.totalLenMm/1000).toFixed(2)} m`}</strong></span>
+      <span>理论总重(0.00617d²)：<strong class="tnum">${hiM?'??':`${res.totalWeightKg.toFixed(2)} kg`}</strong></span>
+    </div>`;
+  document.querySelectorAll('#formula-box .f-pill').forEach(b=>{
+    const seg=b.dataset.seg;
+    b.addEventListener('mouseenter',()=>{S.hoverSeg=seg;refreshVisuals(res);});
+    b.addEventListener('mouseleave',()=>{S.hoverSeg=null;refreshVisuals(res);});
+    b.addEventListener('click',()=>{S.lockedSeg=S.lockedSeg===seg?null:seg;refreshVisuals(res);});
+  });
+  if(lowM) document.getElementById('res-low').addEventListener('click',()=>{S.revealed=Math.max(S.revealed,5);renderAll();});
+  if(hiM) document.getElementById('res-high').addEventListener('click',()=>{S.revealed=7;renderAll();});
+
+  // Atlas table
+  const isLap = S.atlasSub === 'lle';
+  document.querySelectorAll('[data-atlassub]').forEach(b=>b.classList.toggle('active',b.dataset.atlassub===S.atlasSub));
+  let h = `<table class="atlas"><thead><tr><th rowspan="2">级别</th><th rowspan="2">抗震</th><th colspan="${concs.length}">${isLap?`抗震搭接 l<sub>lE</sub> (ζ<sub>l</sub>=${res.zetaL})`:'抗震锚固 l<sub>aE</sub>'} · 单位 d</th></tr><tr>`;
+  concs.forEach(c=>{ h+=`<th class="${c===p.concrete?'hl-ch':''}">${c==='C60'?'≥C60':c}</th>`; });
+  h+=`</tr></thead><tbody>`;
+  steels.forEach(st=>{ SEISMICS.forEach((sei,si)=>{
+    const rH = st===p.steel && sei.id===p.seismic;
+    h+=`<tr class="${st==='HRB335'?'legacy':''}">`;
+    if(si===0) h+=`<td class="lbl ${st===p.steel?'hl-r':''}" rowspan="3">${st}${st==='HRB335'?'<br><small>[淘汰]</small>':''}</td>`;
+    h+=`<td class="lbl ${rH?'hl-r':''}">${sei.label}</td>`;
+    concs.forEach(cc=>{
+      const raw = LAE_TABLE[st][sei.id][cc]; if(raw==null){ h+=`<td class="na">—</td>`; return; }
+      const dv = v => isLap ? Math.round(v*res.zetaL) : v;
+      const t = Array.isArray(raw) ? `${dv(p.d>25?raw[1]:raw[0])}${p.d>25?'*':''}` : `${dv(st==='HRB335'&&p.d>25?Math.round(raw*1.1):raw)}`;
+      h+=`<td class="vc ${(rH&&cc===p.concrete)?'hl-cell':(rH?'hl-r':(cc===p.concrete?'hl-c':''))}" data-st="${st}" data-sei="${sei.id}" data-cc="${cc}">${t}</td>`;
+    });
+    h+=`</tr>`;
+  }); });
+  document.getElementById('atlas-wrap').innerHTML = h + `</tbody></table>`;
+  document.querySelectorAll('#atlas-wrap td.vc').forEach(td=>td.addEventListener('click',()=>{
+    S.preset=null; S.params.steel=td.dataset.st; S.params.seismic=td.dataset.sei; S.params.concrete=td.dataset.cc; renderAll();
+  }));
+  document.getElementById('atlas-readout').innerHTML = isLap
+    ? `当前：<strong>${p.steel}·${p.concrete}·d=${p.d}</strong> → <strong>l<sub>lE</sub>=${res.llEMult}d=${res.llEMult*p.d}mm</strong>`
+    : `当前：<strong>${p.steel}·${p.concrete}·d=${p.d}</strong> → <strong>l<sub>aE</sub>=${res.laEMult}d=${res.laE}mm</strong>`;
+
+  // 7-step table
+  const steps = [
+    {n:1,seg:'base',name:'判断锚固条件（22G101 l<sub>aE</sub>）',calc:`l<sub>aE</sub>=${res.laEMult}×${p.d}=${res.laE}；h<sub>1</sub>=${res.h1} ${res.isStraight?'≥ 直锚':'< 弯锚'}`},
+    {n:2,seg:'bend',name:'底部弯折长度 a（外包投影）',calc:`a = ${res.bendFormula} = <strong>${res.bendLen} mm</strong>`},
+    {n:3,seg:'base',name:'基础内竖向高度 h<sub>1</sub>',calc:`h<sub>1</sub> = h<sub>j</sub> − c = ${p.hj} − ${p.c} = <strong>${res.h1} mm</strong>`},
+    {n:4,seg:'nonconn',name:'伸出基础非连接区长度',calc:`H<sub>n</sub>=${res.Hn}；外露=${res.nonConnFormula}=<strong>${res.nonConnH} mm</strong>`},
+    {n:5,seg:p.spliceType==='lap'?'lap':'base',name:`低位插筋长度 (${res.nLow} 根)`,calc:`L<sub>低位</sub>=${res.bendLen}+${res.h1}+${res.nonConnH}${p.spliceType==='lap'?`+${res.lapLen}`:''}=<strong>${res.L_low} mm</strong>`},
+    {n:6,seg:'stagger',name:'相邻接头错开距离 ΔL',calc:`ΔL = ${res.staggerFormula} = <strong>${res.stagger} mm</strong>`},
+    {n:7,seg:'stagger',name:`高位插筋 (${res.nHigh} 根) 与总量`,calc:`L<sub>高位</sub>=<strong>${res.L_high} mm</strong>；总长 ${res.totalLenMm} mm (${res.totalWeightKg.toFixed(2)} kg)`}
+  ];
+  document.getElementById('steps-list').innerHTML = steps.map(s=>`<div class="step-card ${activeSeg()===s.seg?'active':''}" data-seg="${s.seg}" data-sn="${s.n}"><div class="step-num">${s.n}</div><div><div style="font-weight:800;font-size:13px;">${s.name}</div><div class="tnum" style="font-size:12px;color:var(--ink-2);margin-top:2px;">${isRev(s.n)?s.calc:`<span class="step-curtain">点击揭晓第 ${s.n} 步</span>`}</div></div></div>`).join('');
+  document.querySelectorAll('#steps-list .step-card').forEach(c=>c.addEventListener('click',()=>{
+    const sn=Number(c.dataset.sn);
+    if(!isRev(sn)){S.revealed=Math.max(S.revealed,sn);renderAll();} else {S.lockedSeg=S.lockedSeg===c.dataset.seg?null:c.dataset.seg;refreshVisuals(res);}
+  }));
+
+  // Quiz tab
+  let ok=0; QUIZ_DATA.forEach(q=>{if(S.quizAns[q.id]===q.ans)ok++;});
+  document.getElementById('quiz-score').textContent = `已答对：${ok} / ${QUIZ_DATA.length}`;
+  document.getElementById('quiz-list').innerHTML = QUIZ_DATA.map(q=>{
+    const ch=S.quizAns[q.id], done=ch!==undefined;
+    return `<div class="q-card"><div class="q-stem">${q.stem}</div>
+      <div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt ${done?(i===q.ans?'correct':(i===ch?'wrong':'')):''}" data-qid="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${done?`<div class="q-exp">${ch===q.ans?'✅ 正确！':'❌ 再想想：'}${q.exp}<br/><button class="btn" data-qload="${q.id}" style="margin-top:6px;" type="button">↗ 一键载入左侧图纸验证</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('#quiz-list .q-opt').forEach(b=>b.addEventListener('click',()=>{S.quizAns[b.dataset.qid]=Number(b.dataset.i);renderAll();}));
+  document.querySelectorAll('[data-qload]').forEach(b=>b.addEventListener('click',()=>{
+    const q=QUIZ_DATA.find(x=>x.id===b.dataset.qload);
+    if(q.custom){S.preset=null;S.params={...q.custom};} else {S.preset=q.preset;S.params={...PRESETS[q.preset]};}
+    S.lockedSeg=q.seg; S.mask=false; S.revealed=7; renderAll(); toast('已载入本题工况并高亮对应部位');
+  }));
+
+  drawCrossSVG(res);
+  refreshVisuals(res);
+}
+
+/* ==================== BOOT & EVENTS ==================== */
+function switchTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.id===`tab-${t}`));
+}
+function init() {
+  document.documentElement.setAttribute('data-theme', S.theme);
+  document.getElementById('btn-theme').textContent = S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{
+    S.theme = S.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('pf_c2_theme',S.theme);}catch{}
+    document.documentElement.setAttribute('data-theme', S.theme);
+    document.getElementById('btn-theme').textContent = S.theme==='dark'?'☀ 浅色':'🌙 深色';
+    renderAll();
+  });
+  document.getElementById('btn-proj').addEventListener('click',()=>{
+    S.proj=!S.proj; document.body.classList.toggle('proj-mode',S.proj);
+    document.getElementById('btn-proj').classList.toggle('active',S.proj);
+    if(S.proj&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+    else if(!S.proj&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  });
+  document.getElementById('btn-mask').addEventListener('click',()=>{
+    S.mask=!S.mask; S.revealed=S.mask?0:7; if(S.mask)switchTab('steps'); renderAll();
+  });
+  document.addEventListener('keydown',e=>{
+    if(S.mask && !['INPUT','SELECT'].includes(e.target.tagName) && (e.code==='Space'||e.code==='ArrowRight')){
+      e.preventDefault(); if(S.revealed<7){S.revealed++;renderAll();}
+    }
+  });
+  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+    S.preset=b.dataset.preset; S.params={...PRESETS[b.dataset.preset]}; S.selBarIdx=null; S.lockedSeg=null; renderAll();
+  }));
+  document.getElementById('chk-compat16g').addEventListener('change',e=>{S.compat16G=e.target.checked;renderAll();toast(e.target.checked?'已显示 16G 兼容项':'已切回纯 22G101');});
+  document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{
+    S.stage=b.dataset.stage;
+    document.querySelectorAll('[data-stage]').forEach(x=>x.classList.toggle('active',x.dataset.stage===S.stage));
+    document.getElementById('stage-2d').classList.toggle('hidden',S.stage!=='2d');
+    document.getElementById('stage-3d').classList.toggle('hidden',S.stage!=='3d');
+    if(S.stage==='3d'){resizeSkelCanvas();kick3D();} else renderAll();
+  }));
+  document.getElementById('chk-midbar').addEventListener('change',e=>{S.midBar=e.target.checked;renderAll();});
+  document.getElementById('skel-alpha').addEventListener('input',e=>{S.concAlpha=Number(e.target.value)/100;drawSkeleton3D(computeState(S.params,S.compat16G));});
+  document.getElementById('skel-hide-conc').addEventListener('change',e=>{S.hideConc=e.target.checked;drawSkeleton3D(computeState(S.params,S.compat16G));});
+  document.querySelectorAll('[data-cam]').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.cam;
+    if(k==='front'){S.cam.tyaw=0;S.cam.tpitch=0.04;S.cam.tzoom=1.05;}
+    else if(k==='top'){S.cam.tyaw=-0.35;S.cam.tpitch=1.05;S.cam.tzoom=0.95;}
+    else {S.cam.tyaw=-0.62;S.cam.tpitch=0.36;S.cam.tzoom=1.0;}
+    kick3D();
+  }));
+  const cv=document.getElementById('skel-canvas');
+  cv.addEventListener('pointerdown',e=>{drag.active=true;drag.lx=e.clientX;drag.ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag.active)return;S.cam.tyaw+=((e.clientX-drag.lx)*0.009);S.cam.tpitch=clamp(S.cam.tpitch+(e.clientY-drag.ly)*0.009,-0.6,1.35);drag.lx=e.clientX;drag.ly=e.clientY;kick3D();});
+  cv.addEventListener('pointerup',()=>drag.active=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.tzoom=clamp(S.cam.tzoom*(e.deltaY>0?0.92:1.08),0.55,2.2);kick3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.stage==='3d'){resizeSkelCanvas();drawSkeleton3D(computeState(S.params,S.compat16G));}});
+
+  document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+  document.getElementById('goto-atlas').addEventListener('click',()=>switchTab('atlas'));
+  document.querySelectorAll('[data-atlassub]').forEach(b=>b.addEventListener('click',()=>{S.atlasSub=b.dataset.atlassub;renderAll();}));
+  document.getElementById('reveal-next').addEventListener('click',()=>{S.mask=true;S.revealed=Math.min(7,S.revealed+1);renderAll();});
+  document.getElementById('reveal-all').addEventListener('click',()=>{S.mask=false;S.revealed=7;renderAll();});
+  document.getElementById('remask').addEventListener('click',()=>{S.mask=true;S.revealed=0;renderAll();});
+
+  const bind=(id,k,num=true)=>document.getElementById(id).addEventListener('input',e=>{S.preset=null;S.params[k]=num?Number(e.target.value):e.target.value;renderAll();});
+  bind('inp-steel','steel',false); bind('inp-seismic','seismic',false); bind('inp-concrete','concrete',false);
+  bind('inp-d','d'); bind('inp-hj','hj'); bind('inp-c','c'); bind('inp-layerh','layerH'); bind('inp-elev','baseTopElev'); bind('inp-beamh','beamH'); bind('inp-barcnt','barCount'); bind('inp-b','b'); bind('inp-h','h');
+  document.querySelectorAll('[data-sidecover]').forEach(b=>b.addEventListener('click',()=>{S.preset=null;S.params.sideCover=b.dataset.sidecover;renderAll();}));
+  document.querySelectorAll('[data-embed]').forEach(b=>b.addEventListener('click',()=>{S.preset=null;S.params.embedMode=b.dataset.embed;if(b.dataset.embed!=='no_basement')S.params.baseTopElev=0;else if(S.params.baseTopElev===0)S.params.baseTopElev=-800;renderAll();}));
+  document.querySelectorAll('[data-splice]').forEach(b=>b.addEventListener('click',()=>{S.preset=null;S.params.spliceType=b.dataset.splice;renderAll();}));
+  document.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{S.preset=null;S.params.jointRate=Number(b.dataset.rate);renderAll();}));
+
+  // Tooltips
+  const pop=document.getElementById('tooltip-pop');
+  document.addEventListener('mouseover',e=>{if(e.target.classList?.contains('k-tip')){pop.textContent=e.target.dataset.tip;const r=e.target.getBoundingClientRect();pop.style.left=`${clamp(r.left,10,window.innerWidth-290)}px`;pop.style.top=`${r.bottom+6}px`;pop.classList.add('show');}});
+  document.addEventListener('mouseout',e=>{if(e.target.classList?.contains('k-tip'))pop.classList.remove('show');});
+
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>

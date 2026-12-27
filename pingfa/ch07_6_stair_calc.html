@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第7章 7.6 · 板式楼梯梯段钢筋构造与算量</title>
+<style>
+:root{--bg:#FFF5F6;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#FFF8F9;--card-muted:#FFEBEF;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(225,29,72,.05);--accent:#E11D48;--accent-2:#BE123C;--accent-soft:rgba(225,29,72,.10);--aura-1:rgba(225,29,72,.12);--aura-2:rgba(244,114,182,.09);--c1:#E11D48;--c2:#2563EB;--c3:#059669;--c4:#D97706;--c5:#7C3AED;--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#120B10;--bg-elev:rgba(24,16,22,.84);--card:#191219;--card-soft:#221821;--card-muted:#2D1F2B;--ink:#F8FAFC;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(248,113,113,.14);--line-strong:rgba(248,113,113,.28);--grid-line:rgba(251,113,133,.055);--accent:#FB7185;--accent-2:#F43F5E;--accent-soft:rgba(251,113,133,.16);--aura-1:rgba(225,29,72,.18);--aura-2:rgba(190,18,60,.12);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#E11D48,#BE123C);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0;box-shadow:0 6px 16px -6px rgba(225,29,72,.55)}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{background:var(--accent);color:#120B10;border-color:var(--accent)}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#120B10}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(380px,1fr);gap:14px;align-items:start}
+@media(max-width:1080px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+@media(max-width:640px){.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px}
+.kpi .kl{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .kv{font-family:var(--font-mono);font-size:15.5px;font-weight:900;color:var(--ink);margin-top:2px}
+.kpi.hi{border-color:var(--accent);background:var(--accent-soft)}
+.kpi.hi .kv{color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.8px;min-width:620px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:6px 5px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+table.sched td.left{text-align:left;font-size:11px}
+table.sched tr.tot td{background:var(--accent-soft);font-weight:900;color:var(--accent)}
+.cmp-bar{margin-top:10px;padding:9px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px}
+.bar-track{height:9px;border-radius:999px;background:var(--card-muted);overflow:hidden;margin:4px 0}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.f label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:6px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="text"],.f input[type="number"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:12px;font-weight:700;padding:7px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb:hover{border-color:var(--accent);color:var(--accent)}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .sb.active{color:#120B10}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.2px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:11.6px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.6px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tip-box{margin-top:9px;padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.6}
+.tip-warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding-top:6px}
+.legend-row span{display:inline-flex;align-items:center;gap:4px}
+.swatch{width:11px;height:4px;border-radius:2px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">AT</div>
+    <div>
+      <h1>板式楼梯梯段钢筋构造与算量 <span class="pill">第7章 · 7.6 · 22G101-2</span></h1>
+      <div class="sub">斜长几何换算 cosα · AT 型 4 类钢筋算量 · 光圆 2×6.25d 弯钩 · ATc 双层双向对比</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="ex" type="button">【教材例题】AT1 C25 四级抗震（梁200×400，宽1100）</button>
+    <button class="chip" data-pre="std" type="button">AT2 C30 HRB400 标准工程</button>
+    <button class="chip" data-pre="atc" type="button">ATc 抗震双层双向对比</button>
+    <button class="chip" data-pre="steep" type="button">陡坡楼梯（放大 1/cosα 影响）</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 工程详图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 构件钢筋骨架</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 720 405" style="width:100%;height:auto;display:block"></svg>
+        <div class="legend-row">
+          <span><i class="swatch" style="background:#E11D48"></i>1号高端负筋 / ATc上面筋</span>
+          <span><i class="swatch" style="background:#D97706"></i>2号低端负筋</span>
+          <span><i class="swatch" style="background:#2563EB"></i>3号下部受力纵筋</span>
+          <span><i class="swatch" style="background:#059669"></i>4号分布筋（HPB300加2×6.25d）</span>
+          <span><i class="swatch" style="background:#7C3AED"></i>Ln/H/斜长 几何三角形</span>
+        </div>
+      </div>
+
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass" id="hud-3d-title">3D 梯段斜坡钢筋骨架</span>
+          <span class="glass"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="chk-pure" type="checkbox" style="margin:0">纯骨架</label></span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 展示斜向纵筋+负筋+分布筋</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="kpi-strip"></div>
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <span>实时钢筋算量明细表（单位：长度 mm，总长 m，重量 kg，线密度 = 0.00617·d²）：</span>
+          <span id="tbl-mode-lbl" style="color:var(--accent)">AT 型 4 类钢筋</span>
+        </div>
+        <table class="sched" id="sched-tbl"></table>
+        <div class="cmp-bar" id="cmp-box"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 参数与构造</button>
+        <button class="tb" data-tab="c" type="button">2. 22G101-2 规范速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>梯板构造体系切换（实时对比配筋量）</span></div>
+          <div class="seg">
+            <button class="sb active" data-sys="AT" type="button">AT 普通型（上负筋+下通长）</button>
+            <button class="sb" data-sys="ATc" type="button">ATc 抗震型（双层双向通长）</button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>楼梯几何与斜率参数</span><span class="badge b-info tnum" id="slope-lbl">α=26.6° · 1/cosα=1.118</span></div>
+          <div class="g2">
+            <div class="f"><label><span>水平净跨 Ln (mm)</span><span class="val" id="v-Ln">3000</span></label><input id="in-Ln" type="range" min="1800" max="4200" step="100" value="3000"></div>
+            <div class="f"><label><span>踏步总高 H (mm)</span><span class="val" id="v-H">1500</span></label><input id="in-H" type="range" min="900" max="2600" step="50" value="1500"></div>
+            <div class="f"><label><span>踏步级数 n</span><span class="val" id="v-n">10</span></label><input id="in-n" type="range" min="6" max="16" step="1" value="10"></div>
+            <div class="f"><label><span>梯板宽 B (mm)</span><span class="val" id="v-B">1100</span></label><input id="in-B" type="range" min="900" max="2000" step="50" value="1100"></div>
+            <div class="f"><label><span>梯板厚 h (mm)</span><span class="val" id="v-h">120</span></label><input id="in-h" type="range" min="100" max="180" step="10" value="120"></div>
+            <div class="f"><label><span>梯梁宽 bw (mm)</span><span class="val" id="v-bw">200</span></label><input id="in-bw" type="range" min="180" max="400" step="20" value="200"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>材料、保护层与锚固参数（对应教材例题）</span></div>
+          <div class="g2">
+            <div class="f"><label><span>混凝土等级</span></label><select id="in-conc"><option value="C25">C25（例题）</option><option value="C30">C30</option><option value="C35">C35</option></select></div>
+            <div class="f"><label><span>抗震等级</span></label><select id="in-grade"><option value="四级">四级（例题）</option><option value="三级">三级</option><option value="二级">二级</option><option value="一级">一级</option></select></div>
+            <div class="f"><label><span>锚固系数 lab/d</span><span class="val" id="v-lab">27d</span></label><input id="in-lab" type="range" min="25" max="44" step="1" value="27"></div>
+            <div class="f"><label><span>保护层 c (mm)</span><span class="val" id="v-c">15</span></label><input id="in-c" type="range" min="15" max="30" step="5" value="15"></div>
+            <div class="f"><label><span>纵筋起步距 (mm)</span><span class="val" id="v-st">50</span></label><input id="in-st" type="range" min="15" max="100" step="5" value="50"></div>
+            <div class="f"><label><span>低端负筋锚固</span></label><select id="in-lowmode"><option value="la">la（PPT默认）</option><option value="hook">0.35lab+15d（同高端）</option></select></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>四类钢筋规格设置</span></div>
+          <div class="g2">
+            <div class="f"><label><span>上部负筋/面筋 d</span><span class="val" id="v-dTop">10 mm</span></label><input id="in-dTop" type="range" min="8" max="16" step="2" value="10"></div>
+            <div class="f"><label><span>上部筋间距 sTop</span><span class="val" id="v-sTop">150 mm</span></label><input id="in-sTop" type="range" min="100" max="250" step="25" value="150"></div>
+            <div class="f"><label><span>下部受力筋 d</span><span class="val" id="v-dBot">12 mm</span></label><input id="in-dBot" type="range" min="8" max="18" step="2" value="12"></div>
+            <div class="f"><label><span>下部筋间距 sBot</span><span class="val" id="v-sBot">150 mm</span></label><input id="in-sBot" type="range" min="100" max="250" step="25" value="150"></div>
+            <div class="f"><label><span>分布筋 dDist</span><span class="val" id="v-dDist">6 mm</span></label><input id="in-dDist" type="range" min="6" max="10" step="2" value="6"></div>
+            <div class="f"><label><span>分布筋间距 sDist</span><span class="val" id="v-sDist">200 mm</span></label><input id="in-sDist" type="range" min="150" max="300" step="25" value="200"></div>
+          </div>
+          <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:12px">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer">
+              <input id="in-plain" type="checkbox" checked> 分布筋为光圆钢筋 HPB300（自动加 2×6.25d 弯钩）
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <div style="font-size:12.5px;margin-bottom:8px;color:var(--ink-2)"><strong>斜坡换算核心口诀：</strong>「<strong>先求斜长再乘坡，上钩 0.35lab+15d，下筋伸梁取大值，光圆分布加双钩</strong>」。</div>
+        <table class="codes">
+          <thead><tr><th>钢筋类别</th><th>AT 型公式（PPT 7.6）</th><th>ATc 型公式（PPT 对比）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>高端上部筋</strong></td><td><code>(h-2c) + (Ln/4)/cosα + (0.35lab+15d)</code></td><td rowspan="2"><code>Ln/cosα + la + (0.4la+15d)</code><br><span style="color:var(--muted)">全跨通长布置</span></td></tr>
+            <tr><td><strong>低端上部筋</strong></td><td><code>(h-2c) + (Ln/4)/cosα + la</code>（或同1号筋）</td></tr>
+            <tr><td><strong>下部受力筋</strong></td><td><code>Ln/cosα + 2×max((bw/2)/cosα, 5d)</code></td><td><code>Ln/cosα + 2×max(5d, h)</code></td></tr>
+            <tr><td><strong>分布筋长度</strong></td><td colspan="2"><code>B梯 - 2c</code>（若为 <strong>HPB300 光圆钢筋</strong>，加 <code>2×6.25d</code> 半圆弯钩）</td></tr>
+            <tr><td><strong>分布筋根数</strong></td><td>下部：<code>净跨踏步数 + 1</code><br>上部：<code>(⌈(Ln/4/cosα)/s⌉ + 1) × 2</code></td><td>上下全跨：<br><code>(⌈(Ln/cosα)/s⌉ + 1) × 2</code></td></tr>
+            <tr><td><strong>纵筋根数</strong></td><td colspan="2"><code>⌈(B梯 - 2×起步距) / 间距⌉ + 1</code>（常见起步 50mm；公式简记也写作 B-2c）</td></tr>
+          </tbody>
+        </table>
+        <div class="tip-box tip-warn">
+          <strong>22G101-2 与 16G101-2 关键提示：</strong><br>
+          • <code>cosα = Ln / √(Ln² + H²)</code>，坡度越陡（如 H/Ln 从 0.5 增至 0.83），<code>1/cosα</code> 从 <strong>1.118</strong> 飙升至 <strong>1.302</strong>，斜长和用钢量显著增加！<br>
+          • 22G101-2 对梯板高端支座负筋伸入梁内锚固明确取 <code>0.35lab + 15d</code>，且分布筋采用光圆 HPB300 时不可漏算两端 <code>180°</code> 弯钩（<code>2×6.25d</code>）。<br>
+          • 本课件例题参数紧扣 PPT（2）p.10~11：<code>C25</code>、四级抗震、梯梁 <code>200×400</code>、梯板宽 <code>1100mm</code>、<code>lab=27d</code>、<code>c=15mm</code>、起步 <code>50mm</code>。
+        </div>
+        <div class="tip-box">
+          <strong>算量防错 3 检查：</strong><br>
+          ① <code>AT</code> 上部负筋斜段长度是 <code>(Ln/4)/cosα</code>，不是直接 <code>Ln/4</code>！<br>
+          ② 下部受力筋伸梁取 <code>max((bw/2)/cosα, 5d)</code>，梁宽越窄越易由 <code>5d</code> 控制。<br>
+          ③ 重量换算：<code>m(kg) = 总长(m) × 0.00617 × d²</code>（d 取 mm）。
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const PRESETS = {
+  ex:    { sys:'AT',  code:'AT1', conc:'C25', grade:'四级', Ln:3000, H:1500, n:10, B:1100, h:120, bw:200, bh:400, labK:27, c:15, start:50, dTop:10, sTop:150, dBot:12, sBot:150, dDist:6, sDist:200, plain:true,  lowMode:'la' },
+  std:   { sys:'AT',  code:'AT2', conc:'C30', grade:'三级', Ln:3300, H:1650, n:11, B:1400, h:130, bw:250, bh:500, labK:35, c:20, start:50, dTop:10, sTop:150, dBot:12, sBot:150, dDist:8, sDist:200, plain:true,  lowMode:'la' },
+  atc:   { sys:'ATc', code:'ATc1',conc:'C25', grade:'四级', Ln:3000, H:1500, n:10, B:1100, h:120, bw:250, bh:500, labK:27, c:15, start:50, dTop:12, sTop:150, dBot:12, sBot:150, dDist:8, sDist:200, plain:true,  lowMode:'la' },
+  steep: { sys:'AT',  code:'AT3', conc:'C25', grade:'四级', Ln:2400, H:2000, n:12, B:1200, h:120, bw:200, bh:400, labK:27, c:15, start:50, dTop:10, sTop:150, dBot:12, sBot:150, dDist:6, sDist:200, plain:true,  lowMode:'la' }
+};
+
+const QUIZ = [
+  { id:'q1', s:'1. 某 AT 型楼梯水平净跨 Ln=3000mm、总高 H=1500mm，则坡度系数 1/cosα 约为？', o:['1.050','1.118','1.250','1.500'], a:1, e:'斜长 = √(3000²+1500²) = 3354mm，故 cosα = 3000/3354 = 0.8944，1/cosα = 1.118。', pre:'ex' },
+  { id:'q2', s:'2. 按 PPT 7.6 公式，AT 型高端支座上部负筋（1号筋）单根长度计算式为？', o:['(h-2c) + Ln/4 + la','(h-2c) + (Ln/4)/cosα + (0.35lab+15d)','Ln/cosα + 2×5d','B - 2c + 2×6.25d'], a:1, e:'高端负筋包含直钩长(h-2c)、跨内斜直长(Ln/4)/cosα、以及支座内锚固长度(0.35lab+15d)。', pre:'ex' },
+  { id:'q3', s:'3. 分布筋采用光圆钢筋 HPB300 时，单根长度除了“梯板宽 B - 2c”外还须增加？', o:['2×5d','2×6.25d（两端180°弯钩）','15d','无需增加'], a:1, e:'根据规范及 PPT 第 7 页提示，光圆钢筋（HPB300）端部需设 180° 弯钩，两侧合计加长 2×6.25d。', pre:'std' },
+  { id:'q4', s:'4. 同等净跨 Ln 与板宽 B 条件下，ATc 型相比 AT 型总用钢量显著增高的主要原因是？', o:['板厚变厚','采用双层双向全跨通长纵筋及双层全跨分布筋','保护层变大','梁宽变宽'], a:1, e:'ATc 为抗震加强型楼梯，上部纵筋和双层分布筋均需全跨通长拉通，而非仅布置在支座 Ln/4 范围内。', pre:'atc' }
+];
+
+const S = {
+  theme: (()=>{try{return localStorage.getItem('pf_c2_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'ex', p:{...PRESETS.ex}, pure:false,
+  cam:{yaw:-0.56,pitch:0.36,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+
+function unitWt(d) { return 0.00617 * d * d; }
+
+function computeModel(p, forceSys = null) {
+  const sys = forceSys || p.sys;
+  const Lslope = Math.hypot(p.Ln, p.H);
+  const cosA = p.Ln / Lslope;
+  const invCos = Lslope / p.Ln;
+  const angleDeg = Math.atan2(p.H, p.Ln) * 180 / Math.PI;
+  const labTop = p.labK * p.dTop;
+  const laTop = labTop;
+  const hookDist = p.plain ? 2 * 6.25 * p.dDist : 0;
+
+  const nTop = Math.ceil(Math.max(0, p.B - 2 * p.start) / p.sTop) + 1;
+  const nBot = Math.ceil(Math.max(0, p.B - 2 * p.start) / p.sBot) + 1;
+  const distLen = Math.max(0, p.B - 2 * p.c) + hookDist;
+  const distSym = p.plain ? `A${p.dDist}@${p.sDist}` : `C${p.dDist}@${p.sDist}`;
+
+  const items = [];
+  if (sys === 'AT') {
+    const hHook = Math.max(0, p.h - 2 * p.c);
+    const qSlope = (p.Ln / 4) / cosA;
+    const highAnch = 0.35 * labTop + 15 * p.dTop;
+    const lowAnch = p.lowMode === 'hook' ? highAnch : laTop;
+    const len1 = hHook + qSlope + highAnch;
+    const len2 = hHook + qSlope + lowAnch;
+    const extBeam = Math.max((p.bw / 2) / cosA, 5 * p.dBot);
+    const len3 = Lslope + 2 * extBeam;
+    const nDistLow = p.n + 1;
+    const nDistTop = (Math.ceil(qSlope / p.sDist) + 1) * 2;
+
+    items.push(
+      { id:'1号', name:'高端上部负筋', spec:`C${p.dTop}@${p.sTop}`, d:p.dTop, len:len1, cnt:nTop, col:'#E11D48',
+        formula:`(${p.h}-2×${p.c}) + (${(p.Ln/4).toFixed(0)}/${cosA.toFixed(3)}) + (0.35×${labTop}+15×${p.dTop})` },
+      { id:'2号', name:'低端上部负筋', spec:`C${p.dTop}@${p.sTop}`, d:p.dTop, len:len2, cnt:nTop, col:'#D97706',
+        formula: p.lowMode==='hook'
+          ? `(${p.h}-2×${p.c}) + (${(p.Ln/4).toFixed(0)}/${cosA.toFixed(3)}) + (0.35×${labTop}+15×${p.dTop})`
+          : `(${p.h}-2×${p.c}) + (${(p.Ln/4).toFixed(0)}/${cosA.toFixed(3)}) + ${laTop}(la)` },
+      { id:'3号', name:'下部受力纵筋', spec:`C${p.dBot}@${p.sBot}`, d:p.dBot, len:len3, cnt:nBot, col:'#2563EB',
+        formula:`${Lslope.toFixed(0)} + 2×max((${p.bw/2}/${cosA.toFixed(3)}), ${5*p.dBot})` },
+      { id:'4a', name:'下部踏步分布筋', spec:distSym, d:p.dDist, len:distLen, cnt:nDistLow, col:'#059669',
+        formula:`(${p.B}-2×${p.c})${p.plain?'+2×6.25×'+p.dDist:''}；根数=${p.n}+1` },
+      { id:'4b', name:'上部负筋分布筋', spec:distSym, d:p.dDist, len:distLen, cnt:nDistTop, col:'#059669',
+        formula:`(${p.B}-2×${p.c})${p.plain?'+2×6.25×'+p.dDist:''}；根数=(⌈${qSlope.toFixed(0)}/${p.sDist}⌉+1)×2` }
+    );
+  } else {
+    const anchHigh = 0.4 * laTop + 15 * p.dTop;
+    const lenTop = Lslope + laTop + anchHigh;
+    const extAtc = Math.max(5 * p.dBot, p.h);
+    const lenBot = Lslope + 2 * extAtc;
+    const nDistAll = (Math.ceil(Lslope / p.sDist) + 1) * 2;
+    items.push(
+      { id:'1号', name:'上部通长纵筋', spec:`C${p.dTop}@${p.sTop}`, d:p.dTop, len:lenTop, cnt:nTop, col:'#E11D48',
+        formula:`${Lslope.toFixed(0)} + ${laTop}(la) + (0.4×${laTop}+15×${p.dTop})` },
+      { id:'3号', name:'下部通长纵筋', spec:`C${p.dBot}@${p.sBot}`, d:p.dBot, len:lenBot, cnt:nBot, col:'#2563EB',
+        formula:`${Lslope.toFixed(0)} + 2×max(5×${p.dBot}, ${p.h})` },
+      { id:'4号', name:'双层全跨分布筋', spec:distSym, d:p.dDist, len:distLen, cnt:nDistAll, col:'#059669',
+        formula:`(${p.B}-2×${p.c})${p.plain?'+2×6.25×'+p.dDist:''}；根数=(⌈${Lslope.toFixed(0)}/${p.sDist}⌉+1)×2` }
+    );
+  }
+
+  let totalLenM = 0, totalWt = 0;
+  items.forEach(it => {
+    it.len = Math.round(it.len);
+    it.totM = (it.len / 1000) * it.cnt;
+    it.wt = it.totM * unitWt(it.d);
+    totalLenM += it.totM;
+    totalWt += it.wt;
+  });
+
+  return { sys, Lslope, cosA, invCos, angleDeg, labTop, laTop, items, totalLenM, totalWt, hookDist };
+}
+
+function draw2D(m) {
+  const svg = document.getElementById('svg-2d'); svg.innerHTML = '';
+  const p = S.p, dark = S.theme === 'dark';
+  const ink = dark ? '#F1F5F9' : '#0F172A';
+  const sub = dark ? '#94A3B8' : '#475569';
+  const concFill = dark ? '#29202B' : '#E2E8F0';
+  const beamFill = dark ? '#382B3A' : '#CBD5E1';
+  const maskT = s => S.mask ? '???' : s;
+
+  svg.appendChild(se('text',{x:20,y:24,fill:sub,'font-size':11.5,'font-weight':800},
+    `${p.code}（${p.sys==='ATc'?'双层双向通长':'常规分离配筋'}）斜坡剖面与直角三角形换算`));
+
+  // Scale drawing cleanly inside box x:[115..555], y:[70..310]
+  const maxW = 390, maxH = 215;
+  const sc = Math.min(maxW / p.Ln, maxH / p.H);
+  const drawW = p.Ln * sc, drawH = p.H * sc;
+  const x0 = 145 + (maxW - drawW) / 2;
+  const y0 = 285 - (maxH - drawH) / 2;
+  const x1 = x0 + drawW, y1 = y0 - drawH;
+  const slabT = clamp(p.h * sc * 1.15, 16, 26);
+  const beamW = clamp(p.bw * sc * 1.35, 28, 44);
+  const beamH = clamp(p.bh * sc * 1.15, 50, 74);
+
+  // Right triangle geometry overlay (Ln, H, Lslope, alpha)
+  svg.appendChild(se('polygon',{points:`${x0},${y0+slabT} ${x1},${y0+slabT} ${x1},${y1+slabT}`,fill:dark?'rgba(124,58,237,.12)':'rgba(124,58,237,.07)',stroke:'#7C3AED','stroke-width':1.3,'stroke-dasharray':'6,4'}));
+  // Right angle marker
+  svg.appendChild(se('path',{d:`M${x1-12},${y0+slabT} L${x1-12},${y0+slabT-12} L${x1},${y0+slabT-12}`,fill:'none',stroke:'#7C3AED','stroke-width':1.3}));
+  // Slope angle arc
+  const arcR = 34;
+  const ang = Math.atan2(drawH, drawW);
+  svg.appendChild(se('path',{d:`M${x0+arcR},${y0+slabT} A${arcR},${arcR} 0 0 0 ${x0+arcR*Math.cos(ang)},${y0+slabT-arcR*Math.sin(ang)}`,fill:'none',stroke:'#E11D48','stroke-width':1.6}));
+  svg.appendChild(se('text',{x:x0+arcR+10,y:y0+slabT-10,fill:'#E11D48','font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`α=${m.angleDeg.toFixed(1)}°`));
+
+  // Beams TL (Low & High)
+  svg.appendChild(se('rect',{x:x0-beamW,y:y0-2,width:beamW,height:beamH,rx:2,fill:beamFill,stroke:ink,'stroke-width':1.7}));
+  svg.appendChild(se('text',{x:x0-beamW/2,y:y0+beamH/2+3,'text-anchor':'middle',fill:ink,'font-size':9.5,'font-weight':800},'TL'));
+  svg.appendChild(se('text',{x:x0-beamW/2,y:y0+beamH+13,'text-anchor':'middle',fill:sub,'font-size':9,'font-family':'var(--font-mono)'},`${p.bw}×${p.bh}`));
+
+  svg.appendChild(se('rect',{x:x1,y:y1-2,width:beamW,height:beamH,rx:2,fill:beamFill,stroke:ink,'stroke-width':1.7}));
+  svg.appendChild(se('text',{x:x1+beamW/2,y:y1+beamH/2+3,'text-anchor':'middle',fill:ink,'font-size':9.5,'font-weight':800},'TL'));
+  svg.appendChild(se('text',{x:x1+beamW/2,y:y1-8,'text-anchor':'middle',fill:sub,'font-size':9,'font-family':'var(--font-mono)'},`${p.bw}×${p.bh}`));
+
+  // Concrete stepped slab polygon
+  const pts = [[x0, y0]];
+  const nSt = clamp(p.n, 6, 16), dx = drawW / nSt, dy = drawH / nSt;
+  for (let i = 0; i < nSt; i++) {
+    pts.push([x0 + i * dx, y0 - (i + 1) * dy], [x0 + (i + 1) * dx, y0 - (i + 1) * dy]);
+  }
+  pts.push([x1, y1 + slabT], [x0, y0 + slabT]);
+  svg.appendChild(se('polygon',{points:pts.map(pt=>pt.map(v=>v.toFixed(1)).join(',')).join(' '),fill:concFill,stroke:ink,'stroke-width':1.8}));
+
+  // 3号下部受力纵筋 (blue)
+  const bExt = clamp(Math.max((p.bw/2)/m.cosA, 5*p.dBot) * sc * 0.9, 14, beamW - 6);
+  svg.appendChild(se('path',{
+    d:`M${x0-bExt},${y0+slabT-5+bExt*drawH/drawW} L${x0},${y0+slabT-5} L${x1},${y1+slabT-5} L${x1+bExt},${y1+slabT-5-bExt*drawH/drawW}`,
+    fill:'none',stroke:'#2563EB','stroke-width':2.7,'stroke-linecap':'round','stroke-linejoin':'round'
+  }));
+
+  // 上部钢筋 (1号高端 / 2号低端 or ATc通长)
+  if (p.sys === 'ATc') {
+    svg.appendChild(se('path',{
+      d:`M${x0-bExt-4},${y0+16} L${x0-bExt-4},${y0+4} L${x0},${y0+4} L${x1},${y1+4} L${x1+bExt+6},${y1+4} L${x1+bExt+6},${y1+16}`,
+      fill:'none',stroke:'#E11D48','stroke-width':2.5,'stroke-linecap':'round','stroke-linejoin':'round'
+    }));
+    // Full distribution dots top & bottom
+    for (let i = 1; i < nSt; i++) {
+      const f = i / nSt;
+      svg.appendChild(se('circle',{cx:x0+drawW*f,cy:y0-drawH*f+slabT-8,r:2.3,fill:'#059669'}));
+      svg.appendChild(se('circle',{cx:x0+drawW*f,cy:y0-drawH*f+7,r:2.3,fill:'#059669'}));
+    }
+  } else {
+    const qdx = drawW * 0.25, qdy = drawH * 0.25;
+    // 1号高端负筋 (rose-red)
+    svg.appendChild(se('path',{
+      d:`M${x1+beamW-6},${y1+16} L${x1+beamW-6},${y1+4} L${x1},${y1+4} L${x1-qdx},${y1+4+qdy}`,
+      fill:'none',stroke:'#E11D48','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'
+    }));
+    // 2号低端负筋 (amber)
+    svg.appendChild(se('path',{
+      d:`M${x0-beamW+6},${y0+16} L${x0-beamW+6},${y0+4} L${x0},${y0+4} L${x0+qdx},${y0+4-qdy}`,
+      fill:'none',stroke:'#D97706','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'
+    }));
+    // Distribution dots bottom + top Ln/4 zones
+    for (let i = 0; i <= nSt; i++) {
+      const f = i / nSt;
+      svg.appendChild(se('circle',{cx:x0+drawW*f,cy:y0-drawH*f+slabT-8,r:2.3,fill:'#059669'}));
+    }
+    for (let i = 0; i <= 2; i++) {
+      const f = i * 0.11;
+      svg.appendChild(se('circle',{cx:x0+drawW*f,cy:y0-drawH*f+7,r:2.1,fill:'#059669'}));
+      svg.appendChild(se('circle',{cx:x1-drawW*f,cy:y1+drawH*f+7,r:2.1,fill:'#059669'}));
+    }
+  }
+
+  // Labels & Dimensions
+  svg.appendChild(se('text',{x:(x0+x1)/2,y:y0+slabT+22,'text-anchor':'middle',fill:'#7C3AED','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`净跨 Ln = ${p.Ln} mm`));
+  svg.appendChild(se('text',{x:x1+beamW+14,y:(y0+y1)/2+slabT+4,fill:'#7C3AED','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`H = ${p.H}`));
+  // Sloped length label along soffit
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + slabT;
+  svg.appendChild(se('rect',{x:mx-66,y:my+10,width:132,height:21,rx:6,fill:dark?'#191219':'#fff',stroke:'#2563EB','stroke-width':1.1}));
+  svg.appendChild(se('text',{x:mx,y:my+24,'text-anchor':'middle',fill:'#2563EB','font-size':10.2,'font-weight':800,'font-family':'var(--font-mono)'},`斜长=${maskT(Math.round(m.Lslope))}mm`));
+
+  // Callout labels for bars (no overlap)
+  if (p.sys === 'AT') {
+    svg.appendChild(se('line',{x1:x1-drawW*0.12,y1:y1+drawH*0.12+4,x2:x1-drawW*0.12-40,y2:y1-18,stroke:'#E11D48','stroke-width':1.1}));
+    svg.appendChild(se('text',{x:x1-drawW*0.12-44,y:y1-22,'text-anchor':'end',fill:'#E11D48','font-size':10.2,'font-weight':800},`1号高端负筋 ${maskT(m.items[0].len+'mm')}`));
+
+    svg.appendChild(se('line',{x1:x0+drawW*0.14,y1:y0-drawH*0.14+4,x2:x0+drawW*0.14-36,y2:y0-drawH*0.14-42,stroke:'#D97706','stroke-width':1.1}));
+    svg.appendChild(se('text',{x:x0+drawW*0.14-40,y:y0-drawH*0.14-45,'text-anchor':'end',fill:'#D97706','font-size':10.2,'font-weight':800},`2号低端负筋 ${maskT(m.items[1].len+'mm')}`));
+  } else {
+    svg.appendChild(se('text',{x:x0+drawW*0.42,y:y0-drawH*0.42-18,'text-anchor':'end',fill:'#E11D48','font-size':10.5,'font-weight':800},`ATc 上部通长 ${maskT(m.items[0].len+'mm')}`));
+  }
+
+  // Bottom mini info bar inside SVG
+  svg.appendChild(se('rect',{x:20,y:348,width:680,height:42,rx:9,fill:dark?'#221821':'#FFF8F9',stroke:dark?'rgba(248,113,113,.3)':'rgba(225,29,72,.22)','stroke-width':1.2}));
+  svg.appendChild(se('text',{x:36,y:373,fill:ink,'font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},
+    `cosα = ${p.Ln}/${Math.round(m.Lslope)} = ${m.cosA.toFixed(4)}   ·   1/cosα = ${m.invCos.toFixed(3)}   ·   lab = ${p.labK}d   ·   c = ${p.c}mm   ·   起步 = ${p.start}mm`));
+}
+
+function draw3D() {
+  const cv = document.getElementById('c3d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+  if (r.width < 10) return;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const ctx = cv.getContext('2d'); ctx.save(); ctx.scale(dpr, dpr);
+  const W = r.width, H = r.height, dark = S.theme === 'dark', p = S.p;
+  ctx.fillStyle = dark ? '#120B10' : '#FFF7F8'; ctx.fillRect(0, 0, W, H);
+
+  const cyaw = Math.cos(S.cam.yaw), syaw = Math.sin(S.cam.yaw);
+  const cp = Math.cos(S.cam.pitch), sp = Math.sin(S.cam.pitch);
+  const proj = (x, y, z) => {
+    const yy = -y;
+    const x1 = x * cyaw + z * syaw, z1 = -x * syaw + z * cyaw;
+    const y2 = yy * cp - z1 * sp, z2 = yy * sp + z1 * cp;
+    const s = (780 / (780 + z2 + 260)) * S.cam.zoom;
+    return { x: W / 2 + x1 * s, y: H / 2 + 22 + y2 * s };
+  };
+  const line = (a, b, col, lw) => {
+    const p1 = proj(...a), p2 = proj(...b);
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+  };
+  const face = (pts, fill, stroke) => {
+    const q = pts.map(a => proj(...a));
+    ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1;
+    ctx.beginPath(); q.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+  };
+
+  // Dynamic 3D dimensions proportional to Ln, H, B
+  const sc = 240 / Math.max(p.Ln, 2600);
+  const run = p.Ln * sc;
+  const rise = clamp(p.H * sc, 90, 165);
+  const xA = -run / 2, xB = run / 2, yA = -rise / 2, yB = rise / 2;
+  const zHalf = clamp(p.B * 0.045, 42, 74);
+  const sT = 16;
+  const nSt = clamp(p.n, 6, 15);
+  const dx = (xB - xA) / nSt, dy = (yB - yA) / nSt;
+
+  const concTop = dark ? 'rgba(251,113,133,0.16)' : 'rgba(225,29,72,0.09)';
+  const concSide = dark ? 'rgba(251,113,133,0.11)' : 'rgba(15,23,42,0.07)';
+  const concEdge = dark ? 'rgba(241,245,249,0.38)' : 'rgba(15,23,42,0.34)';
+  const beamCol = dark ? 'rgba(148,163,184,0.22)' : 'rgba(71,85,105,0.20)';
+
+  if (!S.pure) {
+    // Low & High TL beams
+    [[xA - 22, xA + 6, yA - sT - 28, yA], [xB - 6, xB + 22, yB - sT - 28, yB]].forEach(([lx0, lx1, ly0, ly1]) => {
+      face([[lx0,ly1,-zHalf],[lx1,ly1,-zHalf],[lx1,ly1,zHalf],[lx0,ly1,zHalf]], beamCol, concEdge);
+      face([[lx0,ly0,zHalf],[lx1,ly0,zHalf],[lx1,ly1,zHalf],[lx0,ly1,zHalf]], beamCol, concEdge);
+      face([[lx1,ly0,-zHalf],[lx1,ly0,zHalf],[lx1,ly1,zHalf],[lx1,ly1,-zHalf]], beamCol, concEdge);
+    });
+    // Concrete steps
+    for (let i = 0; i < nSt; i++) {
+      const sx0 = xA + i * dx, sx1 = sx0 + dx, sy0 = yA + i * dy, sy1 = sy0 + dy;
+      face([[sx0,sy0,-zHalf],[sx0,sy1,-zHalf],[sx0,sy1,zHalf],[sx0,sy0,zHalf]], concSide, concEdge);
+      face([[sx0,sy1,-zHalf],[sx1,sy1,-zHalf],[sx1,sy1,zHalf],[sx0,sy1,zHalf]], concTop, concEdge);
+    }
+    line([xA, yA - sT, zHalf], [xB, yB - sT, zHalf], concEdge, 1.3);
+    line([xA, yA - sT, -zHalf], [xB, yB - sT, -zHalf], concEdge, 1.1);
+  }
+
+  // Rebar skeleton
+  const zBars = clamp(Math.round((p.B - 2 * p.start) / p.sBot) + 1, 5, 10);
+  for (let i = 0; i < zBars; i++) {
+    const z = -zHalf + 8 + (2 * zHalf - 16) * i / (zBars - 1);
+    // 3号下部受力纵筋
+    line([xA - 12, yA - sT + 4, z], [xB + 12, yB - sT + 4, z], '#2563EB', 2.4);
+    if (p.sys === 'ATc') {
+      line([xA - 14, yA - 3, z], [xB + 14, yB - 3, z], '#E11D48', 2.3);
+      line([xA - 14, yA - 3, z], [xA - 14, yA - 13, z], '#E11D48', 2);
+      line([xB + 14, yB - 3, z], [xB + 14, yB - 13, z], '#E11D48', 2);
+    } else {
+      // 1号高端负筋
+      const qdx = (xB - xA) * 0.25, qdy = (yB - yA) * 0.25;
+      line([xB + 14, yB - 13, z], [xB + 14, yB - 3, z], '#E11D48', 2.2);
+      line([xB + 14, yB - 3, z], [xB - qdx, yB - 3 - qdy, z], '#E11D48', 2.2);
+      // 2号低端负筋
+      line([xA - 14, yA - 13, z], [xA - 14, yA - 3, z], '#D97706', 2.2);
+      line([xA - 14, yA - 3, z], [xA + qdx, yA - 3 + qdy, z], '#D97706', 2.2);
+    }
+  }
+  // 4号横向分布筋 (with plain-bar end hooks!)
+  for (let i = 0; i <= nSt; i++) {
+    const f = i / nSt;
+    const x = xA + (xB - xA) * f, y = yA + (yB - yA) * f - sT + 6.5;
+    line([x, y, -zHalf + 6], [x, y, zHalf - 6], '#059669', 1.7);
+    if (p.plain) {
+      line([x, y, -zHalf + 6], [x, y + 4, -zHalf + 8], '#059669', 1.4);
+      line([x, y, zHalf - 6], [x, y + 4, zHalf - 8], '#059669', 1.4);
+    }
+  }
+  if (p.sys === 'ATc') {
+    for (let i = 0; i <= nSt; i++) {
+      const f = i / nSt;
+      const x = xA + (xB - xA) * f, y = yA + (yB - yA) * f - 4.5;
+      line([x, y, -zHalf + 6], [x, y, zHalf - 6], '#059669', 1.5);
+    }
+  }
+  ctx.restore();
+}
+
+function render() {
+  const p = S.p;
+  const m = computeModel(p);
+  const mAT = computeModel(p, 'AT');
+  const mATc = computeModel(p, 'ATc');
+
+  // Sync UI inputs
+  document.getElementById('in-Ln').value = p.Ln; document.getElementById('v-Ln').textContent = p.Ln;
+  document.getElementById('in-H').value = p.H; document.getElementById('v-H').textContent = p.H;
+  document.getElementById('in-n').value = p.n; document.getElementById('v-n').textContent = p.n;
+  document.getElementById('in-B').value = p.B; document.getElementById('v-B').textContent = p.B;
+  document.getElementById('in-h').value = p.h; document.getElementById('v-h').textContent = p.h;
+  document.getElementById('in-bw').value = p.bw; document.getElementById('v-bw').textContent = p.bw;
+  document.getElementById('in-conc').value = p.conc;
+  document.getElementById('in-grade').value = p.grade;
+  document.getElementById('in-lab').value = p.labK; document.getElementById('v-lab').textContent = `${p.labK}d`;
+  document.getElementById('in-c').value = p.c; document.getElementById('v-c').textContent = p.c;
+  document.getElementById('in-st').value = p.start; document.getElementById('v-st').textContent = p.start;
+  document.getElementById('in-lowmode').value = p.lowMode;
+  document.getElementById('in-dTop').value = p.dTop; document.getElementById('v-dTop').textContent = `${p.dTop} mm`;
+  document.getElementById('in-sTop').value = p.sTop; document.getElementById('v-sTop').textContent = `${p.sTop} mm`;
+  document.getElementById('in-dBot').value = p.dBot; document.getElementById('v-dBot').textContent = `${p.dBot} mm`;
+  document.getElementById('in-sBot').value = p.sBot; document.getElementById('v-sBot').textContent = `${p.sBot} mm`;
+  document.getElementById('in-dDist').value = p.dDist; document.getElementById('v-dDist').textContent = `${p.dDist} mm`;
+  document.getElementById('in-sDist').value = p.sDist; document.getElementById('v-sDist').textContent = `${p.sDist} mm`;
+  document.getElementById('in-plain').checked = p.plain;
+
+  document.getElementById('slope-lbl').textContent = `α=${m.angleDeg.toFixed(1)}° · 1/cosα=${m.invCos.toFixed(3)}`;
+  document.getElementById('tbl-mode-lbl').textContent = p.sys === 'ATc' ? 'ATc 双层双向全跨通长' : 'AT 型 4 类分离式钢筋';
+  document.getElementById('hud-3d-title').textContent = `3D ${p.code} 斜坡钢筋骨架（1/cosα=${m.invCos.toFixed(3)}）`;
+  document.querySelectorAll('[data-pre]').forEach(b => b.classList.toggle('active', b.dataset.pre === S.pre));
+  document.querySelectorAll('[data-sys]').forEach(b => b.classList.toggle('active', b.dataset.sys === p.sys));
+  document.getElementById('btn-mask').classList.toggle('mask-on', S.mask);
+
+  document.getElementById('top-badges').innerHTML =
+    `<span class="badge b-info tnum">${p.conc} · ${p.grade}抗震</span>` +
+    `<span class="badge b-warn tnum">1/cosα = ${m.invCos.toFixed(3)}</span>` +
+    `<span class="badge b-ok tnum">lab = ${p.labK}d</span>`;
+
+  const mk = s => S.mask ? '<span class="curtain">点击揭晓</span>' : s;
+  document.getElementById('kpi-strip').innerHTML = `
+    <div class="kpi"><div class="kl">踏步段斜长 √(Ln²+H²)</div><div class="kv">${mk(Math.round(m.Lslope) + ' mm')}</div></div>
+    <div class="kpi"><div class="kl">坡度系数 cosα / 1/cosα</div><div class="kv">${m.cosA.toFixed(3)} / ${m.invCos.toFixed(3)}</div></div>
+    <div class="kpi"><div class="kl">钢筋总长度</div><div class="kv">${mk(m.totalLenM.toFixed(2) + ' m')}</div></div>
+    <div class="kpi hi"><div class="kl">钢筋总重量 (${p.sys})</div><div class="kv">${mk(m.totalWt.toFixed(2) + ' kg')}</div></div>
+  `;
+
+  document.getElementById('readout-strip').innerHTML =
+    `<strong>关键参数核对：</strong>` +
+    `<span class="fp">梯梁 ${p.bw}×${p.bh}</span>` +
+    `<span class="fp">板宽 B=${p.B}</span>` +
+    `<span class="fp">保护层 c=${p.c}</span>` +
+    `<span class="fp">起步=${p.start}</span>` +
+    `<span class="fp">${p.plain ? `光圆弯钩 +${(2*6.25*p.dDist).toFixed(1)}mm` : '带肋无弯钩'}</span>`;
+
+  // Quantity table
+  document.getElementById('sched-tbl').innerHTML =
+    `<thead><tr><th>代号</th><th>部位名称</th><th>规格</th><th>计算公式展开</th><th>单根长(mm)</th><th>根数</th><th>总长(m)</th><th>重量(kg)</th></tr></thead>` +
+    `<tbody>${m.items.map(it => `<tr>
+      <td class="hl">${it.id}</td>
+      <td>${it.name}</td>
+      <td class="mono">${it.spec}</td>
+      <td class="left mono">${it.formula}</td>
+      <td class="mono">${S.mask ? '?' : it.len}</td>
+      <td class="mono">${S.mask ? '?' : it.cnt}</td>
+      <td class="mono">${S.mask ? '?' : it.totM.toFixed(2)}</td>
+      <td class="mono">${S.mask ? '?' : it.wt.toFixed(2)}</td>
+    </tr>`).join('')}
+    <tr class="tot"><td colspan="6" style="text-align:right">本梯段（${p.sys}）合计：</td>
+    <td class="mono">${S.mask ? '?' : m.totalLenM.toFixed(2)}</td>
+    <td class="mono">${S.mask ? '?' : m.totalWt.toFixed(2)}</td></tr></tbody>`;
+
+  // AT vs ATc comparison bar
+  const maxWt = Math.max(mAT.totalWt, mATc.totalWt, 1);
+  const diffPct = ((mATc.totalWt - mAT.totalWt) / Math.max(mAT.totalWt, 0.01) * 100).toFixed(1);
+  document.getElementById('cmp-box').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px">
+      <span>同参数下 AT vs ATc 用钢量实时对比</span>
+      <span class="tnum" style="color:var(--accent)">ATc 较 AT ${Number(diffPct)>=0?'+':''}${mk(diffPct+'%')}</span>
+    </div>
+    <div style="font-size:11.5px;display:flex;justify-content:space-between"><span>AT 普通型（分离式）</span><span class="tnum">${mk(mAT.totalWt.toFixed(2)+' kg')}</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${(mAT.totalWt/maxWt*100).toFixed(1)}%;background:#2563EB"></div></div>
+    <div style="font-size:11.5px;display:flex;justify-content:space-between"><span>ATc 抗震型（双层双向通长）</span><span class="tnum">${mk(mATc.totalWt.toFixed(2)+' kg')}</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${(mATc.totalWt/maxWt*100).toFixed(1)}%;background:#E11D48"></div></div>
+  `;
+
+  // Quiz
+  let ok = 0; QUIZ.forEach(q => { if (S.qans[q.id] === q.a) ok++; });
+  document.getElementById('qscore').textContent = `${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML = QUIZ.map(q => {
+    const ch = S.qans[q.id], d = ch !== undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:12.8px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i) => `<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d ? `<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>` : ''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { S.qans[b.dataset.q] = Number(b.dataset.i); render(); }));
+  document.querySelectorAll('[data-ql]').forEach(b => b.addEventListener('click', () => { S.pre = b.dataset.ql; S.p = { ...PRESETS[b.dataset.ql] }; S.mask = false; render(); }));
+
+  draw2D(m);
+  if (S.view === '3d') draw3D();
+}
+
+function init() {
+  document.documentElement.setAttribute('data-theme', S.theme);
+  document.getElementById('btn-theme').textContent = S.theme === 'dark' ? '☀ 浅色' : '🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    S.theme = S.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('pf_c2_theme', S.theme); } catch {}
+    document.documentElement.setAttribute('data-theme', S.theme);
+    document.getElementById('btn-theme').textContent = S.theme === 'dark' ? '☀ 浅色' : '🌙 深色';
+    render();
+  });
+  document.getElementById('btn-mask').addEventListener('click', () => { S.mask = !S.mask; render(); });
+  document.getElementById('btn-proj').addEventListener('click', () => {
+    S.proj = !S.proj;
+    document.body.classList.toggle('proj-mode', S.proj);
+    document.getElementById('btn-proj').classList.toggle('active', S.proj);
+    if (S.view === '3d') setTimeout(draw3D, 50);
+  });
+  document.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => {
+    S.pre = b.dataset.pre;
+    S.p = { ...PRESETS[b.dataset.pre] };
+    render();
+  }));
+  document.querySelectorAll('[data-sys]').forEach(b => b.addEventListener('click', () => {
+    S.pre = null;
+    S.p.sys = b.dataset.sys;
+    S.p.code = b.dataset.sys === 'ATc' ? 'ATc1' : 'AT1';
+    render();
+  }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    S.view = b.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === S.view));
+    document.getElementById('v-2d').classList.toggle('hidden', S.view !== '2d');
+    document.getElementById('v-3d').classList.toggle('hidden', S.view !== '3d');
+    if (S.view === '3d') draw3D();
+  }));
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.tp').forEach(x => x.classList.toggle('active', x.id === `tp-${b.dataset.tab}`));
+  }));
+
+  const bind = (id, k, mode = 'num') => document.getElementById(id).addEventListener('input', e => {
+    S.pre = null;
+    S.p[k] = mode === 'num' ? Number(e.target.value) : (mode === 'bool' ? e.target.checked : e.target.value);
+    render();
+  });
+  bind('in-Ln','Ln'); bind('in-H','H'); bind('in-n','n'); bind('in-B','B'); bind('in-h','h'); bind('in-bw','bw');
+  bind('in-conc','conc','str'); bind('in-grade','grade','str'); bind('in-lab','labK'); bind('in-c','c'); bind('in-st','start');
+  bind('in-lowmode','lowMode','str');
+  bind('in-dTop','dTop'); bind('in-sTop','sTop'); bind('in-dBot','dBot'); bind('in-sBot','sBot');
+  bind('in-dDist','dDist'); bind('in-sDist','sDist');
+  document.getElementById('in-plain').addEventListener('change', e => { S.pre = null; S.p.plain = e.target.checked; render(); });
+
+  document.getElementById('chk-pure').addEventListener('change', e => { S.pure = e.target.checked; draw3D(); });
+  document.getElementById('cam-rst').addEventListener('click', () => { S.cam = { yaw:-0.56, pitch:0.36, zoom:1 }; draw3D(); });
+  const cv = document.getElementById('c3d'); let drag = false, lx = 0, ly = 0;
+  cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    S.cam.yaw += (e.clientX - lx) * 0.009;
+    S.cam.pitch = clamp(S.cam.pitch + (e.clientY - ly) * 0.009, -0.5, 1.3);
+    lx = e.clientX; ly = e.clientY;
+    draw3D();
+  });
+  cv.addEventListener('pointerup', () => { drag = false; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); S.cam.zoom = clamp(S.cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.55, 2.2); draw3D(); }, { passive:false });
+  window.addEventListener('resize', () => { if (S.view === '3d') draw3D(); });
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('curtain')) { S.mask = false; render(); }
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第6章 6.1 · 独立基础平法识图与底板缩尺算量</title>
+<style>
+:root{--bg:#F3F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(180,83,9,.045);--accent:#B45309;--accent-2:#D97706;--accent-soft:rgba(180,83,9,.11);--aura-1:rgba(217,119,6,.12);--aura-2:rgba(37,99,235,.08);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#080E1A;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#131F36;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(251,191,36,.045);--accent:#F59E0B;--accent-2:#FBBF24;--accent-soft:rgba(245,158,11,.16);--aura-1:rgba(245,158,11,.10);--aura-2:rgba(59,130,246,.08);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+body.proj-mode main{max-width:1600px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#B45309,#D97706);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0;box-shadow:0 6px 14px -6px rgba(180,83,9,.6)}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:.15s}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.mask-on{background:rgba(245,158,11,.22);border-color:#F59E0B;color:#FDE68A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.15s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+@media(max-width:600px){.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.kpi .kl{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .kv{font-size:16px;font-weight:900;font-family:var(--font-mono);color:var(--ink);margin-top:1px}
+.kpi.hl .kv{color:var(--accent)}
+.kpi.ok .kv{color:var(--ok)}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:11.8px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:12px;min-width:560px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:6px 5px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+table.sched tr.sum td{background:var(--card-soft);font-weight:900}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.f label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:6px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="text"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:12px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .sb.active{color:#0F172A}
+.note-box{margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--warn-bg);border:1px solid var(--warn-bd);font-size:12px;line-height:1.55;color:var(--ink-2)}
+.formula-box{margin-top:9px;padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3.5px solid var(--accent);font-size:12px;line-height:1.65}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt:hover{border-color:var(--accent)}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:6px 7px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">DJj</div>
+    <div>
+      <h1>独立基础平法识图与底板缩尺算量 <span class="pill">第6章 · 6.1 · 22G101-3</span></h1>
+      <div class="sub">【例6-1】两阶独基 500/300 (c=40) · 22G 更名 DJp→DJz · 边长跨越 2500mm 自动触发 0.9 缩尺 · 双柱顶筋 T:</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="ex61" type="button">【例6-1】两阶独基 DJj1 (500/300)</button>
+    <button class="chip" data-pre="big2800" type="button">大独基 2800×2800 (触发0.9缩尺)</button>
+    <button class="chip" data-pre="djz" type="button">锥形独基 DJz1 (22G更名对比)</button>
+    <button class="chip" data-pre="dual" type="button">双柱独基 (含顶筋 T:)</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 工程详图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 构件钢筋骨架</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 400" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass" id="g3d-title">3D 独立基础实体与底板钢筋网</span>
+          <span class="glass"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="chk-pure" type="checkbox" style="margin:0">纯骨架</label></span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">蓝=全长筋 · 橙=0.9L缩尺筋 · 紫=双柱顶筋 T: · 拖拽旋转/滚轮缩放</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="kpi-strip"></div>
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <span>实时钢筋算量明细表（含全长/缩尺分项统计与重量对比）</span>
+          <span id="rule-hint" style="color:var(--accent)"></span>
+        </div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 参数与构造</button>
+        <button class="tb" data-tab="c" type="button">2. 22G101-3 规范速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>基础类型与编号（22G101-3）</span><span class="tnum pill" id="code-badge">DJj1</span></div>
+          <div class="seg t3" style="margin-bottom:8px">
+            <button class="sb active" data-ft="djj" type="button">阶形 DJj</button>
+            <button class="sb" data-ft="djz" type="button">锥形 DJz</button>
+            <button class="sb" data-ft="dual" type="button">双柱独基</button>
+          </div>
+          <div class="g2">
+            <div class="f"><label><span>基础编号</span></label><input id="in-code" type="text" value="DJj1"></div>
+            <div class="f"><label><span>保护层厚度 c</span><span class="val" id="v-c">40 mm</span></label><input id="in-c" type="range" min="35" max="70" step="5" value="40"></div>
+          </div>
+          <div id="djz-note" class="note-box hidden">
+            <strong>22G101-3 更名提示：</strong>旧版 16G101-3 及教材【例6-1】题干中坡形/锥形独基写作 <code>DJp1</code> / <code>BJp</code>，现行 <strong>22G101-3 已统一更名为 <code>DJz</code> / <code>BJz</code></strong>（“锥”形）。识图遇老图 <code>DJp</code> 按现行 <code>DJz</code> 构造理解。
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>平面边长与竖向台阶（拖动跨越 2500mm 观察变化）</span><span class="tnum" id="dim-lbl">2400×2000</span></div>
+          <div class="g2">
+            <div class="f"><label><span>X 向边长 Lx</span><span class="val" id="v-lx">2400 mm</span></label><input id="in-lx" type="range" min="1400" max="4600" step="100" value="2400"></div>
+            <div class="f"><label><span>Y 向边长 Ly</span><span class="val" id="v-ly">2000 mm</span></label><input id="in-ly" type="range" min="1400" max="3400" step="100" value="2000"></div>
+            <div class="f"><label><span>下阶/底边高 h1</span><span class="val" id="v-h1">500 mm</span></label><input id="in-h1" type="range" min="250" max="700" step="50" value="500"></div>
+            <div class="f"><label><span>上阶/坡面高 h2</span><span class="val" id="v-h2">300 mm</span></label><input id="in-h2" type="range" min="200" max="600" step="50" value="300"></div>
+          </div>
+          <div id="ecc-row" class="g2" style="margin-top:8px">
+            <div class="f"><label><span>柱偏心 eX（0=居中）</span><span class="val" id="v-ex">0 mm</span></label><input id="in-ex" type="range" min="-500" max="500" step="50" value="0"></div>
+            <div class="f"><label><span>缩尺策略</span></label><select id="in-shrink"><option value="auto">按规范自动触发 (≥2500且边缘≥1250)</option><option value="off">强制一般构造 (全部全长 L-2c)</option></select></div>
+          </div>
+          <div id="dual-row" class="g2 hidden" style="margin-top:8px">
+            <div class="f"><label><span>双柱中心距</span><span class="val" id="v-gap">2200 mm</span></label><input id="in-gap" type="range" min="1400" max="3000" step="100" value="2200"></div>
+            <div class="f"><label><span>顶筋 T: 配筋根数</span><span class="val" id="v-ntop">10 根</span></label><input id="in-ntop" type="range" min="6" max="14" step="1" value="10"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>底板双向配筋参数</span><span class="tnum" id="bar-lbl">X&amp;Y: C14@150</span></div>
+          <div class="g2">
+            <div class="f"><label><span>底板受力筋直径 d</span><span class="val" id="v-d">14 mm</span></label><select id="in-d"><option value="12">C12 (HRB400)</option><option value="14" selected>C14 (HRB400)</option><option value="16">C16 (HRB400)</option><option value="18">C18 (HRB400)</option><option value="20">C20 (HRB400)</option></select></div>
+            <div class="f"><label><span>底板钢筋间距 s</span><span class="val" id="v-s">150 mm</span></label><select id="in-s"><option value="100">@100</option><option value="120">@120</option><option value="150" selected>@150</option><option value="180">@180</option><option value="200">@200</option></select></div>
+          </div>
+          <div style="margin-top:8px;font-size:11.8px;color:var(--muted)">
+            长短向布置原则（22G101-3）：<strong>长向筋在下，短向筋在上</strong>（双向等长时 X 向在下、Y 向在上）。当前：<strong id="order-lbl" style="color:var(--accent)">X向在下 / Y向在上</strong>。
+          </div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <div style="font-size:12.5px;margin-bottom:8px;color:var(--ink-2)"><strong>独立基础编号规则（22G101-3 vs 16G101-3 对照）：</strong></div>
+        <table class="codes">
+          <thead><tr><th>基础类型</th><th>截面形状</th><th>22G101-3</th><th>16G / 旧教材</th></tr></thead>
+          <tbody>
+            <tr><td>普通独立基础</td><td>阶形</td><td class="tnum"><strong>DJj</strong> xx</td><td class="tnum">DJj / DJJ</td></tr>
+            <tr><td>普通独立基础</td><td>锥形(坡形)</td><td class="tnum" style="color:var(--accent)"><strong>DJz</strong> xx</td><td class="tnum"><s>DJp xx</s>（已更名）</td></tr>
+            <tr><td>杯口独立基础</td><td>阶形</td><td class="tnum"><strong>BJj</strong> xx</td><td class="tnum">BJj / BJJ</td></tr>
+            <tr><td>杯口独立基础</td><td>锥形(坡形)</td><td class="tnum" style="color:var(--accent)"><strong>BJz</strong> xx</td><td class="tnum"><s>BJp xx</s>（已更名）</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box">
+          <strong>关于教材【例6-1】说明：</strong>原题干写作“矩形独立基础 <code>DJp1</code>……普通阶形独立基础，两阶高度 <code>500/300mm</code>，<code>c=40mm</code>”。工程中需注意：<strong>阶形</strong>按 <code>DJj</code> 标注，<strong>锥形(原坡形)</strong> 按 22G101-3 统一改称 <code>DJz</code>。
+        </div>
+        <div class="formula-box">
+          <strong>📌 核心算量公式口诀：</strong><br>
+          • <strong>起步距离：</strong><code>min(75mm, s/2)</code><br>
+          • <strong>一般构造（L &lt; 2500mm）：</strong><br>
+          &nbsp;&nbsp;单根长度 = <code>L - 2c</code><br>
+          &nbsp;&nbsp;X向根数 = <code>⌊(Ly - 2×起步) / s⌋ + 1</code><br>
+          • <strong>0.9 缩尺构造（L ≥ 2500mm 且非偏心边 ≥ 1250mm）：</strong><br>
+          &nbsp;&nbsp;四周边缘第一根（2根）全长：<code>L - 2c</code><br>
+          &nbsp;&nbsp;中间交错筋：<code>0.9 × L</code>，根数 = <code>总根数 - 2</code><br>
+          • <strong>双柱独基顶筋 T:</strong> <code>T: nC18@100 / A10@200</code>（受力筋/分布筋，非满布对称置于两柱中心两侧）。<br>
+          • <strong>单重换算：</strong><code>m = 0.00617 × d² (kg/m)</code>
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const PRESETS = {
+  ex61:    { ft:'djj', code:'DJj1', lx:2400, ly:2000, h1:500, h2:300, c:40, ex:0, d:14, s:150, shrink:'auto', gap:2200, ntop:10 },
+  big2800: { ft:'djj', code:'DJj2', lx:2800, ly:2800, h1:400, h2:350, c:40, ex:0, d:16, s:150, shrink:'auto', gap:2200, ntop:10 },
+  djz:     { ft:'djz', code:'DJz1', lx:2600, ly:2400, h1:350, h2:300, c:40, ex:0, d:14, s:150, shrink:'auto', gap:2200, ntop:10 },
+  dual:    { ft:'dual',code:'DJj3', lx:4200, ly:2200, h1:450, h2:350, c:40, ex:0, d:16, s:150, shrink:'auto', gap:2200, ntop:10 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 现行 22G101-3 图集中，原 16G 的坡形普通独立基础代号“DJp”已更名为？', o:['DJz','DJx','DJs','DJP'], a:0, e:'22G101-3 将坡形统一规范为“锥形”，DJp→DJz、BJp→BJz。教材【例6-1】仍保留旧代号 DJp1，需对照记忆。', pre:'djz' },
+  { id:'q2', s:'2. 当矩形独立基础 X 向边长为 2800mm（对称居中），保护层 c=40mm 时，X 向底板中间缩尺筋单根长度按公式取？', o:['2720 mm','2520 mm (0.9×2800)','2448 mm','2800 mm'], a:1, e:'当边长 ≥ 2500mm 时，四周边缘第一根保持全长 L-2c=2720mm，其余中间交错筋可减短 10% 取 0.9L = 2520mm。', pre:'big2800' },
+  { id:'q3', s:'3. 独立基础底板底部双向交叉钢筋，在空间上下叠放顺序应遵守？', o:['X向永远在下','Y向永远在下','长向筋在下，短向筋在上','短向筋在下，长向筋在上'], a:2, e:'长向跨度更大、弯矩与保护层需求优先，故长向受力筋置于最下层，短向受力筋置于其上（两向等长时按设计注写）。', pre:'ex61' },
+  { id:'q4', s:'4. 偏心独立基础若 X 向总长 2600mm，但柱中心至左侧边缘距离仅 1100mm（<1250mm），该方向钢筋能否缩尺 10%？', o:['可以双侧缩尺','仅左侧缩尺','沿该方向不应减短','减短 5%'], a:2, e:'规范规定：偏心基础某边自柱中心至基础边缘尺寸 < 1.25m（1250mm）时，沿该方向钢筋长度不应减短。', pre:'big2800' }
+];
+
+const S = {
+  theme: (()=>{try{return localStorage.getItem('pf_c2_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'ex61', p:{...PRESETS.ex61}, pure:false,
+  cam:{yaw:-0.58,pitch:0.46,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const kgm = d => 0.00617 * d * d;
+
+function calc(p) {
+  const start = Math.min(75, p.s / 2);
+  const nx = Math.floor((p.ly - 2 * start) / p.s) + 1;
+  const ny = Math.floor((p.lx - 2 * start) / p.s) + 1;
+  const eccLeft = p.lx / 2 + p.ex, eccRight = p.lx / 2 - p.ex;
+  const allowX = p.shrink === 'auto' && p.lx >= 2500 && eccLeft >= 1250 && eccRight >= 1250;
+  const allowY = p.shrink === 'auto' && p.ly >= 2500;
+  const blockedEcc = p.shrink === 'auto' && p.lx >= 2500 && (eccLeft < 1250 || eccRight < 1250);
+
+  const fullLenX = p.lx - 2 * p.c, shortLenX = Math.round(0.9 * p.lx);
+  const fullLenY = p.ly - 2 * p.c, shortLenY = Math.round(0.9 * p.ly);
+
+  const xFullN = allowX ? 2 : nx, xShortN = allowX ? Math.max(0, nx - 2) : 0;
+  const yFullN = allowY ? 2 : ny, yShortN = allowY ? Math.max(0, ny - 2) : 0;
+
+  const xTotM = (xFullN * fullLenX + xShortN * shortLenX) / 1000;
+  const yTotM = (yFullN * fullLenY + yShortN * shortLenY) / 1000;
+  const baseTotM = (nx * fullLenX + ny * fullLenY) / 1000;
+  const baseWt = baseTotM * kgm(p.d);
+
+  const xWt = xTotM * kgm(p.d), yWt = yTotM * kgm(p.d);
+  let topMain = null, topDist = null;
+  if (p.ft === 'dual') {
+    const colW = 500;
+    const topLen = Math.min(p.lx - 2 * p.c, p.gap + colW + 2 * 35 * 18);
+    const distW = Math.max(900, (p.ntop - 1) * 100);
+    const nDist = Math.floor((topLen - 2 * 50) / 200) + 1;
+    topMain = { name:'双柱顶筋受力筋', spec:'C18@100', n:p.ntop, len:topLen, totM:(p.ntop*topLen)/1000, wt:(p.ntop*topLen/1000)*kgm(18) };
+    topDist = { name:'双柱顶筋分布筋', spec:'A10@200', n:nDist, len:distW, totM:(nDist*distW)/1000, wt:(nDist*distW/1000)*kgm(10) };
+  }
+  const bottomTotM = xTotM + yTotM;
+  const bottomWt = xWt + yWt;
+  const saveWt = Math.max(0, baseWt - bottomWt);
+  const savePct = baseWt > 0 ? (saveWt / baseWt) * 100 : 0;
+  const grandWt = bottomWt + (topMain ? topMain.wt + topDist.wt : 0);
+
+  return {
+    start, nx, ny, allowX, allowY, blockedEcc, eccLeft, eccRight,
+    fullLenX, shortLenX, fullLenY, shortLenY, xFullN, xShortN, yFullN, yShortN,
+    xTotM, yTotM, xWt, yWt, bottomTotM, bottomWt, baseWt, saveWt, savePct, grandWt,
+    topMain, topDist
+  };
+}
+
+function draw2D() {
+  const svg = document.getElementById('svg-2d'); svg.innerHTML = '';
+  const p = S.p, k = calc(p), dark = S.theme === 'dark';
+  const ink = dark ? '#E2E8F0' : '#0F172A', sub = dark ? '#94A3B8' : '#475569';
+  const concFill = dark ? '#1E293B' : '#E2E8F0', concTop = dark ? '#273549' : '#CBD5E1';
+  const cardBg = dark ? '#131F36' : '#F8FAFC';
+
+  // Left: Plan view box (center at 195, 195)
+  const cx = 195, cy = 195, maxW = 290, maxH = 250;
+  const sc = Math.min(maxW / p.lx, maxH / p.ly);
+  const rw = p.lx * sc, rh = p.ly * sc, x0 = cx - rw / 2, y0 = cy - rh / 2;
+
+  svg.appendChild(se('text',{x:cx,y:26,'text-anchor':'middle',fill:ink,'font-size':12.5,'font-weight':800},`平面配筋图（${p.code} · ${p.lx}×${p.ly}）`));
+  // Axis lines
+  svg.appendChild(se('line',{x1:x0-24,y1:cy,x2:x0+rw+24,y2:cy,stroke:'#DC2626','stroke-width':1,'stroke-dasharray':'6,4'}));
+  svg.appendChild(se('line',{x1:cx+p.ex*sc,y1:y0-20,x2:cx+p.ex*sc,y2:y0+rh+24,stroke:'#DC2626','stroke-width':1,'stroke-dasharray':'6,4'}));
+  // Concrete outline
+  svg.appendChild(se('rect',{x:x0,y:y0,width:rw,height:rh,rx:2,fill:concFill,stroke:ink,'stroke-width':2.2}));
+  // Step or cone inner contour
+  const colW = 500 * sc, colH = 500 * sc;
+  const stepPadX = Math.max(colW + 40 * sc, rw * 0.56), stepPadY = Math.max(colH + 40 * sc, rh * 0.56);
+  if (p.ft === 'djj') {
+    svg.appendChild(se('rect',{x:cx-stepPadX/2+p.ex*sc*0.4,y:cy-stepPadY/2,width:stepPadX,height:stepPadY,fill:'none',stroke:sub,'stroke-width':1.3}));
+  } else if (p.ft === 'djz') {
+    const tx0 = cx + p.ex*sc*0.5 - colW/2 - 10, ty0 = cy - colH/2 - 10, tw = colW + 20, th = colH + 20;
+    [[x0,y0,tx0,ty0],[x0+rw,y0,tx0+tw,ty0],[x0+rw,y0+rh,tx0+tw,ty0+th],[x0,y0+rh,tx0,ty0+th]].forEach(([a,b,c,d])=>{
+      svg.appendChild(se('line',{x1:a,y1:b,x2:c,y2:d,stroke:sub,'stroke-width':1.2,'stroke-dasharray':'4,2'}));
+    });
+    svg.appendChild(se('rect',{x:tx0,y:ty0,width:tw,height:th,fill:'none',stroke:sub,'stroke-width':1.4}));
+  }
+
+  // Draw bottom X-direction bars (horizontal)
+  const pad = Math.max(5, p.c * sc);
+  const drawNX = Math.min(k.nx, 15);
+  for (let i = 0; i < drawNX; i++) {
+    const t = drawNX === 1 ? 0.5 : i / (drawNX - 1);
+    const by = y0 + pad + t * (rh - pad * 2);
+    const isEdge = i === 0 || i === drawNX - 1;
+    let bx1 = x0 + pad, bx2 = x0 + rw - pad, col = '#2563EB', lw = isEdge ? 2.4 : 1.7;
+    if (k.allowX && !isEdge) {
+      const shW = 0.9 * rw;
+      const shift = (i % 2 === 1) ? 0 : (rw - shW);
+      bx1 = x0 + shift; bx2 = bx1 + shW;
+      col = '#D97706'; lw = 2.0;
+    }
+    svg.appendChild(se('line',{x1:bx1,y1:by,x2:bx2,y2:by,stroke:col,'stroke-width':lw}));
+  }
+  // Draw bottom Y-direction bars (vertical)
+  const drawNY = Math.min(k.ny, 15);
+  for (let i = 0; i < drawNY; i++) {
+    const t = drawNY === 1 ? 0.5 : i / (drawNY - 1);
+    const bx = x0 + pad + t * (rw - pad * 2);
+    const isEdge = i === 0 || i === drawNY - 1;
+    let by1 = y0 + pad, by2 = y0 + rh - pad, col = '#0284C7', lw = isEdge ? 2.0 : 1.25;
+    if (k.allowY && !isEdge) {
+      const shH = 0.9 * rh;
+      const shift = (i % 2 === 1) ? 0 : (rh - shH);
+      by1 = y0 + shift; by2 = by1 + shH;
+      col = '#F59E0B'; lw = 1.65;
+    }
+    svg.appendChild(se('line',{x1:bx,y1:by1,x2:bx,y2:by2,stroke:col,'stroke-width':lw,'stroke-opacity':0.8}));
+  }
+
+  // Dual-column top reinforcement preview in plan
+  if (p.ft === 'dual') {
+    const g = p.gap * sc;
+    const tW = Math.min(rw - pad * 2, g + colW * 1.6);
+    const tH = Math.min(rh * 0.45, Math.max(30, (p.ntop - 1) * 4.5));
+    svg.appendChild(se('rect',{x:cx-tW/2,y:cy-tH/2,width:tW,height:tH,fill:'rgba(124,58,237,0.16)',stroke:'#7C3AED','stroke-width':1.5,'stroke-dasharray':'5,3'}));
+    svg.appendChild(se('rect',{x:cx-g/2-colW/2,y:cy-colH/2,width:colW,height:colH,fill:concTop,stroke:ink,'stroke-width':2}));
+    svg.appendChild(se('rect',{x:cx+g/2-colW/2,y:cy-colH/2,width:colW,height:colH,fill:concTop,stroke:ink,'stroke-width':2}));
+    svg.appendChild(se('text',{x:cx,y:cy-tH/2-5,'text-anchor':'middle',fill:'#7C3AED','font-size':10,'font-weight':800},`顶筋 T: ${p.ntop}C18@100`));
+  } else {
+    svg.appendChild(se('rect',{x:cx+p.ex*sc-colW/2,y:cy-colH/2,width:colW,height:colH,fill:concTop,stroke:ink,'stroke-width':2}));
+    svg.appendChild(se('text',{x:cx+p.ex*sc,y:cy+3.5,'text-anchor':'middle',fill:ink,'font-size':9.5,'font-weight':800},'KZ'));
+  }
+
+  // Plan dimensions
+  svg.appendChild(se('line',{x1:x0,y1:y0+rh+26,x2:x0+rw,y2:y0+rh+26,stroke:ink,'stroke-width':1.2}));
+  svg.appendChild(se('text',{x:cx,y:y0+rh+40,'text-anchor':'middle',fill:ink,'font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`Lx = ${p.lx} mm ${k.allowX?'(已触发0.9L缩尺)':(k.blockedEcc?'(偏心<1250禁缩)':'')}`));
+  svg.appendChild(se('text',{x:x0-10,y:cy-6,'text-anchor':'end',fill:ink,'font-size':11,'font-weight':800,'font-family':'var(--font-mono)',transform:`rotate(-90 ${x0-10} ${cy-6})`},`Ly=${p.ly}`));
+
+  // Legend under plan
+  svg.appendChild(se('line',{x1:42,y1:372,x2:68,y2:372,stroke:'#2563EB','stroke-width':2.6}));
+  svg.appendChild(se('text',{x:73,y:376,fill:sub,'font-size':10.5,'font-weight':700},'全长筋 L-2c'));
+  svg.appendChild(se('line',{x1:156,y1:372,x2:182,y2:372,stroke:'#D97706','stroke-width':2.6}));
+  svg.appendChild(se('text',{x:187,y:376,fill:sub,'font-size':10.5,'font-weight':700},'0.9L 交错缩尺筋'));
+  svg.appendChild(se('line',{x1:286,y1:372,x2:312,y2:372,stroke:'#7C3AED','stroke-width':2.2,'stroke-dasharray':'4,2'}));
+  svg.appendChild(se('text',{x:317,y:376,fill:sub,'font-size':10.5,'font-weight':700},'顶筋 T:'));
+
+  // Right top: Section view
+  const sx0 = 408, syBase = 212, sW = 260, hTot = p.h1 + p.h2, hSc = 112 / Math.max(hTot, 600);
+  const sh1 = p.h1 * hSc, sh2 = p.h2 * hSc;
+  svg.appendChild(se('text',{x:538,y:26,'text-anchor':'middle',fill:ink,'font-size':12.5,'font-weight':800},`立面剖面图（${p.ft==='djz'?'锥形 DJz':(p.ft==='dual'?'双柱阶形':'阶形 DJj')}）`));
+
+  let poly = '';
+  const scx = sx0 + sW / 2, cw = 34;
+  if (p.ft === 'djj') {
+    poly = `${sx0},${syBase} ${sx0+sW},${syBase} ${sx0+sW},${syBase-sh1} ${sx0+sW*0.76},${syBase-sh1} ${sx0+sW*0.76},${syBase-sh1-sh2} ${sx0+sW*0.24},${syBase-sh1-sh2} ${sx0+sW*0.24},${syBase-sh1} ${sx0},${syBase-sh1}`;
+  } else if (p.ft === 'djz') {
+    poly = `${sx0},${syBase} ${sx0+sW},${syBase} ${sx0+sW},${syBase-sh1} ${scx+cw/2+10},${syBase-sh1-sh2} ${scx-cw/2-10},${syBase-sh1-sh2} ${sx0},${syBase-sh1}`;
+  } else {
+    poly = `${sx0},${syBase} ${sx0+sW},${syBase} ${sx0+sW},${syBase-sh1} ${sx0+sW*0.86},${syBase-sh1} ${sx0+sW*0.86},${syBase-sh1-sh2} ${sx0+sW*0.14},${syBase-sh1-sh2} ${sx0+sW*0.14},${syBase-sh1} ${sx0},${syBase-sh1}`;
+  }
+  svg.appendChild(se('polygon',{points:poly,fill:concFill,stroke:ink,'stroke-width':2}));
+  // Column stubs
+  if (p.ft === 'dual') {
+    svg.appendChild(se('rect',{x:scx-72,y:syBase-sh1-sh2-42,width:28,height:42,fill:concTop,stroke:ink,'stroke-width':1.8}));
+    svg.appendChild(se('rect',{x:scx+44,y:syBase-sh1-sh2-42,width:28,height:42,fill:concTop,stroke:ink,'stroke-width':1.8}));
+    // Top T bar
+    svg.appendChild(se('line',{x1:sx0+42,y1:syBase-sh1-sh2+8,x2:sx0+sW-42,y2:syBase-sh1-sh2+8,stroke:'#7C3AED','stroke-width':2.6}));
+    svg.appendChild(se('text',{x:scx,y:syBase-sh1-sh2-8,'text-anchor':'middle',fill:'#7C3AED','font-size':10,'font-weight':800},`T:${p.ntop}C18@100`));
+  } else {
+    svg.appendChild(se('rect',{x:scx-cw/2,y:syBase-sh1-sh2-42,width:cw,height:42,fill:concTop,stroke:ink,'stroke-width':1.8}));
+    // Column dowels
+    svg.appendChild(se('path',{d:`M${scx-cw/2+6},${syBase-sh1-sh2-38} L${scx-cw/2+6},${syBase-12} L${scx-cw/2-12},${syBase-12}`,fill:'none',stroke:'#059669','stroke-width':1.8}));
+    svg.appendChild(se('path',{d:`M${scx+cw/2-6},${syBase-sh1-sh2-38} L${scx+cw/2-6},${syBase-12} L${scx+cw/2+12},${syBase-12}`,fill:'none',stroke:'#059669','stroke-width':1.8}));
+  }
+  // Bottom bars in section
+  svg.appendChild(se('line',{x1:sx0+8,y1:syBase-8,x2:sx0+sW-8,y2:syBase-8,stroke:k.allowX?'#D97706':'#2563EB','stroke-width':3}));
+  for (let i = 0; i < 9; i++) {
+    svg.appendChild(se('circle',{cx:sx0+18+i*(sW-36)/8,cy:syBase-12,r:2.6,fill:'#0284C7'}));
+  }
+  // Cushion layer
+  svg.appendChild(se('rect',{x:sx0-8,y:syBase,width:sW+16,height:8,fill:dark?'#334155':'#CBD5E1',stroke:sub,'stroke-width':1}));
+  // Heights
+  svg.appendChild(se('text',{x:sx0+sW+8,y:syBase-sh1/2+4,fill:ink,'font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`h1=${p.h1}`));
+  svg.appendChild(se('text',{x:sx0+sW+8,y:syBase-sh1-sh2/2+4,fill:ink,'font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`h2=${p.h2}`));
+  svg.appendChild(se('text',{x:scx,y:syBase+23,'text-anchor':'middle',fill:sub,'font-size':10.5,'font-weight':700},`保护层 c=${p.c}mm · 垫层100mm (C15)`));
+
+  // Right bottom: Concentrated Annotation Box
+  svg.appendChild(se('rect',{x:402,y:252,width:276,height:130,rx:10,fill:cardBg,stroke:'#B45309','stroke-width':1.5}));
+  svg.appendChild(se('text',{x:416,y:274,fill:'#B45309','font-size':12,'font-weight':800},'平法集中标注（22G101-3）'));
+  const m = v => S.mask ? '???' : v;
+  const ann = [
+    [`${p.code}`, ink, 13],
+    [`${p.h1}/${p.h2}  ${p.ft==='djz'?'(原16G: DJp1)':''}`, sub, 11.8],
+    [`B: X&Y C${p.d}@${p.s}`, '#2563EB', 12.2],
+    [p.ft==='dual'?`T: ${p.ntop}C18@100 / A10@200`:`缩尺状态: ${m(k.allowX?'X向0.9L交错':'一般全长L-2c')}`, k.allowX?'#D97706':'#059669', 11.8],
+    [`总计: ${m(k.grandWt.toFixed(2)+' kg')} (省钢 ${m(k.savePct.toFixed(1)+'%')})`, '#B45309', 12]
+  ];
+  ann.forEach(([t,c,fs],i)=>svg.appendChild(se('text',{x:416,y:296+i*19.5,fill:c,'font-size':fs,'font-weight':800,'font-family':'var(--font-mono)'},t)));
+}
+
+function draw3D() {
+  const cv = document.getElementById('c3d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), rc = cv.getBoundingClientRect();
+  if (rc.width < 10) return;
+  cv.width = Math.round(rc.width * dpr); cv.height = Math.round(rc.height * dpr);
+  const ctx = cv.getContext('2d'); ctx.save(); ctx.scale(dpr, dpr);
+  const W = rc.width, H = rc.height, dark = S.theme === 'dark', p = S.p, k = calc(p);
+  ctx.fillStyle = dark ? '#0B1220' : '#F4F7FC'; ctx.fillRect(0, 0, W, H);
+
+  const cyaw = Math.cos(S.cam.yaw), syaw = Math.sin(S.cam.yaw), cp = Math.cos(S.cam.pitch), sp = Math.sin(S.cam.pitch);
+  const proj = (x,y,z) => {
+    const yy = -y, x1 = x*cyaw + z*syaw, z1 = -x*syaw + z*cyaw;
+    const y2 = yy*cp - z1*sp, z2 = yy*sp + z1*cp;
+    const s = (760 / (760 + z2 + 260)) * S.cam.zoom;
+    return { x: W/2 + x1*s, y: H/2 + 28 + y2*s };
+  };
+  const line = (a,b,col,lw) => {
+    const p1 = proj(...a), p2 = proj(...b);
+    ctx.strokeStyle = col; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
+  };
+  const poly = (pts, fill, stroke) => {
+    const q = pts.map(a => proj(...a));
+    ctx.beginPath(); q.forEach((pt,i) => i ? ctx.lineTo(pt.x,pt.y) : ctx.moveTo(pt.x,pt.y)); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke();
+  };
+  const box = (x0,y0,z0,x1,y1,z1,fill,stroke) => {
+    const faces = [
+      [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],
+      [[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],
+      [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],
+      [[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],
+      [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],
+      [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]
+    ];
+    faces.forEach(f => poly(f, fill, stroke));
+  };
+
+  const sc = 230 / Math.max(p.lx, p.ly, 2600);
+  const hx = p.lx * sc / 2, hz = p.ly * sc / 2, h1 = p.h1 * sc, h2 = p.h2 * sc, yB = -50;
+  if (!S.pure) {
+    const f1 = dark ? 'rgba(245,158,11,0.12)' : 'rgba(180,83,9,0.09)';
+    const s1 = dark ? 'rgba(251,191,36,0.45)' : 'rgba(120,53,15,0.45)';
+    box(-hx, yB, -hz, hx, yB + h1, hz, f1, s1);
+    const tx = hx * (p.ft === 'dual' ? 0.78 : 0.56), tz = hz * (p.ft === 'dual' ? 0.72 : 0.56);
+    if (p.ft === 'djz') {
+      const cx0 = 24, cz0 = 24;
+      [[[-hx,yB+h1,hz],[hx,yB+h1,hz],[cx0,yB+h1+h2,cz0],[-cx0,yB+h1+h2,cz0]],
+       [[hx,yB+h1,hz],[hx,yB+h1,-hz],[cx0,yB+h1+h2,-cz0],[cx0,yB+h1+h2,cz0]],
+       [[-hx,yB+h1,-hz],[hx,yB+h1,-hz],[cx0,yB+h1+h2,-cz0],[-cx0,yB+h1+h2,-cz0]],
+       [[-hx,yB+h1,-hz],[-hx,yB+h1,hz],[-cx0,yB+h1+h2,cz0],[-cx0,yB+h1+h2,-cz0]],
+       [[-cx0,yB+h1+h2,-cz0],[cx0,yB+h1+h2,-cz0],[cx0,yB+h1+h2,cz0],[-cx0,yB+h1+h2,cz0]]
+      ].forEach(f => poly(f, f1, s1));
+    } else {
+      box(-tx, yB + h1, -tz, tx, yB + h1 + h2, tz, f1, s1);
+    }
+    const cf = dark ? 'rgba(148,163,184,0.22)' : 'rgba(71,85,105,0.16)';
+    if (p.ft === 'dual') {
+      const gx = p.gap * sc / 2;
+      box(gx-16, yB+h1+h2, -16, gx+16, yB+h1+h2+54, 16, cf, s1);
+      box(-gx-16, yB+h1+h2, -16, -gx+16, yB+h1+h2+54, 16, cf, s1);
+    } else {
+      const ox = p.ex * sc;
+      box(ox-18, yB+h1+h2, -18, ox+18, yB+h1+h2+58, 18, cf, s1);
+    }
+  }
+
+  // Rebar mat
+  const pad = Math.max(4, p.c * sc), yMat = yB + 7;
+  const drawNX = Math.min(k.nx, 14), drawNY = Math.min(k.ny, 14);
+  for (let i = 0; i < drawNX; i++) {
+    const z = -hz + pad + (drawNX===1 ? hz-pad : i*(2*hz-2*pad)/(drawNX-1));
+    const isEdge = i === 0 || i === drawNX - 1;
+    let xA = -hx + pad, xB = hx - pad, col = '#2563EB', lw = isEdge ? 2.8 : 2.1;
+    if (k.allowX && !isEdge) {
+      const sh = 0.9 * (2 * hx);
+      xA = i % 2 === 1 ? -hx : hx - sh; xB = xA + sh; col = '#F59E0B';
+    }
+    line([xA, yMat, z], [xB, yMat, z], col, lw);
+  }
+  for (let i = 0; i < drawNY; i++) {
+    const x = -hx + pad + (drawNY===1 ? hx-pad : i*(2*hx-2*pad)/(drawNY-1));
+    const isEdge = i === 0 || i === drawNY - 1;
+    let zA = -hz + pad, zB = hz - pad, col = '#0284C7', lw = isEdge ? 2.4 : 1.7;
+    if (k.allowY && !isEdge) {
+      const sh = 0.9 * (2 * hz);
+      zA = i % 2 === 1 ? -hz : hz - sh; zB = zA + sh; col = '#FBBF24';
+    }
+    line([x, yMat + 3.5, zA], [x, yMat + 3.5, zB], col, lw);
+  }
+  if (p.ft === 'dual') {
+    const yT = yB + h1 + h2 - 7, tW = Math.min(hx - pad, p.gap * sc * 0.72);
+    for (let i = 0; i < 6; i++) {
+      const z = -22 + i * 8.8;
+      line([-tW, yT, z], [tW, yT, z], '#7C3AED', 2.4);
+    }
+    for (let i = 0; i < 7; i++) {
+      const x = -tW + i * (2 * tW) / 6;
+      line([x, yT + 2.5, -24], [x, yT + 2.5, 24], '#A78BFA', 1.5);
+    }
+  }
+  ctx.restore();
+}
+
+function render() {
+  const p = S.p, k = calc(p);
+  document.getElementById('in-code').value = p.code;
+  document.getElementById('in-c').value = p.c; document.getElementById('v-c').textContent = `${p.c} mm`;
+  document.getElementById('in-lx').value = p.lx; document.getElementById('v-lx').textContent = `${p.lx} mm`;
+  document.getElementById('in-ly').value = p.ly; document.getElementById('v-ly').textContent = `${p.ly} mm`;
+  document.getElementById('in-h1').value = p.h1; document.getElementById('v-h1').textContent = `${p.h1} mm`;
+  document.getElementById('in-h2').value = p.h2; document.getElementById('v-h2').textContent = `${p.h2} mm`;
+  document.getElementById('in-ex').value = p.ex; document.getElementById('v-ex').textContent = `${p.ex} mm`;
+  document.getElementById('in-shrink').value = p.shrink;
+  document.getElementById('in-d').value = String(p.d); document.getElementById('v-d').textContent = `${p.d} mm`;
+  document.getElementById('in-s').value = String(p.s); document.getElementById('v-s').textContent = `${p.s} mm`;
+  document.getElementById('in-gap').value = p.gap; document.getElementById('v-gap').textContent = `${p.gap} mm`;
+  document.getElementById('in-ntop').value = p.ntop; document.getElementById('v-ntop').textContent = `${p.ntop} 根`;
+  document.getElementById('dim-lbl').textContent = `${p.lx}×${p.ly}`;
+  document.getElementById('code-badge').textContent = p.code;
+  document.getElementById('bar-lbl').textContent = `X&Y: C${p.d}@${p.s}`;
+  document.getElementById('order-lbl').textContent = p.lx >= p.ly ? 'X向(长向)在下 / Y向在上' : 'Y向(长向)在下 / X向在上';
+
+  document.getElementById('djz-note').classList.toggle('hidden', p.ft !== 'djz');
+  document.getElementById('dual-row').classList.toggle('hidden', p.ft !== 'dual');
+  document.getElementById('ecc-row').classList.toggle('hidden', p.ft === 'dual');
+  document.querySelectorAll('[data-pre]').forEach(b => b.classList.toggle('active', b.dataset.pre === S.pre));
+  document.querySelectorAll('[data-ft]').forEach(b => b.classList.toggle('active', b.dataset.ft === p.ft));
+  document.getElementById('btn-mask').classList.toggle('mask-on', S.mask);
+
+  const badgeHtml = `<span class="badge b-info tnum">${p.code} · ${p.h1}/${p.h2}</span>` +
+    (k.allowX || k.allowY ? `<span class="badge b-warn">已触发 0.9 缩尺交错</span>` : (k.blockedEcc ? `<span class="badge b-warn">偏心&lt;1250 禁止缩尺</span>` : `<span class="badge b-ok">一般全长构造</span>`));
+  document.getElementById('top-badges').innerHTML = badgeHtml;
+
+  const mv = s => S.mask ? '<span class="curtain">点击揭晓</span>' : s;
+  document.getElementById('kpi-strip').innerHTML = `
+    <div class="kpi"><div class="kl">起步距离 min(75,s/2)</div><div class="kv">${mv(k.start+' mm')}</div></div>
+    <div class="kpi"><div class="kl">底板总根数 (X+Y)</div><div class="kv">${mv((k.nx+k.ny)+' 根')}</div></div>
+    <div class="kpi hl"><div class="kl">基础钢筋总重</div><div class="kv">${mv(k.grandWt.toFixed(1)+' kg')}</div></div>
+    <div class="kpi ok"><div class="kl">缩尺省钢率</div><div class="kv">${mv(k.savePct.toFixed(1)+'%')}</div></div>`;
+
+  document.getElementById('readout-strip').innerHTML = `<strong>集中标注要素：</strong><span class="fp">${p.code}</span><span class="fp">${p.h1}/${p.h2}</span><span class="fp">B: X&amp;Y C${p.d}@${p.s}</span>` +
+    (p.ft === 'dual' ? `<span class="fp">T: ${p.ntop}C18@100/A10@200</span>` : '');
+
+  document.getElementById('rule-hint').textContent = k.allowX ? 'X向 L≥2500mm → 2根全长 + 其余0.9L交错' : (k.blockedEcc ? `偏心距左${k.eccLeft}/右${k.eccRight}mm < 1250mm` : '按一般构造全长 L-2c 计算');
+
+  let rows = '';
+  const cell = v => S.mask ? '?' : v;
+  rows += `<tr><td class="hl">X向边缘全长筋</td><td class="mono">C${p.d}</td><td class="mono">${cell(k.xFullN)}</td><td class="mono">${cell(k.fullLenX)}</td><td class="mono">${cell((k.xFullN*k.fullLenX/1000).toFixed(2))}</td><td class="mono">${cell((k.xFullN*k.fullLenX/1000*kgm(p.d)).toFixed(2))}</td></tr>`;
+  if (k.xShortN > 0) rows += `<tr><td class="hl">X向中间缩尺筋(0.9Lx)</td><td class="mono">C${p.d}</td><td class="mono">${cell(k.xShortN)}</td><td class="mono">${cell(k.shortLenX)}</td><td class="mono">${cell((k.xShortN*k.shortLenX/1000).toFixed(2))}</td><td class="mono">${cell((k.xShortN*k.shortLenX/1000*kgm(p.d)).toFixed(2))}</td></tr>`;
+  rows += `<tr><td class="hl">Y向边缘全长筋</td><td class="mono">C${p.d}</td><td class="mono">${cell(k.yFullN)}</td><td class="mono">${cell(k.fullLenY)}</td><td class="mono">${cell((k.yFullN*k.fullLenY/1000).toFixed(2))}</td><td class="mono">${cell((k.yFullN*k.fullLenY/1000*kgm(p.d)).toFixed(2))}</td></tr>`;
+  if (k.yShortN > 0) rows += `<tr><td class="hl">Y向中间缩尺筋(0.9Ly)</td><td class="mono">C${p.d}</td><td class="mono">${cell(k.yShortN)}</td><td class="mono">${cell(k.shortLenY)}</td><td class="mono">${cell((k.yShortN*k.shortLenY/1000).toFixed(2))}</td><td class="mono">${cell((k.yShortN*k.shortLenY/1000*kgm(p.d)).toFixed(2))}</td></tr>`;
+  if (k.topMain) {
+    rows += `<tr><td>${k.topMain.name}</td><td class="mono">C18</td><td class="mono">${cell(k.topMain.n)}</td><td class="mono">${cell(k.topMain.len)}</td><td class="mono">${cell(k.topMain.totM.toFixed(2))}</td><td class="mono">${cell(k.topMain.wt.toFixed(2))}</td></tr>`;
+    rows += `<tr><td>${k.topDist.name}</td><td class="mono">A10</td><td class="mono">${cell(k.topDist.n)}</td><td class="mono">${cell(k.topDist.len)}</td><td class="mono">${cell(k.topDist.totM.toFixed(2))}</td><td class="mono">${cell(k.topDist.wt.toFixed(2))}</td></tr>`;
+  }
+  rows += `<tr class="sum"><td colspan="4">合计（较全部全长节省 ${cell(k.saveWt.toFixed(2)+' kg / '+k.savePct.toFixed(1)+'%')}）</td><td class="mono">${cell((k.bottomTotM+(k.topMain?k.topMain.totM+k.topDist.totM:0)).toFixed(2))} m</td><td class="mono">${cell(k.grandWt.toFixed(2))} kg</td></tr>`;
+  document.getElementById('sched-tbl').innerHTML = `<thead><tr><th>钢筋分项</th><th>规格</th><th>根数</th><th>单根长(mm)</th><th>总长(m)</th><th>重量(kg)</th></tr></thead><tbody>${rows}</tbody>`;
+
+  let ok = 0; QUIZ.forEach(q => { if (S.qans[q.id] === q.a) ok++; });
+  document.getElementById('qscore').textContent = `${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML = QUIZ.map(q => {
+    const ch = S.qans[q.id], d = ch !== undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { S.qans[b.dataset.q] = Number(b.dataset.i); render(); }));
+  document.querySelectorAll('[data-ql]').forEach(b => b.addEventListener('click', () => { S.pre = b.dataset.ql; S.p = {...PRESETS[b.dataset.ql]}; S.mask = false; render(); }));
+
+  draw2D(); if (S.view === '3d') draw3D();
+}
+
+function init() {
+  document.documentElement.setAttribute('data-theme', S.theme);
+  document.getElementById('btn-theme').textContent = S.theme === 'dark' ? '☀ 浅色' : '🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    S.theme = S.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('pf_c2_theme', S.theme); } catch {}
+    document.documentElement.setAttribute('data-theme', S.theme);
+    document.getElementById('btn-theme').textContent = S.theme === 'dark' ? '☀ 浅色' : '🌙 深色';
+    render();
+  });
+  document.getElementById('btn-mask').addEventListener('click', () => { S.mask = !S.mask; render(); });
+  document.getElementById('btn-proj').addEventListener('click', () => { S.proj = !S.proj; document.body.classList.toggle('proj-mode', S.proj); document.getElementById('btn-proj').classList.toggle('active', S.proj); });
+  document.querySelectorAll('[data-pre]').forEach(b => b.addEventListener('click', () => { S.pre = b.dataset.pre; S.p = {...PRESETS[b.dataset.pre]}; render(); }));
+  document.querySelectorAll('[data-ft]').forEach(b => b.addEventListener('click', () => { S.pre = null; S.p.ft = b.dataset.ft; if (b.dataset.ft==='djz' && S.p.code.startsWith('DJj')) S.p.code = 'DJz1'; if (b.dataset.ft==='djj' && S.p.code.startsWith('DJz')) S.p.code = 'DJj1'; if (b.dataset.ft==='dual' && S.p.lx < 3200) S.p.lx = 4000; render(); }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    S.view = b.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === S.view));
+    document.getElementById('v-2d').classList.toggle('hidden', S.view !== '2d');
+    document.getElementById('v-3d').classList.toggle('hidden', S.view !== '3d');
+    if (S.view === '3d') draw3D();
+  }));
+  document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.tp').forEach(x => x.classList.toggle('active', x.id === `tp-${b.dataset.tab}`));
+  }));
+  const bind = (id, k, num=true) => document.getElementById(id).addEventListener('input', e => { S.pre = null; S.p[k] = num ? Number(e.target.value) : e.target.value; render(); });
+  bind('in-code','code',false); bind('in-c','c'); bind('in-lx','lx'); bind('in-ly','ly'); bind('in-h1','h1'); bind('in-h2','h2'); bind('in-ex','ex'); bind('in-shrink','shrink',false); bind('in-d','d'); bind('in-s','s'); bind('in-gap','gap'); bind('in-ntop','ntop');
+  document.getElementById('chk-pure').addEventListener('change', e => { S.pure = e.target.checked; draw3D(); });
+  document.getElementById('cam-rst').addEventListener('click', () => { S.cam = {yaw:-0.58,pitch:0.46,zoom:1}; draw3D(); });
+  const cv = document.getElementById('c3d'); let drag = false, lx = 0, ly = 0;
+  cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; S.cam.yaw += (e.clientX - lx) * 0.009; S.cam.pitch = clamp(S.cam.pitch + (e.clientY - ly) * 0.009, -0.3, 1.35); lx = e.clientX; ly = e.clientY; draw3D(); });
+  cv.addEventListener('pointerup', () => drag = false);
+  cv.addEventListener('wheel', e => { e.preventDefault(); S.cam.zoom = clamp(S.cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.55, 2.2); draw3D(); }, {passive:false});
+  window.addEventListener('resize', () => { if (S.view === '3d') draw3D(); });
+  render();
+}
+init();
+</script>
+</body>
+</html>

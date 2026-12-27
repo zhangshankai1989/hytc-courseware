@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>第1章 绪论 · 平法识图与钢筋算量基础</title>
+<style>
+:root {
+  --bg: #F3F6FB;
+  --bg-elev: rgba(255,255,255,0.84);
+  --card: #FFFFFF;
+  --card-soft: #F8FAFC;
+  --card-muted: #F1F5F9;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #64748B;
+  --subtle: #94A3B8;
+  --line: rgba(15,23,42,0.09);
+  --line-strong: rgba(15,23,42,0.16);
+  --grid-line: rgba(30,64,175,0.045);
+
+  --accent: #0D9488;
+  --accent-soft: rgba(13,148,136,0.12);
+  --aura-1: rgba(13,148,136,0.14);
+  --aura-2: rgba(37,99,235,0.11);
+
+  --v-d: #0284C7; --v-d-bg: #E0F2FE; --v-d-bd: #7DD3FC;
+  --v-a: #2563EB; --v-a-bg: #DBEAFE; --v-a-bd: #93C5FD;
+  --v-l: #059669; --v-l-bg: #D1FAE5; --v-l-bd: #6EE7B7;
+  --v-rho: #D97706; --v-rho-bg: #FEF3C7; --v-rho-bd: #FCD34D;
+  --v-k: #E11D48; --v-k-bg: #FFE4E6; --v-k-bd: #FDA4AF;
+  --v-n: #7C3AED; --v-n-bg: #EDE9FE; --v-n-bd: #C4B5FD;
+
+  --ok: #059669; --ok-bg: #ECFDF5; --ok-bd: #6EE7B7;
+  --warn: #D97706; --warn-bg: #FFFBEB; --warn-bd: #FCD34D;
+  --err: #DC2626; --err-bg: #FEF2F2; --err-bd: #FCA5A5;
+
+  --radius: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+  --shadow-md: 0 10px 28px -16px rgba(15,23,42,0.18), 0 2px 6px rgba(15,23,42,0.04);
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #080E1A;
+  --bg-elev: rgba(15,23,42,0.82);
+  --card: #0F172A;
+  --card-soft: #131F36;
+  --card-muted: #1E293B;
+  --ink: #F1F5F9;
+  --ink-2: #CBD5E1;
+  --muted: #94A3B8;
+  --subtle: #64748B;
+  --line: rgba(148,163,184,0.14);
+  --line-strong: rgba(148,163,184,0.26);
+  --grid-line: rgba(56,189,248,0.045);
+
+  --accent: #2DD4BF;
+  --accent-soft: rgba(45,212,191,0.14);
+  --aura-1: rgba(20,184,166,0.14);
+  --aura-2: rgba(59,130,246,0.12);
+
+  --v-d: #38BDF8; --v-d-bg: rgba(14,165,233,0.16); --v-d-bd: rgba(56,189,248,0.45);
+  --v-a: #60A5FA; --v-a-bg: rgba(59,130,246,0.16); --v-a-bd: rgba(96,165,250,0.45);
+  --v-l: #34D399; --v-l-bg: rgba(16,185,129,0.16); --v-l-bd: rgba(52,211,153,0.45);
+  --v-rho: #FBBF24; --v-rho-bg: rgba(245,158,11,0.16); --v-rho-bd: rgba(251,191,36,0.45);
+  --v-k: #FB7185; --v-k-bg: rgba(244,63,94,0.16); --v-k-bd: rgba(251,113,133,0.45);
+  --v-n: #A78BFA; --v-n-bg: rgba(139,92,246,0.18); --v-n-bd: rgba(167,139,250,0.45);
+
+  --ok: #34D399; --ok-bg: rgba(16,185,129,0.15); --ok-bd: rgba(52,211,153,0.42);
+  --warn: #FBBF24; --warn-bg: rgba(245,158,11,0.15); --warn-bd: rgba(251,191,36,0.42);
+  --err: #F87171; --err-bg: rgba(239,68,68,0.16); --err-bd: rgba(248,113,113,0.45);
+}
+
+body[data-tab="t1"] { --accent: #0D9488; --accent-soft: rgba(13,148,136,0.12); }
+body[data-tab="t2"] { --accent: #2563EB; --accent-soft: rgba(37,99,235,0.12); }
+body[data-tab="t3"] { --accent: #4F46E5; --accent-soft: rgba(79,70,229,0.12); }
+body[data-tab="t4"] { --accent: #EA580C; --accent-soft: rgba(234,88,12,0.12); }
+[data-theme="dark"] body[data-tab="t1"], [data-theme="dark"][data-tab="t1"] { --accent: #2DD4BF; }
+
+body.proj-mode { font-size: 15.5px; }
+body.proj-mode h2 { font-size: 22px; }
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 6% -6%, var(--aura-1), transparent 70%),
+    radial-gradient(ellipse 760px 460px at 94% 4%, var(--aura-2), transparent 68%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px; line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 0.22s ease, color 0.2s ease;
+}
+button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+.tnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+
+/* Header */
+.shell-header {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--bg-elev);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { max-width: 1460px; margin: 0 auto; padding: 10px 18px 0; }
+.header-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: linear-gradient(135deg, #0D9488, #2563EB);
+  display: grid; place-items: center; color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(13,148,136,0.6);
+  flex-shrink: 0;
+}
+.brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.std-pill {
+  font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line-strong);
+}
+.brand .sub { font-size: 11.5px; color: var(--muted); }
+.top-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.icon-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-2);
+  font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+  cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.icon-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+[data-theme="dark"] .icon-btn.active { background: #38BDF8; border-color: #38BDF8; color: #0F172A; }
+
+.nav-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+.nav-bar::-webkit-scrollbar { display: none; }
+.nav-pill {
+  flex: 0 0 auto; border: 1px solid transparent; background: transparent; color: var(--muted);
+  font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 10px;
+  cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+}
+.nav-pill:hover { color: var(--ink); background: var(--card-muted); }
+.nav-pill.active { color: #fff; background: var(--accent); box-shadow: 0 6px 16px -8px var(--accent); }
+
+/* Layout */
+.app-main { max-width: 1460px; margin: 0 auto; padding: 16px 18px 40px; }
+.tab-view { display: none; animation: fadeIn 0.25s cubic-bezier(0.22,1,0.36,1); }
+.tab-view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.banner h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.banner p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+.panel-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 15px; border-bottom: 1px solid var(--line); background: var(--card-soft); }
+.panel-hd h3 { margin: 0; font-size: 14px; font-weight: 800; }
+.panel-bd { padding: 14px 15px; }
+
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(340px, 1fr); gap: 14px; align-items: start; }
+.grid-equal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1040px) { .grid-2 { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .grid-equal, .grid-3 { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .app-main { padding: 12px 10px 28px; } .header-inner { padding: 8px 10px 0; } .grid-4 { grid-template-columns: 1fr; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 9px;
+  cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff !important; }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+.pill-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip {
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-2);
+  font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.badge-info { background: var(--v-a-bg); color: var(--v-a); border-color: var(--v-a-bd); }
+.badge-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+.badge-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+
+/* Tab 1: Building X-Ray */
+.xray-member { cursor: pointer; transition: opacity 0.18s ease, filter 0.18s ease; }
+.xray-member:hover { filter: drop-shadow(0 0 6px rgba(13,148,136,0.55)); }
+.xray-member.dim { opacity: 0.34; }
+.xray-member.sel { filter: drop-shadow(0 0 8px rgba(37,99,235,0.7)); }
+
+@keyframes flowPulse {
+  0% { stroke-dashoffset: 30; }
+  100% { stroke-dashoffset: 0; }
+}
+.load-arrow { stroke-dasharray: 7 5; animation: flowPulse 1.1s linear infinite; }
+
+.mem-pill-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.mem-detail-card {
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.info-tile { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 12px; }
+.info-tile strong { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+
+table.clean { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.clean th, table.clean td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; }
+table.clean th { background: var(--card-muted); font-weight: 800; font-size: 12px; }
+
+/* Tab 2: Grade Decoder & Parser */
+.letter-boxes { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.lbox {
+  background: var(--card-soft); border: 1.5px solid var(--line-strong); border-radius: 10px;
+  padding: 7px 11px; text-align: center; min-width: 72px;
+}
+.lbox .ch { font-family: var(--font-mono); font-size: 20px; font-weight: 900; color: var(--accent); line-height: 1.1; }
+.lbox .mn { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+.token-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.tok {
+  border-radius: 9px; padding: 6px 10px; border: 1.5px solid transparent;
+  font-size: 12px; line-height: 1.35;
+}
+.tok strong { display: block; font-family: var(--font-mono); font-size: 14px; }
+.tok-grade { background: var(--v-rho-bg); border-color: var(--v-rho-bd); color: var(--v-rho); }
+.tok-cnt { background: var(--v-n-bg); border-color: var(--v-n-bd); color: var(--v-n); }
+.tok-d { background: var(--v-d-bg); border-color: var(--v-d-bd); color: var(--v-d); }
+.tok-sp { background: var(--v-l-bg); border-color: var(--v-l-bd); color: var(--v-l); }
+.tok-ext { background: var(--v-a-bg); border-color: var(--v-a-bd); color: var(--v-a); }
+
+.legend-card {
+  border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px;
+  background: var(--card-soft); display: flex; flex-direction: column; gap: 5px;
+}
+.legend-card svg { width: 100%; height: 48px; background: var(--card); border-radius: 7px; border: 1px solid var(--line); }
+.legend-card strong { font-size: 12px; }
+.legend-card span { font-size: 11px; color: var(--muted); }
+
+/* Tab 3: Derivation */
+.deriv-stepper { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+@media (max-width: 780px) { .deriv-stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dstep-btn {
+  border: 1.5px solid var(--line); background: var(--card); border-radius: 11px; padding: 8px 10px;
+  text-align: left; cursor: pointer; transition: all 0.14s;
+}
+.dstep-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+.dstep-idx { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.dstep-ttl { font-size: 13px; font-weight: 800; }
+.deriv-hero {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 13px 15px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--line);
+  font-size: 15.5px; font-weight: 700; margin-bottom: 12px;
+}
+.vp {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 8px;
+  border: 1.5px solid transparent; font-family: var(--font-mono); font-weight: 800; cursor: pointer;
+}
+.vp.active { box-shadow: 0 3px 10px rgba(0,0,0,0.16); transform: translateY(-1px); }
+.vp-d { background: var(--v-d-bg); color: var(--v-d); border-color: var(--v-d-bd); }
+.vp-a { background: var(--v-a-bg); color: var(--v-a); border-color: var(--v-a-bd); }
+.vp-l { background: var(--v-l-bg); color: var(--v-l); border-color: var(--v-l-bd); }
+.vp-rho { background: var(--v-rho-bg); color: var(--v-rho); border-color: var(--v-rho-bd); }
+.vp-k { background: var(--v-k-bg); color: var(--v-k); border-color: var(--v-k-bd); }
+.vp-n { background: var(--v-n-bg); color: var(--v-n); border-color: var(--v-n-bd); }
+.play-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 10px 14px; background: var(--card-soft); border-top: 1px solid var(--line);
+}
+.prog-track { flex: 1; min-width: 110px; height: 6px; border-radius: 99px; background: var(--card-muted); overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--v-d), var(--v-l), var(--v-rho)); transition: width 0.25s; }
+.field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+.field label .val { font-family: var(--font-mono); font-weight: 800; color: var(--ink); }
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+input[type="text"] {
+  width: 100%; border: 1.5px solid var(--line-strong); border-radius: 9px; padding: 7px 11px;
+  background: var(--card); font-family: var(--font-mono); font-weight: 800; font-size: 14px;
+}
+
+/* Tab 4: Quiz */
+.q-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 15px; margin-bottom: 11px; background: var(--card); }
+.q-stem { font-weight: 700; font-size: 14px; margin-bottom: 10px; line-height: 1.5; }
+.q-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 600px) { .q-opts { grid-template-columns: 1fr; } }
+.q-opt {
+  border: 1.5px solid var(--line-strong); background: var(--card-soft); color: var(--ink-2);
+  font-size: 13px; font-weight: 600; text-align: left; padding: 8px 11px; border-radius: 9px; cursor: pointer;
+}
+.q-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+.q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.q-opt.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+.q-exp { margin-top: 9px; padding: 9px 11px; border-radius: 9px; font-size: 12.5px; line-height: 1.55; background: var(--card-soft); border-left: 3.5px solid var(--accent); }
+.q-exp.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+.q-exp.err { border-left-color: var(--err); background: var(--err-bg); }
+
+.details-box { margin-top: 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card-soft); padding: 9px 12px; font-size: 12.5px; }
+.details-box summary { cursor: pointer; font-weight: 800; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(18px);
+  background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 200;
+}
+[data-theme="dark"] .toast { background: #38BDF8; color: #0F172A; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body data-tab="t1">
+
+<header class="shell-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <div>
+          <h1>平法识图与钢筋算量基础 · 开学第一课 <span class="std-pill">第1章 绪论 · 22G101</span></h1>
+          <div class="sub">从“看懂一栋楼的骨架”到“破译 0.00617 的秘密” · 离线交互教学课件</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-theme" class="icon-btn" type="button">🌙 深色</button>
+        <button id="btn-proj" class="icon-btn" type="button">📽 全屏投影</button>
+      </div>
+    </div>
+    <nav class="nav-bar" role="tablist">
+      <button class="nav-pill active" data-tab="t1" type="button">① 建筑透视与构件代号</button>
+      <button class="nav-pill" data-tab="t2" type="button">② 钢筋牌号与画法图例</button>
+      <button class="nav-pill" data-tab="t3" type="button">③ 算量原理：0.00617 推导</button>
+      <button class="nav-pill" data-tab="t4" type="button">④ 课堂破冰抢答</button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- ===================== TAB 1: 建筑透视与构件代号 ===================== -->
+  <section id="tab-t1" class="tab-view active">
+    <div class="banner">
+      <div>
+        <h2>① 建筑骨架 X 光透视：点击任意构件认清代号与分工</h2>
+        <p>一栋楼由板、梁、柱、墙、楼梯、基础协同受力。点击透视图中的构件查看拼音代号、钢筋配置与 22G101 新变化。</p>
+      </div>
+      <button id="btn-load-flow" class="btn btn-primary btn-sm" type="button">⬇ 查看荷载传递路径</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Interactive Building Frame SVG -->
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>钢筋混凝土框架-剪力墙结构透视简图</h3>
+          <span class="badge badge-info" id="load-status-badge">点击构件解剖</span>
+        </div>
+        <div class="panel-bd" style="padding:10px;">
+          <svg id="xray-svg" viewBox="0 0 640 420" style="width:100%;height:auto;display:block;border-radius:10px;background:var(--card-soft);border:1px solid var(--line);"></svg>
+        </div>
+      </div>
+
+      <!-- Right: Member Card + Traditional vs Pingfa -->
+      <div>
+        <div class="mem-pill-grid" id="mem-pills"></div>
+        <div id="mem-detail" class="mem-detail-card"></div>
+
+        <div class="panel">
+          <div class="panel-hd">
+            <h3>传统配筋图 vs 平法施工图（出图量减少约 70%）</h3>
+            <div class="pill-bar">
+              <button class="chip active" data-cmp="pingfa" type="button">平法图</button>
+              <button class="chip" data-cmp="trad" type="button">传统图</button>
+            </div>
+          </div>
+          <div class="panel-bd">
+            <svg id="cmp-svg" viewBox="0 0 460 155" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px;background:var(--card-soft);margin-bottom:9px;"></svg>
+            <p id="cmp-desc" style="margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.55;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row: 3 expression methods + 8 mandatory notes -->
+    <div class="grid-equal" style="margin-top:14px;">
+      <div class="panel">
+        <div class="panel-hd"><h3>平法三大表达方式与统一注写顺序（参考任务 2.1）</h3></div>
+        <div class="panel-bd">
+          <table class="clean">
+            <thead><tr><th>表达方式</th><th>主要适用构件</th><th>核心记忆</th></tr></thead>
+            <tbody>
+              <tr><td><strong>平面注写方式</strong></td><td>梁、楼板、楼梯、独立/条形/筏形基础、承台</td><td>集中标注 + 原位标注（优先）</td></tr>
+              <tr><td><strong>列表注写方式</strong></td><td>柱、剪力墙、板式楼梯</td><td>平面编号 + 柱/墙表 + 箍筋类型</td></tr>
+              <tr><td><strong>截面注写方式</strong></td><td>柱、剪力墙、梁、独立/条形基础、承台</td><td>原位放大画截面直接引注</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:10px;padding:8px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);font-size:12px;">
+            <strong>统一注写顺序：</strong>① 构件编号及整体特征 → ② 截面尺寸 → ③ 截面配筋 → ④ 必要说明
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hd"><h3>读图第一站：结构设计总说明 8 项必看清单</h3><span class="badge badge-warn">算量前必查</span></div>
+        <div class="panel-bd">
+          <div class="grid-2" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:12px;">
+            <div class="info-tile"><strong>1. 所选图集号</strong>如 22G101-1 / -2 / -3</div>
+            <div class="info-tile"><strong>2. 设计使用年限</strong>普通住宅通常 50 年</div>
+            <div class="info-tile"><strong>3. 抗震设防与等级</strong>决定 l<sub>aE</sub>、l<sub>lE</sub> 与加密区</div>
+            <div class="info-tile"><strong>4. 混凝土与钢筋等级</strong>按构件/楼层分别查表</div>
+            <div class="info-tile"><strong>5. 构造做法选定</strong>多选构造须注明具体做法</div>
+            <div class="info-tile"><strong>6. 纵筋连接形式</strong>绑扎 / 机械 / 焊接要求</div>
+            <div class="info-tile"><strong>7. 环境类别与保护层</strong>直接决定净高与扣减值</div>
+            <div class="info-tile"><strong>8. 上部结构嵌固部位</strong>决定底层非连接区 Hn/3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2: 钢筋牌号与画法图例 ===================== -->
+  <section id="tab-t2" class="tab-view">
+    <div class="banner">
+      <div>
+        <h2>② 钢筋牌号解码、平法标注实战解析与经典画法图例</h2>
+        <p>掌握钢筋的“身份证号”、看懂图纸上的字母数字组合，再背牢板筋弯钩朝向口诀。</p>
+      </div>
+    </div>
+
+    <div class="grid-equal" style="margin-bottom:14px;">
+      <!-- Grade Decoder -->
+      <div class="panel">
+        <div class="panel-hd"><h3>钢筋“身份证”解码器（点击切换牌号）</h3></div>
+        <div class="panel-bd">
+          <div class="pill-bar" id="grade-chips"></div>
+          <div class="letter-boxes" id="grade-letters"></div>
+          <div id="grade-info" style="font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-bottom:10px;"></div>
+          <svg id="grade-swatch" viewBox="0 0 460 72" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:9px;background:var(--card-soft);"></svg>
+        </div>
+      </div>
+
+      <!-- Notation Parser -->
+      <div class="panel">
+        <div class="panel-hd"><h3>平法钢筋标注实战解析器（支持自定义输入）</h3></div>
+        <div class="panel-bd">
+          <div class="pill-bar" style="margin-bottom:9px;" id="note-presets">
+            <button class="chip active" data-note="A8@100/200(2)" type="button">A8@100/200(2)</button>
+            <button class="chip" data-note="4C22" type="button">4C22</button>
+            <button class="chip" data-note="2C25+(2C12)" type="button">2C25+(2C12)</button>
+            <button class="chip" data-note="C10@150" type="button">C10@150</button>
+            <button class="chip" data-note="N4C12" type="button">N4C12</button>
+          </div>
+          <input id="note-input" type="text" value="A8@100/200(2)" placeholder="输入标注如 C14@200 或 A10@100/200(4)" />
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">常用符号速查：<strong>A</strong>=HPB300，<strong>C</strong>=HRB400，<strong>D</strong>=HRB500（旧图 <strong>B</strong>=HRB335 已在 22G101 取消）。</div>
+          <div class="token-row" id="note-tokens"></div>
+          <div id="note-summary" style="margin-top:10px;padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);font-size:12.5px;color:var(--ink-2);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row: 8 classic legends + slab hook mnemonic -->
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-hd"><h3>表 1.3 常见钢筋画法图例（依据第1章课件第 8 页）</h3></div>
+        <div class="panel-bd">
+          <div class="grid-4" id="legend-grid"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>板筋弯钩朝向口诀演示</h3>
+          <div class="pill-bar">
+            <button class="chip active" data-slab="bot" type="button">板底筋</button>
+            <button class="chip" data-slab="top" type="button">板面筋</button>
+          </div>
+        </div>
+        <div class="panel-bd">
+          <svg id="slab-hook-svg" viewBox="0 0 380 210" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card-soft);"></svg>
+          <div id="slab-hook-text" style="margin-top:9px;font-size:13px;font-weight:700;text-align:center;color:var(--accent);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 3: 0.00617 动态推导 ===================== -->
+  <section id="tab-t3" class="tab-view">
+    <div class="banner">
+      <div>
+        <h2>③ 算量第一原理：为什么每米钢筋重量 w = 0.00617 × d²？</h2>
+        <p>跟随「直径 → 面积 → 体积 → 密度 → 总重量」五步动态演示，彻底告别死记硬背！</p>
+      </div>
+      <span class="badge badge-info tnum" id="d-sync-badge">Φ20 · 6.0 m · 6 根</span>
+    </div>
+
+    <div class="deriv-stepper" id="d-stepper"></div>
+
+    <div class="panel" style="margin-bottom:14px;">
+      <div class="grid-equal" style="gap:0;">
+        <div style="padding:14px;border-right:1px solid var(--line);background:var(--card-soft);">
+          <svg id="deriv-svg" viewBox="0 0 560 340" style="width:100%;height:auto;display:block;"></svg>
+          <div style="margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--card);border:1px solid var(--line);">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:4px;">
+              <span>🔍 平方效应直观验证（直径放大 k 倍）</span>
+              <span id="d-k-lbl" class="tnum" style="color:var(--v-k);">k = 2.0× → 重量 ×4.00</span>
+            </div>
+            <input id="d-k-slider" type="range" min="1" max="2.5" step="0.1" value="2.0" style="accent-color:var(--v-k);" />
+          </div>
+        </div>
+
+        <div style="padding:16px 18px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span id="d-step-badge" class="badge badge-info">第 1 / 5 步</span>
+            <h3 id="d-step-title" style="margin:0;font-size:17.5px;font-weight:800;"></h3>
+          </div>
+          <div id="d-hero" class="deriv-hero"></div>
+          <p id="d-desc" style="font-size:13.5px;color:var(--ink-2);line-height:1.65;margin:0 0 10px;"></p>
+          <div id="d-var-info" style="padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);font-size:12.5px;margin-bottom:10px;">
+            点击上方公式中的任意彩色变量（如 <strong style="color:var(--v-d);">d</strong>、<strong style="color:var(--v-k);">0.00617</strong>）查看工程含义并高亮图形。
+          </div>
+
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div class="field"><label><span>直径 d</span><span id="d-vd" class="val">20</span></label><input id="d-in-d" type="range" min="6" max="40" step="1" value="20" style="accent-color:var(--v-d);" /></div>
+            <div class="field"><label><span>长度 L</span><span id="d-vl" class="val">6.0</span></label><input id="d-in-l" type="range" min="1" max="15" step="0.5" value="6" style="accent-color:var(--v-l);" /></div>
+            <div class="field"><label><span>根数 n</span><span id="d-vn" class="val">6</span></label><input id="d-in-n" type="range" min="1" max="30" step="1" value="6" style="accent-color:var(--v-n);" /></div>
+          </div>
+
+          <details class="details-box" open>
+            <summary>展开 / 收起：精确代入计算与单位换算过程（中间不提前舍入）</summary>
+            <div id="d-detail" class="tnum" style="margin-top:7px;font-size:12px;line-height:1.8;color:var(--ink-2);"></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="play-bar">
+        <button id="d-prev" class="btn btn-sm" type="button">← 上一步</button>
+        <button id="d-next" class="btn btn-sm btn-primary" type="button">下一步 →</button>
+        <button id="d-auto" class="btn btn-sm" type="button">▶ 自动播放</button>
+        <button id="d-reset" class="btn btn-sm" type="button">↺ 重新演示</button>
+        <div class="prog-track"><div id="d-prog" class="prog-fill" style="width:20%;"></div></div>
+        <span id="d-stat" class="tnum" style="font-size:12px;font-weight:700;color:var(--muted);">1 / 5</span>
+      </div>
+    </div>
+
+    <!-- Compact Parameter Law Explorer -->
+    <div class="panel">
+      <div class="panel-hd">
+        <h3>参数规律微实验：直径与每米重量抛物线（先预测，再点按钮验证）</h3>
+        <div class="pill-bar">
+          <button class="chip" data-law="doubleD" type="button">直径翻倍 Φ12→Φ24</button>
+          <button class="chip" data-law="doubleL" type="button">长度翻倍 6m→12m</button>
+          <button class="chip" data-law="swap" type="button">等重换筋 Φ20×16 ↔ Φ16×25</button>
+        </div>
+      </div>
+      <div class="panel-bd grid-equal">
+        <svg id="law-svg" viewBox="0 0 520 260" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--card-soft);"></svg>
+        <div id="law-card" style="padding:12px 14px;border-radius:11px;background:var(--card-soft);border:1px solid var(--line);font-size:13px;line-height:1.65;">
+          点击上方任意实验按钮，先在心里猜一下重量会怎么变，再观察左侧抛物线与对比结果！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 4: 课堂破冰抢答 ===================== -->
+  <section id="tab-t4" class="tab-view">
+    <div class="banner">
+      <div>
+        <h2>④ 开学第一课 · 破冰抢答（6 题）</h2>
+        <p>检验绪论核心知识点：牌号解码、22G101 新变化、弯钩朝向口诀、平法核心与 0.00617 规律。</p>
+      </div>
+      <div class="pill-bar">
+        <span class="badge badge-ok tnum" id="q-score">已答对：0 / 6</span>
+        <button id="q-reset" class="btn btn-sm" type="button">重做一遍</button>
+      </div>
+    </div>
+    <div id="q-list"></div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PI = Math.PI;
+const COEFF_ENG = 0.00617;
+const STEEL_RHO = 7850;
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function svgEl(tag, attrs = {}, txt = null) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  if (txt !== null) el.textContent = txt;
+  return el;
+}
+function toast(msg) {
+  const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ==================== DATA ==================== */
+const MEMBERS = [
+  { id: 'lb', code: 'LB', name: '现浇楼板', pinyin: 'Lóu Bǎn', role: '直接承受楼面人、家具等竖向荷载，并传给梁或墙。', rebars: 'X/Y向底筋、支座负筋、分布筋、温度筋', upd: '22G101-1 平面注写为主，板底筋弯钩朝向上/左。', col: '#0D9488' },
+  { id: 'l',  code: 'L',  name: '非框架次梁', pinyin: 'Liáng', role: '将楼板荷载传给框架梁，不直接承受地震水平剪力。', rebars: '下部受力筋、架立筋、负筋、抗扭腰筋、箍筋', upd: '22G101-1 中非框架梁端部铰接弯锚直段按新表执行。', col: '#0284C7' },
+  { id: 'kl', code: 'KL', name: '框架梁', pinyin: 'Kuàng Liáng', role: '与框架柱刚接组成抗侧力体系，承受弯矩、剪力和地震作用。', rebars: '上下通长筋、支座负筋、构造/受扭腰筋、加密/非加密箍筋', upd: '取消部分机械贴焊锚固做法，明确 90° 外包投影长度。', col: '#2563EB' },
+  { id: 'wkl',code: 'WKL',name: '屋面框架梁', pinyin: 'Wū Kuàng Liáng', role: '位于屋面层，与柱顶节点组成顶层弯矩传递节点。', rebars: '同 KL，但支座上部纵筋需弯锚至柱外侧到底。', upd: '顶层锚固长度与 22G101-1 柱顶节点详图一一配套。', col: '#4F46E5' },
+  { id: 'kz', code: 'KZ', name: '框架柱', pinyin: 'Kuàng Zhù', role: '承受梁传来的竖向压力及水平地震剪力，是建筑核心支柱。', rebars: '基础插筋、纵筋、复合箍筋（加密区/非加密区）', upd: '22G101-1 取消 LZ/QZ 代号，归入梁上/墙上起框架柱。', col: '#D97706' },
+  { id: 'q',  code: 'Q',  name: '剪力墙', pinyin: 'Qiáng', role: '主要抵抗风荷载和地震水平力，像一面坚固的混凝土盾牌。', rebars: '竖向/水平分布筋、拉筋、边缘构件(YBZ/GBZ)纵筋与箍筋', upd: '列表/截面注写结合，墙身水平与竖向分布筋双排布置。', col: '#7C3AED' },
+  { id: 'at', code: 'AT', name: '板式楼梯', pinyin: 'Lóu Tī', role: '连接上下楼层的竖向交通构件，通常设计为 AT～CT 等型。', rebars: '梯板下部受力纵筋、上部负筋、分布筋', upd: '依据 22G101-2，梯板厚与斜长需用勾股定理换算。', col: '#E11D48' },
+  { id: 'dj', code: 'DJz',name: '锥形独立基础', pinyin: 'Dú Jī Zhuī', role: '将柱子的集中荷载扩散到地基土中。', rebars: '底板 X/Y 双向受力筋（边长≥2500mm可0.9缩尺）', upd: '22G101-3 重点变化：原 16G 坡形(DJp)更名为锥形(DJz)！', col: '#B45309' }
+];
+
+const GRADES = [
+  { id: 'HPB300', sym: 'A', surf: 'plain', fyk: '300 MPa', use: '箍筋、拉筋、构造筋、板分布筋（光圆筋，末端常做180°半圆弯钩）', letters: [['H','Hot 热轧'],['P','Plain 光圆'],['B','Bar 钢筋'],['300','屈服强度 300MPa']], legacy: false },
+  { id: 'HRB400', sym: 'C', surf: 'rib', fyk: '400 MPa', use: '目前建筑工程绝对主力！柱/梁/板/基础受力纵筋首选。', letters: [['H','Hot 热轧'],['R','Ribbed 带肋'],['B','Bar 钢筋'],['400','屈服强度 400MPa']], legacy: false },
+  { id: 'HRB400E',sym: 'CE',surf: 'rib', fyk: '400 MPa', use: '抗震专用高延性钢筋！一二三级框架梁柱纵筋必须满足“抗震三强条”。', letters: [['H','热轧'],['R','带肋'],['B','钢筋'],['400','400MPa'],['E','Earthquake 抗震']], note: '抗震 E 级三强条：① 实测抗拉/屈服 ≥ 1.25；② 实测屈服/标准屈服 ≤ 1.30；③ 最大力总伸长率 ≥ 9%。', legacy: false },
+  { id: 'HRB500', sym: 'D', surf: 'rib', fyk: '500 MPa', use: '高强带肋钢筋，适用于大跨度、重载高层构件以减少配筋拥挤。', letters: [['H','Hot 热轧'],['R','Ribbed 带肋'],['B','Bar 钢筋'],['500','屈服强度 500MPa']], legacy: false },
+  { id: 'HRB500E',sym: 'DE',surf: 'rib', fyk: '500 MPa', use: '高强抗震带肋钢筋，22G101-1 全面强化了 500MPa 级钢筋锚固要求。', letters: [['H','热轧'],['R','带肋'],['B','钢筋'],['500','500MPa'],['E','Earthquake 抗震']], legacy: false },
+  { id: 'HRB335', sym: 'B', surf: 'rib', fyk: '335 MPa', use: '旧教材与老工程常见，现行 22G101-1 图集已正式取消其锚固/搭接表项！', letters: [['H','热轧'],['R','带肋'],['B','钢筋'],['335','335MPa (旧)']], legacy: true }
+];
+
+const LEGENDS = [
+  { name: '1. 钢筋横断面', desc: '涂黑小圆点', svg: '<circle cx="60" cy="24" r="5" fill="currentColor"/>' },
+  { name: '2. 无弯钩端部', desc: '长短重叠短筋用45°斜线', svg: '<line x1="15" y1="16" x2="105" y2="16" stroke="currentColor" stroke-width="2.2"/><line x1="15" y1="33" x2="105" y2="33" stroke="currentColor" stroke-width="2.2"/><line x1="56" y1="33" x2="66" y2="22" stroke="currentColor" stroke-width="2.2"/>' },
+  { name: '3. 半圆弯钩端部', desc: 'HPB300 光圆筋 180°', svg: '<path d="M24,18 L24,30 L98,30 M24,18 L35,18" fill="none" stroke="currentColor" stroke-width="2.2"/>' },
+  { name: '4. 直弯钩端部', desc: '90° 弯折（如柱插筋）', svg: '<path d="M24,13 L24,33 L98,33" fill="none" stroke="currentColor" stroke-width="2.2"/>' },
+  { name: '5. 带丝扣端部', desc: '机械套筒连接', svg: '<line x1="14" y1="24" x2="106" y2="24" stroke="currentColor" stroke-width="2.2"/><line x1="42" y1="32" x2="50" y2="16" stroke="currentColor" stroke-width="2"/><line x1="52" y1="32" x2="60" y2="16" stroke="currentColor" stroke-width="2"/><line x1="62" y1="32" x2="70" y2="16" stroke="currentColor" stroke-width="2"/>' },
+  { name: '6. 无弯钩搭接', desc: '斜线示端头', svg: '<line x1="14" y1="28" x2="106" y2="28" stroke="currentColor" stroke-width="2.2"/><line x1="40" y1="28" x2="48" y2="18" stroke="currentColor" stroke-width="2"/><line x1="80" y1="28" x2="72" y2="18" stroke="currentColor" stroke-width="2"/>' },
+  { name: '7. 半圆弯钩搭接', desc: '两端带180°弯钩', svg: '<line x1="14" y1="32" x2="106" y2="32" stroke="currentColor" stroke-width="2.2"/><path d="M35,32 L35,18 L45,18 M85,32 L85,18 L75,18" fill="none" stroke="currentColor" stroke-width="2"/>' },
+  { name: '8. 直弯钩搭接', desc: '两端带90°弯折', svg: '<line x1="14" y1="32" x2="106" y2="32" stroke="currentColor" stroke-width="2.2"/><line x1="38" y1="32" x2="38" y2="16" stroke="currentColor" stroke-width="2"/><line x1="82" y1="32" x2="82" y2="16" stroke="currentColor" stroke-width="2"/>' }
+];
+
+const QUIZ = [
+  { id: 'q1', stem: '1. 在钢筋牌号“HRB400E”中，末尾字母“E”代表什么含义？', opts: ['加长钢筋', '抗震专用高延性钢筋', '环氧树脂涂层钢筋', '进口高碳钢筋'], ans: 1, exp: 'E = Earthquake，表示满足抗震“强屈比≥1.25、超屈比≤1.30、最大力总伸长率≥9%”三大指标的钢筋。' },
+  { id: 'q2', stem: '2. 现行 22G101-3 图集将原 16G101-3 的坡形独立基础代号“DJp”统一更名为？', opts: ['DJj（阶形）', 'DJz（锥形）', 'BJp（杯口）', 'CT（承台）'], ans: 1, exp: '22G101-3 将“坡形独立基础 (DJp/BJp)”统一调整为“锥形独立基础 (DJz/BJz)”。' },
+  { id: 'q3', stem: '3. 在现浇板平面配筋图中，板底受力筋的弯钩朝向口诀是？', opts: ['向上、向左', '向下、向右', '全部向上', '全部向右'], ans: 0, exp: '经典识图口诀：底筋弯钩“向上、向左”，面筋弯钩“向下、向右”。' },
+  { id: 'q4', stem: '4. 平法施工图的“集中标注”与“原位标注”发生冲突时，施工与算量应以哪个为准？', opts: ['集中标注优先', '原位标注优先', '取平均值', '取较小值'], ans: 1, exp: '平法核心原则：“原位标注取值优先”！原位标注是对集中标注在特定跨或支座的局部修正。' },
+  { id: 'q5', stem: '5. 工程公式 w = 0.00617 × d² 中，如果把直径从 Φ12 改为 Φ24（长度根数不变），重量会？', opts: ['变为 2 倍', '变为 3 倍', '变为 4 倍（+300%）', '不变'], ans: 2, exp: '截面面积 A = πd²/4，所以重量与直径的平方成正比：(24/12)² = 4 倍。' },
+  { id: 'q6', stem: '6. 梁集中标注中出现“A8@100/200(2)”，其中的“(2)”表示？', opts: ['2 根主筋', '双肢箍（2 肢）', '2 排钢筋', '2 个加密区'], ans: 1, exp: 'A8=HPB300 Φ8；@100/200=加密区间距100/非加密区200；(2)=双肢箍筋。' }
+];
+
+/* ==================== PURE HELPERS (Testable) ==================== */
+function parsePingfaNotation(raw) {
+  const s = (raw || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!s) return { tokens: [], summary: '请输入标注字符串，例如 A8@100/200(2) 或 2C25+(2C12)' };
+  const gradeMap = { A: 'HPB300 光圆筋', B: 'HRB335 [22G已淘汰]', C: 'HRB400 带肋筋', D: 'HRB500 带肋筋' };
+  const tokens = [];
+  const pieces = s.split('+');
+  pieces.forEach((p, idx) => {
+    if (idx > 0) tokens.push({ cls: 'tok-ext', head: '+', desc: '叠加/并列' });
+    let rest = p;
+    if (rest.startsWith('(') && rest.endsWith(')')) {
+      tokens.push({ cls: 'tok-ext', head: '( )', desc: '架立筋（括号内）' });
+      rest = rest.slice(1, -1);
+    }
+    if (rest.startsWith('N')) {
+      tokens.push({ cls: 'tok-ext', head: 'N', desc: '受扭纵向钢筋' });
+      rest = rest.slice(1);
+    } else if (rest.startsWith('G')) {
+      tokens.push({ cls: 'tok-ext', head: 'G', desc: '构造纵向钢筋' });
+      rest = rest.slice(1);
+    }
+    const mStir = rest.match(/^([ABCD])(\d+)@(\d+)(?:\/(\d+))?(?:\((\d+)\))?$/);
+    if (mStir) {
+      tokens.push({ cls: 'tok-grade', head: mStir[1], desc: gradeMap[mStir[1]] });
+      tokens.push({ cls: 'tok-d', head: `Φ${mStir[2]}`, desc: `直径 ${mStir[2]} mm` });
+      tokens.push({ cls: 'tok-sp', head: mStir[4] ? `@${mStir[3]}/${mStir[4]}` : `@${mStir[3]}`, desc: mStir[4] ? `加密@${mStir[3]} / 非加密@${mStir[4]} mm` : `均匀间距 ${mStir[3]} mm` });
+      if (mStir[5]) tokens.push({ cls: 'tok-cnt', head: `(${mStir[5]})`, desc: `${mStir[5]} 肢箍` });
+      return;
+    }
+    const mMain = rest.match(/^(\d+)([ABCD])(\d+)$/);
+    if (mMain) {
+      tokens.push({ cls: 'tok-cnt', head: `${mMain[1]}根`, desc: `共 ${mMain[1]} 根` });
+      tokens.push({ cls: 'tok-grade', head: mMain[2], desc: gradeMap[mMain[2]] });
+      tokens.push({ cls: 'tok-d', head: `Φ${mMain[3]}`, desc: `直径 ${mMain[3]} mm` });
+      return;
+    }
+    tokens.push({ cls: 'tok-ext', head: rest, desc: '待识别片段（可尝试标准格式如 4C22 或 A8@100/200(2)）' });
+  });
+  const summary = tokens.map(t => `${t.head}（${t.desc}）`).join(' · ');
+  return { tokens, summary };
+}
+
+function calcRebar(d, L, n) {
+  const areaMm2 = (PI * d * d) / 4;
+  const areaM2 = areaMm2 / 1e6;
+  const volOneM3 = areaM2 * L;
+  const unitExact = areaM2 * STEEL_RHO;
+  const unitEng = COEFF_ENG * d * d;
+  return { d, r: d / 2, L, n, areaMm2, areaM2, volOneM3, unitExact, unitEng, totalLenM: L * n, totalExactKg: unitExact * L * n, totalEngKg: unitEng * L * n, totalEngT: (unitEng * L * n) / 1000 };
+}
+
+/* ==================== STATE ==================== */
+const ST = {
+  theme: 'light', tab: 't1', proj: false,
+  selMem: 'kz', loadFlow: false, cmpMode: 'pingfa',
+  selGrade: 'HRB400E', slabMode: 'bot',
+  dStep: 0, dPlaying: false, dTimer: null, dVarHL: null, dK: 2.0,
+  dParams: { d: 20, L: 6, n: 6 },
+  lawMode: 'doubleD',
+  quizAns: {}
+};
+
+function applyTheme(t) {
+  ST.theme = t; document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('btn-theme').textContent = t === 'dark' ? '☀ 浅色' : '🌙 深色';
+  renderAll();
+}
+function renderAll() {
+  drawXray(); renderMemCard(); drawCmpSVG();
+  renderGrades(); renderNotation(); renderLegends(); drawSlabHook();
+  renderDeriv(); drawLaw();
+  renderQuiz();
+}
+
+/* ==================== TAB 1: X-RAY BUILDING ==================== */
+function drawXray() {
+  const svg = document.getElementById('xray-svg'); svg.innerHTML = '';
+  const dark = ST.theme === 'dark';
+  const stroke = dark ? '#94A3B8' : '#334155', txt = dark ? '#E2E8F0' : '#0F172A';
+  const sel = ST.selMem;
+  const cls = id => `xray-member ${sel === id ? 'sel' : (ST.loadFlow ? '' : '')}`;
+  const fillOf = (id, def) => sel === id ? MEMBERS.find(m => m.id === id).col : def;
+
+  // Ground line
+  svg.appendChild(svgEl('line', { x1: 26, y1: 356, x2: 614, y2: 356, stroke, 'stroke-width': 2 }));
+  svg.appendChild(svgEl('text', { x: 24, y: 348, fill: stroke, 'font-size': 10, 'font-weight': 700 }, '±0.000 地坪'));
+
+  const add = (id, tag, attrs, label = null) => {
+    const g = svgEl('g', { class: cls(id), 'data-mid': id });
+    g.appendChild(svgEl(tag, attrs));
+    if (label) g.appendChild(svgEl('text', label.a, label.t));
+    g.addEventListener('click', () => { ST.selMem = id; drawXray(); renderMemCard(); });
+    svg.appendChild(g);
+  };
+
+  // Independent foundations (DJz)
+  for (const fx of [130, 310, 490]) {
+    add('dj', 'polygon', {
+      points: `${fx-44},398 ${fx+44},398 ${fx+24},364 ${fx-24},364`,
+      fill: fillOf('dj', dark ? '#451A03' : '#FEF3C7'), stroke: '#B45309', 'stroke-width': 2
+    }, fx === 310 ? { a: { x: fx, y: 387, 'text-anchor': 'middle', fill: sel === 'dj' ? '#fff' : '#B45309', 'font-size': 11, 'font-weight': 800 }, t: 'DJz' } : null);
+  }
+
+  // Columns (KZ)
+  for (const cx of [130, 310]) {
+    add('kz', 'rect', { x: cx - 10, y: 80, width: 20, height: 284, fill: fillOf('kz', dark ? '#334155' : '#FDE68A'), stroke: '#D97706', 'stroke-width': 1.8 });
+  }
+  svg.appendChild(svgEl('text', { x: 130, y: 268, 'text-anchor': 'middle', fill: sel === 'kz' ? '#fff' : txt, 'font-size': 10.5, 'font-weight': 900 }, 'KZ'));
+
+  // Shear Wall (Q) on right bay
+  add('q', 'rect', { x: 472, y: 80, width: 36, height: 284, fill: fillOf('q', dark ? '#2E1065' : '#EDE9FE'), stroke: '#7C3AED', 'stroke-width': 2 },
+    { a: { x: 490, y: 228, 'text-anchor': 'middle', fill: sel === 'q' ? '#fff' : '#7C3AED', 'font-size': 12.5, 'font-weight': 900 }, t: 'Q' });
+
+  // Roof Beam (WKL)
+  add('wkl', 'rect', { x: 120, y: 74, width: 388, height: 18, fill: fillOf('wkl', dark ? '#1E1B4B' : '#E0E7FF'), stroke: '#4F46E5', 'stroke-width': 1.8 },
+    { a: { x: 220, y: 87, 'text-anchor': 'middle', fill: sel === 'wkl' ? '#fff' : '#4F46E5', 'font-size': 10.5, 'font-weight': 800 }, t: 'WKL 屋面框架梁' });
+
+  // Floor Frame Beams (KL)
+  for (const by of [166, 258]) {
+    add('kl', 'rect', { x: 120, y: by, width: 388, height: 18, fill: fillOf('kl', dark ? '#172554' : '#DBEAFE'), stroke: '#2563EB', 'stroke-width': 1.8 },
+      by === 166 ? { a: { x: 220, y: by + 13, 'text-anchor': 'middle', fill: sel === 'kl' ? '#fff' : '#1D4ED8', 'font-size': 10.5, 'font-weight': 800 }, t: 'KL 框架梁' } : null);
+  }
+
+  // Secondary Beam (L) marker
+  add('l', 'rect', { x: 208, y: 262, width: 24, height: 12, rx: 2, fill: fillOf('l', dark ? '#0C4A6E' : '#BAE6FD'), stroke: '#0284C7', 'stroke-width': 1.6 },
+    { a: { x: 220, y: 292, 'text-anchor': 'middle', fill: '#0284C7', 'font-size': 10.5, 'font-weight': 800 }, t: 'L 次梁' });
+
+  // Slabs (LB)
+  for (const sy of [157, 249]) {
+    add('lb', 'rect', { x: 122, y: sy, width: 384, height: 9, fill: fillOf('lb', dark ? '#042F2E' : '#CCFBF1'), stroke: '#0D9488', 'stroke-width': 1.5 },
+      sy === 157 ? { a: { x: 400, y: sy - 6, 'text-anchor': 'middle', fill: '#0D9488', 'font-size': 11, 'font-weight': 800 }, t: 'LB 现浇楼板' } : null);
+  }
+
+  // Stairs (AT)
+  add('at', 'path', {
+    d: 'M324,258 L350,258 L350,242 L370,242 L370,226 L390,226 L390,210 L410,210 L410,194 L430,194 L430,178 L466,178',
+    fill: 'none', stroke: fillOf('at', '#E11D48'), 'stroke-width': 4.5, 'stroke-linejoin': 'round'
+  }, { a: { x: 416, y: 242, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 10.5, 'font-weight': 800 }, t: 'AT 楼梯' });
+
+  // Axis & Elevation labels
+  for (const [ax, t] of [[130, 'A'], [310, 'B'], [490, 'C']]) {
+    svg.appendChild(svgEl('circle', { cx: ax, cy: 36, r: 11, fill: dark ? '#0F172A' : '#fff', stroke, 'stroke-width': 1.3 }));
+    svg.appendChild(svgEl('text', { x: ax, y: 40, 'text-anchor': 'middle', fill: txt, 'font-size': 11, 'font-weight': 800 }, t));
+    svg.appendChild(svgEl('line', { x1: ax, y1: 47, x2: ax, y2: 72, stroke, 'stroke-width': 1, 'stroke-dasharray': '3,3' }));
+  }
+  svg.appendChild(svgEl('text', { x: 540, y: 86, fill: stroke, 'font-size': 10.5, 'font-family': 'var(--font-mono)' }, '3F 9.6m'));
+  svg.appendChild(svgEl('text', { x: 540, y: 175, fill: stroke, 'font-size': 10.5, 'font-family': 'var(--font-mono)' }, '2F 6.0m'));
+  svg.appendChild(svgEl('text', { x: 540, y: 266, fill: stroke, 'font-size': 10.5, 'font-family': 'var(--font-mono)' }, '1F 3.0m'));
+
+  // Animated load transfer arrows (routed cleanly clear of axis bubbles & text labels)
+  if (ST.loadFlow) {
+    const arr = (d, col) => svg.appendChild(svgEl('path', { d, fill: 'none', stroke: col, 'stroke-width': 3.5, class: 'load-arrow', 'stroke-linecap': 'round' }));
+    arr('M260,126 L260,154', '#0D9488');
+    arr('M260,175 L146,175', '#2563EB');
+    arr('M260,175 L298,175', '#2563EB');
+    arr('M130,186 L130,360', '#D97706');
+    arr('M310,186 L310,360', '#D97706');
+    arr('M490,242 L490,360', '#7C3AED');
+    svg.appendChild(svgEl('rect', { x: 180, y: 6, width: 280, height: 21, rx: 6, fill: '#0D9488' }));
+    svg.appendChild(svgEl('text', { x: 320, y: 20, 'text-anchor': 'middle', fill: '#fff', 'font-size': 10.8, 'font-weight': 800 }, '传力路径：楼板 → 梁 → 柱/墙 → 基础 → 地基'));
+  }
+}
+
+function renderMemCard() {
+  const pills = document.getElementById('mem-pills');
+  pills.innerHTML = MEMBERS.map(m => `<button class="chip ${ST.selMem === m.id ? 'active' : ''}" data-mp="${m.id}" type="button">${m.code} ${m.name}</button>`).join('');
+  pills.querySelectorAll('[data-mp]').forEach(b => b.addEventListener('click', () => { ST.selMem = b.dataset.mp; drawXray(); renderMemCard(); }));
+  const m = MEMBERS.find(x => x.id === ST.selMem);
+  document.getElementById('mem-detail').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <strong style="font-size:16px;">${m.name} <span class="tnum" style="color:${m.col};">(${m.code})</span></strong>
+      <span class="badge badge-neutral">拼音助记：${m.pinyin}</span>
+    </div>
+    <p style="margin:6px 0 0;font-size:13px;color:var(--ink-2);">${m.role}</p>
+    <div class="info-grid">
+      <div class="info-tile"><strong>主要钢筋组成</strong>${m.rebars}</div>
+      <div class="info-tile"><strong>22G101 关注要点</strong>${m.upd}</div>
+    </div>`;
+}
+
+function drawCmpSVG() {
+  const svg = document.getElementById('cmp-svg'); svg.innerHTML = '';
+  const dark = ST.theme === 'dark', txt = dark ? '#E2E8F0' : '#0F172A', sub = dark ? '#94A3B8' : '#64748B';
+  document.querySelectorAll('[data-cmp]').forEach(b => b.classList.toggle('active', b.dataset.cmp === ST.cmpMode));
+
+  if (ST.cmpMode === 'pingfa') {
+    svg.appendChild(svgEl('rect', { x: 40, y: 58, width: 380, height: 32, fill: dark ? '#1E293B' : '#DBEAFE', stroke: '#2563EB', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('line', { x1: 230, y1: 58, x2: 230, y2: 34, stroke: '#2563EB', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('text', { x: 230, y: 26, 'text-anchor': 'middle', fill: '#2563EB', 'font-size': 12.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, 'KL1(2) 300×600  A8@100/200(2)  2C25'));
+    svg.appendChild(svgEl('text', { x: 100, y: 112, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 11.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, '4C25 (原位)'));
+    svg.appendChild(svgEl('text', { x: 355, y: 112, 'text-anchor': 'middle', fill: '#059669', 'font-size': 11.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, '4C22 (下部)'));
+    svg.appendChild(svgEl('text', { x: 230, y: 138, 'text-anchor': 'middle', fill: sub, 'font-size': 11 }, '1 张平面图 + 查 22G101 标准构造详图 = 完整施工图！'));
+    document.getElementById('cmp-desc').innerHTML = '<strong>平法优势：</strong>把构件尺寸和配筋直接写在平面布置图上，标准节点统一查 <strong>22G101</strong> 图集，画图效率大幅提升，但要求读图者掌握“制图规则 + 构造详图”。';
+  } else {
+    svg.appendChild(svgEl('rect', { x: 28, y: 36, width: 250, height: 50, fill: dark ? '#1E293B' : '#F1F5F9', stroke: sub, 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('line', { x1: 36, y1: 48, x2: 270, y2: 48, stroke: '#E11D48', 'stroke-width': 2.5 }));
+    svg.appendChild(svgEl('line', { x1: 36, y1: 74, x2: 270, y2: 74, stroke: '#2563EB', 'stroke-width': 2.5 }));
+    svg.appendChild(svgEl('text', { x: 153, y: 106, 'text-anchor': 'middle', fill: txt, 'font-size': 11, 'font-weight': 700 }, '传统配筋立面图（逐根编号）'));
+    // Multiple section boxes
+    for (const sx of [306, 360, 412]) {
+      svg.appendChild(svgEl('rect', { x: sx, y: 38, width: 34, height: 48, fill: dark ? '#1E293B' : '#F1F5F9', stroke: sub, 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('text', { x: sx + 17, y: 104, 'text-anchor': 'middle', fill: sub, 'font-size': 10 }, sx === 306 ? '1-1' : sx === 360 ? '2-2' : '3-3'));
+    }
+    svg.appendChild(svgEl('text', { x: 230, y: 138, 'text-anchor': 'middle', fill: sub, 'font-size': 11 }, '每根梁都要画立面 + 多个断面，图纸繁琐易改错。'));
+    document.getElementById('cmp-desc').innerHTML = '<strong>传统画法特点：</strong>直观易看，但每根构件重复画立面与断面，设计出图量巨大且修改极易遗漏；如今仅用于异形复杂节点补充。';
+  }
+}
+
+/* ==================== TAB 2: GRADES, PARSER & LEGENDS ==================== */
+function renderGrades() {
+  const chips = document.getElementById('grade-chips');
+  chips.innerHTML = GRADES.map(g => `<button class="chip ${ST.selGrade === g.id ? 'active' : ''}" data-gid="${g.id}" type="button">${g.id}${g.legacy ? ' [淘汰]' : ''}</button>`).join('');
+  chips.querySelectorAll('[data-gid]').forEach(b => b.addEventListener('click', () => { ST.selGrade = b.dataset.gid; renderGrades(); }));
+  const g = GRADES.find(x => x.id === ST.selGrade);
+  document.getElementById('grade-letters').innerHTML = g.letters.map(([c, m]) => `<div class="lbox"><div class="ch">${c}</div><div class="mn">${m}</div></div>`).join('');
+  document.getElementById('grade-info').innerHTML = `<strong>平法标注符号：</strong><span class="tnum">${g.sym}</span> · <strong>屈服强度：</strong><span class="tnum">${g.fyk}</span><br/>${g.use}${g.note ? `<br/><span style="color:var(--warn);font-weight:700;">${g.note}</span>` : ''}${g.legacy ? `<br/><span style="color:var(--err);font-weight:700;">⚠ 22G101-1 已正式删除该牌号表格数据。</span>` : ''}`;
+
+  const sw = document.getElementById('grade-swatch'); sw.innerHTML = '';
+  const dark = ST.theme === 'dark';
+  const gr = svgEl('linearGradient', { id: 'rbG', x1: 0, y1: 0, x2: 0, y2: 1 });
+  gr.appendChild(svgEl('stop', { offset: '0%', 'stop-color': dark ? '#334155' : '#475569' }));
+  gr.appendChild(svgEl('stop', { offset: '30%', 'stop-color': '#F8FAFC' }));
+  gr.appendChild(svgEl('stop', { offset: '100%', 'stop-color': dark ? '#0F172A' : '#1E293B' }));
+  const defs = svgEl('defs'); defs.appendChild(gr); sw.appendChild(defs);
+  sw.appendChild(svgEl('rect', { x: 40, y: 22, width: 380, height: 28, rx: g.surf === 'plain' ? 14 : 4, fill: 'url(#rbG)', stroke: dark ? '#94A3B8' : '#1E293B', 'stroke-width': 1.5 }));
+  if (g.surf === 'rib') {
+    for (let x = 58; x < 410; x += 22) {
+      sw.appendChild(svgEl('path', { d: `M${x},22 Q${x+8},36 ${x},50`, fill: 'none', stroke: 'rgba(15,23,42,0.5)', 'stroke-width': 2.2 }));
+      sw.appendChild(svgEl('path', { d: `M${x-2},22 Q${x+6},36 ${x-2},50`, fill: 'none', stroke: 'rgba(255,255,255,0.6)', 'stroke-width': 1.6 }));
+    }
+  } else {
+    sw.appendChild(svgEl('path', { d: 'M40,36 L40,12 Q40,8 50,8 L64,8', fill: 'none', stroke: '#0D9488', 'stroke-width': 3 }));
+    sw.appendChild(svgEl('text', { x: 72, y: 15, fill: '#0D9488', 'font-size': 10.5, 'font-weight': 800 }, '光圆筋末端常设180°半圆弯钩'));
+  }
+  sw.appendChild(svgEl('text', { x: 230, y: 66, 'text-anchor': 'middle', fill: dark ? '#CBD5E1' : '#334155', 'font-size': 11, 'font-weight': 700 }, g.surf === 'rib' ? `${g.id} 月牙肋带肋表面（增加与混凝土咬合握裹力）` : `${g.id} 光圆表面（柔韧性好，常用作箍筋/拉筋）`));
+}
+
+function renderNotation() {
+  const val = document.getElementById('note-input').value;
+  const { tokens, summary } = parsePingfaNotation(val);
+  document.getElementById('note-tokens').innerHTML = tokens.map(t => `<div class="tok ${t.cls}"><strong>${t.head}</strong><span>${t.desc}</span></div>`).join('');
+  document.getElementById('note-summary').innerHTML = `<strong>整句翻译：</strong>${summary}`;
+}
+
+function renderLegends() {
+  document.getElementById('legend-grid').innerHTML = LEGENDS.map(l => `
+    <div class="legend-card">
+      <svg viewBox="0 0 120 48" style="color:var(--ink);">${l.svg}</svg>
+      <strong>${l.name}</strong><span>${l.desc}</span>
+    </div>`).join('');
+}
+
+function drawSlabHook() {
+  const svg = document.getElementById('slab-hook-svg'); svg.innerHTML = '';
+  const bot = ST.slabMode === 'bot';
+  const dark = ST.theme === 'dark', col = bot ? '#2563EB' : '#E11D48';
+  document.querySelectorAll('[data-slab]').forEach(b => b.classList.toggle('active', b.dataset.slab === ST.slabMode));
+  svg.appendChild(svgEl('rect', { x: 54, y: 26, width: 272, height: 158, fill: dark ? '#1E293B' : '#F8FAFC', stroke: dark ? '#64748B' : '#334155', 'stroke-width': 2 }));
+  if (bot) {
+    // Horizontal bar with hooks UP
+    svg.appendChild(svgEl('path', { d: 'M86,120 L86,144 L294,144 L294,120', fill: 'none', stroke: col, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+    // Vertical bar with hooks LEFT
+    svg.appendChild(svgEl('path', { d: 'M210,48 L234,48 L234,162 L210,162', fill: 'none', stroke: col, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+    document.getElementById('slab-hook-text').textContent = '口诀：板底筋弯钩【向上、向左】';
+  } else {
+    // Horizontal bar with hooks DOWN
+    svg.appendChild(svgEl('path', { d: 'M86,90 L86,66 L294,66 L294,90', fill: 'none', stroke: col, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+    // Vertical bar with hooks RIGHT
+    svg.appendChild(svgEl('path', { d: 'M170,48 L146,48 L146,162 L170,162', fill: 'none', stroke: col, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+    document.getElementById('slab-hook-text').textContent = '口诀：板面筋弯钩【向下、向右】';
+  }
+  svg.appendChild(svgEl('text', { x: 190, y: 199, 'text-anchor': 'middle', fill: dark ? '#94A3B8' : '#475569', 'font-size': 11, 'font-weight': 700 }, bot ? '平法板底筋平面表达示意' : '平法板面筋平面表达示意'));
+}
+
+/* ==================== TAB 3: 0.00617 DERIVATION ==================== */
+const DSTEPS = [
+  { idx: 1, s: '直径 d', t: '① 确定钢筋公称直径 d', d: '一切理论重量计算从公称直径 d (mm) 出发，月牙肋钢筋公称直径等于与其截面积相等的光圆筋直径。', vs: [{ k:'d', h:'d (mm)', c:'vp-d', i:'公称直径 d，单位 mm。' }] },
+  { idx: 2, s: '面积 A', t: '② 截面面积 A 与 d² 成正比', d: '圆截面积 A = πd²/4。因含平方项 d²，直径翻倍时面积和每米重量变为 4 倍！', vs: [{ k:'a', h:'A (mm²)', c:'vp-a', i:'横截面积 A = πd²/4。' }, { k:'d', h:'d²', c:'vp-d', i:'直径平方项，决定抛物线增长规律。' }] },
+  { idx: 3, s: '体积 V', t: '③ 沿长度拉伸得体积 V', d: '将面积 A 除以 10⁶ 换算为 m²，再乘以长度 L(m) 得圆柱体积 V(m³)。', vs: [{ k:'a', h:'A/10⁶ (m²)', c:'vp-a', i:'1 m² = 1,000,000 mm²。' }, { k:'l', h:'L (m)', c:'vp-l', i:'单根长度，与重量成一次线性关系。' }] },
+  { idx: 4, s: '0.00617', t: '④ 乘钢材密度 → 揭秘 0.00617', d: 'ρ = 7850 kg/m³。合并常数：π×7850÷(4×10⁶) = 0.00616538… ≈ 0.00617 kg/(m·mm²)，偏差仅 +0.075%！', vs: [{ k:'rho', h:'ρ=7850', c:'vp-rho', i:'钢材密度 7850 kg/m³。' }, { k:'k', h:'0.00617', c:'vp-k', i:'简化常数，直接代入 mm 直径即可算 kg/m。' }] },
+  { idx: 5, s: '总重 W', t: '⑤ 乘根数 n 得总理论重量', d: 'W总 = 0.00617 × d² × L × n (kg)，除以 1000 化为吨 (t) 供工程清单计价。', vs: [{ k:'k', h:'0.00617', c:'vp-k', i:'系数' }, { k:'d', h:'d²', c:'vp-d', i:'直径平方' }, { k:'l', h:'L', c:'vp-l', i:'单根长(m)' }, { k:'n', h:'n', c:'vp-n', i:'根数' }] }
+];
+
+function stopDAuto() { ST.dPlaying = false; clearInterval(ST.dTimer); ST.dTimer = null; document.getElementById('d-auto').textContent = '▶ 自动播放'; }
+function renderDeriv() {
+  const rb = calcRebar(ST.dParams.d, ST.dParams.L, ST.dParams.n);
+  document.getElementById('d-sync-badge').textContent = `Φ${rb.d} · ${rb.L.toFixed(1)} m · ${rb.n} 根`;
+  document.getElementById('d-vd').textContent = rb.d; document.getElementById('d-vl').textContent = rb.L.toFixed(1); document.getElementById('d-vn').textContent = rb.n;
+  const sp = document.getElementById('d-stepper');
+  sp.innerHTML = DSTEPS.map((s, i) => `<button class="dstep-btn ${i === ST.dStep ? 'active' : ''}" data-ds="${i}" type="button"><div class="dstep-idx">STEP ${s.idx}</div><div class="dstep-ttl">${s.s}</div></button>`).join('');
+  sp.querySelectorAll('[data-ds]').forEach(b => b.addEventListener('click', () => { stopDAuto(); ST.dStep = Number(b.dataset.ds); ST.dVarHL = null; renderDeriv(); }));
+  const st = DSTEPS[ST.dStep];
+  document.getElementById('d-step-badge').textContent = `第 ${st.idx} / 5 步`;
+  document.getElementById('d-step-title').textContent = st.t;
+  document.getElementById('d-desc').textContent = st.d;
+  document.getElementById('d-prog').style.width = `${((ST.dStep + 1) / 5) * 100}%`;
+  document.getElementById('d-stat').textContent = `${ST.dStep + 1} / 5`;
+
+  const p = v => `<button class="vp ${v.c} ${ST.dVarHL === v.k ? 'active' : ''}" data-vk="${v.k}" type="button">${v.h}</button>`;
+  const hero = document.getElementById('d-hero');
+  if (ST.dStep === 0) hero.innerHTML = `公称直径 = ${p(st.vs[0])} = <span class="tnum">${rb.d} mm</span>`;
+  else if (ST.dStep === 1) hero.innerHTML = `${p(st.vs[0])} = π × ${p(st.vs[1])} / 4 = <span class="tnum">${rb.areaMm2.toFixed(2)} mm²</span>`;
+  else if (ST.dStep === 2) hero.innerHTML = `V = ${p(st.vs[0])} × ${p(st.vs[1])} = <span class="tnum">${rb.volOneM3.toExponential(4)} m³</span>`;
+  else if (ST.dStep === 3) hero.innerHTML = `w = (π×${p(st.vs[0])}/4×10⁶)×d² = ${p(st.vs[1])}×d² = <span class="tnum">${rb.unitEng.toFixed(3)} kg/m</span>`;
+  else hero.innerHTML = `W = ${p(st.vs[0])}×${p(st.vs[1])}×${p(st.vs[2])}×${p(st.vs[3])} = <span class="tnum">${rb.totalEngKg.toFixed(2)} kg</span>`;
+  hero.querySelectorAll('[data-vk]').forEach(b => b.addEventListener('click', () => {
+    ST.dVarHL = b.dataset.vk;
+    const f = st.vs.find(x => x.k === ST.dVarHL);
+    document.getElementById('d-var-info').innerHTML = f ? `<strong>变量说明：</strong>${f.i}` : '';
+    drawDerivSVG(rb);
+    hero.querySelectorAll('[data-vk]').forEach(x => x.classList.toggle('active', x.dataset.vk === ST.dVarHL));
+  }));
+
+  document.getElementById('d-detail').innerHTML =
+    `1) A = π×${rb.d}²/4 = ${rb.areaMm2.toFixed(4)} mm² = ${rb.areaM2.toExponential(5)} m²<br/>` +
+    `2) V = A×${rb.L.toFixed(1)} = ${rb.volOneM3.toExponential(5)} m³<br/>` +
+    `3) 系数：π×7850/(4×10⁶) = <strong>0.00616538</strong> ≈ <strong>0.00617</strong> (+0.075%)<br/>` +
+    `4) 每米重：精确 ${rb.unitExact.toFixed(4)} kg/m ｜ 定额 ${rb.unitEng.toFixed(4)} kg/m<br/>` +
+    `5) 总重 (${rb.n} 根)：<strong>${rb.totalEngKg.toFixed(2)} kg</strong> = <strong>${rb.totalEngT.toFixed(4)} t</strong>`;
+  document.getElementById('d-k-lbl').textContent = `k = ${ST.dK.toFixed(1)}× → 重量 ×${(ST.dK * ST.dK).toFixed(2)}`;
+  drawDerivSVG(rb);
+}
+
+function drawDerivSVG(rb) {
+  const svg = document.getElementById('deriv-svg'); svg.innerHTML = '';
+  const dark = ST.theme === 'dark', ink = dark ? '#E2E8F0' : '#0F172A', sub = dark ? '#94A3B8' : '#64748B';
+  svg.appendChild(svgEl('rect', { x: 8, y: 8, width: 544, height: 324, rx: 14, fill: dark ? '#0B1220' : '#FFFFFF', stroke: dark ? '#1E293B' : '#E2E8F0' }));
+  if (ST.dStep === 0) {
+    const r = clamp(50 + rb.d * 1.35, 50, 102);
+    svg.appendChild(svgEl('circle', { cx: 280, cy: 165, r, fill: dark ? '#1E293B' : '#E2E8F0', stroke: '#0284C7', 'stroke-width': 3 }));
+    svg.appendChild(svgEl('line', { x1: 280 - r, y1: 165, x2: 280 + r, y2: 165, stroke: '#0284C7', 'stroke-width': 3.5 }));
+    svg.appendChild(svgEl('rect', { x: 222, y: 132, width: 116, height: 24, rx: 6, fill: '#0284C7' }));
+    svg.appendChild(svgEl('text', { x: 280, y: 148, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, `d = ${rb.d} mm`));
+  } else if (ST.dStep === 1) {
+    const k = ST.dK, r1 = 38, r2 = Math.min(96, r1 * k);
+    svg.appendChild(svgEl('circle', { cx: 145, cy: 158, r: r1, fill: 'rgba(37,99,235,0.22)', stroke: '#2563EB', 'stroke-width': 2.5 }));
+    svg.appendChild(svgEl('text', { x: 145, y: 162, 'text-anchor': 'middle', fill: '#2563EB', 'font-size': 12, 'font-weight': 800 }, '1× A'));
+    svg.appendChild(svgEl('circle', { cx: 385, cy: 158, r: r2, fill: 'rgba(225,29,72,0.18)', stroke: '#E11D48', 'stroke-width': 3 }));
+    svg.appendChild(svgEl('text', { x: 385, y: 163, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 15, 'font-weight': 900 }, `${(k * k).toFixed(2)}× A`));
+    svg.appendChild(svgEl('text', { x: 265, y: 165, 'text-anchor': 'middle', fill: sub, 'font-size': 22, 'font-weight': 800 }, '→'));
+    svg.appendChild(svgEl('text', { x: 280, y: 300, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 13.5, 'font-weight': 800 }, `直径扩大 ${k.toFixed(1)} 倍 → 截面积与重量扩大 ${(k * k).toFixed(2)} 倍`));
+  } else if (ST.dStep === 2) {
+    svg.appendChild(svgEl('path', { d: 'M135,112 L425,112 A26,54 0 0 1 425,220 L135,220 Z', fill: 'rgba(16,185,129,0.2)', stroke: '#10B981', 'stroke-width': 2.5 }));
+    svg.appendChild(svgEl('ellipse', { cx: 135, cy: 166, rx: 26, ry: 54, fill: 'rgba(37,99,235,0.28)', stroke: '#2563EB', 'stroke-width': 2.5 }));
+    svg.appendChild(svgEl('text', { x: 135, y: 170, 'text-anchor': 'middle', fill: '#2563EB', 'font-size': 11.5, 'font-weight': 800 }, 'A(m²)'));
+    svg.appendChild(svgEl('text', { x: 280, y: 264, 'text-anchor': 'middle', fill: '#059669', 'font-size': 14, 'font-weight': 800 }, `长度 L = ${rb.L.toFixed(1)} m`));
+    svg.appendChild(svgEl('text', { x: 280, y: 66, 'text-anchor': 'middle', fill: ink, 'font-size': 13.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, `1 m² = 10⁶ mm² ⇒ A = ${rb.areaM2.toExponential(4)} m²`));
+  } else if (ST.dStep === 3) {
+    svg.appendChild(svgEl('rect', { x: 56, y: 74, width: 448, height: 100, rx: 12, fill: dark ? '#131F36' : '#F8FAFC', stroke: '#F59E0B', 'stroke-width': 1.8 }));
+    svg.appendChild(svgEl('text', { x: 280, y: 112, 'text-anchor': 'middle', fill: '#D97706', 'font-size': 16.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, 'π × 7850 (kg/m³)'));
+    svg.appendChild(svgEl('line', { x1: 110, y1: 125, x2: 450, y2: 125, stroke: ink, 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: 280, y: 155, 'text-anchor': 'middle', fill: '#2563EB', 'font-size': 16.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, '4 × 1,000,000 (mm²/m²)'));
+    svg.appendChild(svgEl('text', { x: 280, y: 222, 'text-anchor': 'middle', fill: '#E11D48', 'font-size': 22, 'font-weight': 900, 'font-family': 'var(--font-mono)' }, '= 0.00616538… ≈ 0.00617'));
+    svg.appendChild(svgEl('text', { x: 280, y: 262, 'text-anchor': 'middle', fill: sub, 'font-size': 12.5, 'font-weight': 700 }, `当前 Φ${rb.d}：精确 ${rb.unitExact.toFixed(3)} vs 简化 ${rb.unitEng.toFixed(3)} kg/m`));
+  } else {
+    const show = Math.min(9, rb.n);
+    for (let i = 0; i < show; i++) svg.appendChild(svgEl('rect', { x: 135, y: 226 - i * 16, width: 290, height: 11, rx: 5, fill: '#2563EB', opacity: 0.35 + (i / show) * 0.65 }));
+    svg.appendChild(svgEl('text', { x: 280, y: 58, 'text-anchor': 'middle', fill: '#7C3AED', 'font-size': 15, 'font-weight': 800 }, `共 n = ${rb.n} 根 · 总长 ${rb.totalLenM.toFixed(1)} m`));
+    svg.appendChild(svgEl('rect', { x: 105, y: 256, width: 350, height: 48, rx: 10, fill: '#2563EB' }));
+    svg.appendChild(svgEl('text', { x: 280, y: 286, 'text-anchor': 'middle', fill: '#fff', 'font-size': 16, 'font-weight': 900, 'font-family': 'var(--font-mono)' }, `W总 = ${rb.totalEngKg.toFixed(2)} kg (${rb.totalEngT.toFixed(4)} t)`));
+  }
+}
+
+function drawLaw() {
+  const svg = document.getElementById('law-svg'); svg.innerHTML = '';
+  const dark = ST.theme === 'dark', ink = dark ? '#CBD5E1' : '#334155', grid = dark ? '#1E293B' : '#E2E8F0';
+  document.querySelectorAll('[data-law]').forEach(b => b.classList.toggle('active', b.dataset.law === ST.lawMode));
+  const pl = 48, pr = 20, pt = 18, pb = 38, cw = 520 - pl - pr, ch = 260 - pt - pb;
+  const maxW = COEFF_ENG * 40 * 40 * 1.08;
+  const sx = d => pl + ((d - 6) / 34) * cw, sy = w => pt + ch - (w / maxW) * ch;
+  for (let i = 0; i <= 4; i++) {
+    const wv = (maxW * i) / 4;
+    svg.appendChild(svgEl('line', { x1: pl, y1: sy(wv), x2: pl + cw, y2: sy(wv), stroke: grid }));
+    svg.appendChild(svgEl('text', { x: pl - 6, y: sy(wv) + 4, 'text-anchor': 'end', fill: ink, 'font-size': 10, 'font-family': 'var(--font-mono)' }, wv.toFixed(1)));
+  }
+  for (const dv of [6, 12, 16, 20, 24, 32, 40]) {
+    svg.appendChild(svgEl('text', { x: sx(dv), y: pt + ch + 16, 'text-anchor': 'middle', fill: ink, 'font-size': 10, 'font-family': 'var(--font-mono)' }, dv));
+  }
+  const w12 = COEFF_ENG * 144;
+  svg.appendChild(svgEl('line', { x1: sx(6), y1: sy((w12 / 12) * 6), x2: sx(40), y2: sy((w12 / 12) * 40), stroke: '#94A3B8', 'stroke-width': 1.4, 'stroke-dasharray': '5,4' }));
+  let path = ''; for (let d = 6; d <= 40; d += 0.5) path += `${d === 6 ? 'M' : 'L'} ${sx(d).toFixed(1)} ${sy(COEFF_ENG * d * d).toFixed(1)} `;
+  svg.appendChild(svgEl('path', { d: path, fill: 'none', stroke: '#D97706', 'stroke-width': 3 }));
+
+  const dot = (d, col, lbl) => {
+    const w = COEFF_ENG * d * d;
+    svg.appendChild(svgEl('circle', { cx: sx(d), cy: sy(w), r: 6.5, fill: col, stroke: '#fff', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: sx(d), y: sy(w) - 11, 'text-anchor': 'middle', fill: col, 'font-size': 10.5, 'font-weight': 800, 'font-family': 'var(--font-mono)' }, lbl));
+  };
+  const card = document.getElementById('law-card');
+  if (ST.lawMode === 'doubleD') {
+    dot(12, '#2563EB', 'Φ12:0.89'); dot(24, '#E11D48', 'Φ24:3.55');
+    card.innerHTML = '<strong>🔬 实验结论：直径翻倍 → 重量变为 4 倍！</strong><br/>Φ12 每米重 <code>0.888 kg</code>，Φ24 每米重 <code>3.554 kg</code>，刚好是 <strong>4.00 倍（+300%）</strong>。图中虚线是线性假设，橙色抛物线显著上扬说明直径是算量最敏感的参数。';
+  } else if (ST.lawMode === 'doubleL') {
+    dot(20, '#059669', 'Φ20:2.47');
+    card.innerHTML = '<strong>🔬 实验结论：长度翻倍 → 重量变为 2 倍（+100%）！</strong><br/>因为总重 <code>W = w × L × n</code> 中长度是一次项，6m 变 12m 时每米重不变（仍在 Φ20 点），总重从 <code>88.85 kg</code> 变为 <code>177.70 kg</code>。';
+  } else {
+    dot(20, '#2563EB', 'Φ20×16'); dot(16, '#7C3AED', 'Φ16×25');
+    card.innerHTML = '<strong>🔬 工程实用结论：等重换筋公式 n₂ = n₁ × (d₁/d₂)²</strong><br/>16 根 Φ20 钢筋（<code>6m</code>）总重 <code>236.93 kg</code>；若换用 Φ16，需 <code>16 × (20/16)² = 25 根</code>，总重仍精确等于 <code>236.93 kg</code>！';
+  }
+}
+
+/* ==================== TAB 4: QUIZ ==================== */
+function renderQuiz() {
+  let okCnt = 0; QUIZ.forEach(q => { if (ST.quizAns[q.id] === q.ans) okCnt++; });
+  document.getElementById('q-score').textContent = `已答对：${okCnt} / ${QUIZ.length}`;
+  const list = document.getElementById('q-list'); list.innerHTML = '';
+  QUIZ.forEach(q => {
+    const ch = ST.quizAns[q.id], done = ch !== undefined;
+    const card = document.createElement('div'); card.className = 'q-card';
+    card.innerHTML = `<div class="q-stem">${q.stem}</div>
+      <div class="q-opts">${q.opts.map((o, i) => `<button class="q-opt ${done ? (i === q.ans ? 'correct' : (i === ch ? 'wrong' : '')) : ''}" data-qid="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}</div>
+      ${done ? `<div class="q-exp ${ch === q.ans ? 'ok' : 'err'}">${ch === q.ans ? '✅ 回答正确！' : '❌ 再想想：'}${q.exp}</div>` : ''}`;
+    list.appendChild(card);
+  });
+  list.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => {
+    ST.quizAns[b.dataset.qid] = Number(b.dataset.i);
+    renderQuiz();
+  }));
+}
+
+/* ==================== BOOT ==================== */
+function init() {
+  document.getElementById('btn-theme').addEventListener('click', () => applyTheme(ST.theme === 'dark' ? 'light' : 'dark'));
+  document.getElementById('btn-proj').addEventListener('click', () => {
+    ST.proj = !ST.proj; document.body.classList.toggle('proj-mode', ST.proj);
+    document.getElementById('btn-proj').classList.toggle('active', ST.proj);
+    if (ST.proj && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    else if (!ST.proj && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    toast(ST.proj ? '已进入课堂全屏投影模式' : '已退出全屏投影模式');
+  });
+  document.querySelectorAll('.nav-pill').forEach(b => b.addEventListener('click', () => {
+    ST.tab = b.dataset.tab; document.body.setAttribute('data-tab', ST.tab);
+    document.querySelectorAll('.nav-pill').forEach(x => x.classList.toggle('active', x.dataset.tab === ST.tab));
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === `tab-${ST.tab}`));
+    if (ST.tab !== 't3') stopDAuto();
+  }));
+  document.getElementById('btn-load-flow').addEventListener('click', () => {
+    ST.loadFlow = !ST.loadFlow;
+    document.getElementById('btn-load-flow').textContent = ST.loadFlow ? '隐藏荷载传递路径' : '⬇ 查看荷载传递路径';
+    document.getElementById('load-status-badge').textContent = ST.loadFlow ? '荷载路径演示中' : '点击构件解剖';
+    drawXray();
+  });
+  document.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => { ST.cmpMode = b.dataset.cmp; drawCmpSVG(); }));
+  document.querySelectorAll('[data-note]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-note]').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('note-input').value = b.dataset.note; renderNotation();
+  }));
+  document.getElementById('note-input').addEventListener('input', renderNotation);
+  document.querySelectorAll('[data-slab]').forEach(b => b.addEventListener('click', () => { ST.slabMode = b.dataset.slab; drawSlabHook(); }));
+  document.getElementById('d-prev').addEventListener('click', () => { stopDAuto(); ST.dStep = Math.max(0, ST.dStep - 1); ST.dVarHL = null; renderDeriv(); });
+  document.getElementById('d-next').addEventListener('click', () => { stopDAuto(); ST.dStep = Math.min(4, ST.dStep + 1); ST.dVarHL = null; renderDeriv(); });
+  document.getElementById('d-reset').addEventListener('click', () => { stopDAuto(); ST.dStep = 0; ST.dVarHL = null; renderDeriv(); });
+  document.getElementById('d-auto').addEventListener('click', () => {
+    if (ST.dPlaying) { stopDAuto(); return; }
+    ST.dPlaying = true; document.getElementById('d-auto').textContent = '⏸ 暂停';
+    ST.dTimer = setInterval(() => { ST.dStep = (ST.dStep + 1) % 5; renderDeriv(); }, 3400);
+  });
+  document.getElementById('d-in-d').addEventListener('input', e => { ST.dParams.d = Number(e.target.value); renderDeriv(); });
+  document.getElementById('d-in-l').addEventListener('input', e => { ST.dParams.L = Number(e.target.value); renderDeriv(); });
+  document.getElementById('d-in-n').addEventListener('input', e => { ST.dParams.n = Number(e.target.value); renderDeriv(); });
+  document.getElementById('d-k-slider').addEventListener('input', e => { ST.dK = Number(e.target.value); renderDeriv(); });
+  document.querySelectorAll('[data-law]').forEach(b => b.addEventListener('click', () => { ST.lawMode = b.dataset.law; drawLaw(); }));
+  document.getElementById('q-reset').addEventListener('click', () => { ST.quizAns = {}; renderQuiz(); });
+
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>平法识图与钢筋算量 · 22G101 交互式课件总导航</title>
+<style>
+:root{--bg:#F3F6FB;--bg-elev:rgba(255,255,255,.86);--card:#FFF;--card-soft:#F8FAFC;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.15);--grid:rgba(30,64,175,.045);--accent:#1D4ED8;--shadow:0 12px 32px -18px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.04);--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+[data-theme="dark"]{--bg:#080E1A;--bg-elev:rgba(15,23,42,.82);--card:#0F172A;--card-soft:#131F36;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid:rgba(56,189,248,.045);--accent:#60A5FA}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 460px at 8% -6%,rgba(29,78,216,.13),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 2%,rgba(13,148,136,.12),transparent 68%),linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font);line-height:1.5}
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg-elev);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#1D4ED8,#0D9488);display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px}
+.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.02em}
+.brand p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.hdr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stat-pill{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--card-soft);border:1px solid var(--line-strong);color:var(--ink-2)}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 52px}
+.sec-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:16px;font-weight:800}
+.sec-title:first-child{margin-top:0}
+.ch-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.sec-meta{font-size:12px;font-weight:600;color:var(--muted);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden}
+a.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3.5px;background:var(--cc,#2563EB)}
+a.card:hover{transform:translateY(-3px);border-color:var(--cc,#2563EB);box-shadow:0 16px 36px -18px rgba(15,23,42,.26)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--card-soft);border:1px solid var(--line-strong);color:var(--cc,#2563EB)}
+.card h3{margin:0;font-size:15px;font-weight:800;line-height:1.35}
+.card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;flex:1}
+.card-ft{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--cc,#2563EB)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">平</div>
+    <div>
+      <h1>平法识图与钢筋算量 · 22G101 交互式课件总导航</h1>
+      <p>全套 22 个单节精讲 HTML 课件（第1–7章全覆盖）· 2D 平法剖面 + 3D 构件钢筋骨架透视 · 100% 离线免联网运行</p>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <span class="stat-pill">7 章 · 22 节单课时完备</span>
+    <a class="btn" style="text-decoration:none" href="../index.html">← 双课总入口</a>
+    <button id="btn-theme" class="btn" type="button">🌙 深色</button>
+  </div>
+</div></header>
+
+<main>
+  <!-- 第1章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#0D9488">第1章</span> 绪论与基础知识
+    <span class="sec-meta">1 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#0D9488" href="ch01_intro.html">
+      <div class="card-top"><span class="card-tag">开学第一课</span><span style="font-size:11.5px;color:var(--muted)">4 大互动模块</span></div>
+      <h3>平法识图与钢筋算量基础</h3>
+      <p>建筑骨架 X 光透视与荷载传递路径 · 钢筋牌号身份证解码 · 平法标注实战解析器 · 表1.3图例 · 0.00617 动态推导与破冰抢答。</p>
+      <div class="card-ft"><span>22G101-1 / -3</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第2章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#1D4ED8">第2章</span> 柱施工图设计与钢筋算量
+    <span class="sec-meta">5 节 · 完备</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#1D4ED8" href="ch02_1_col_read.html">
+      <div class="card-top"><span class="card-tag">2.1</span><span style="font-size:11.5px;color:var(--muted)">2D + 3D + 柱表</span></div>
+      <h3>柱平法识图：截面与列表注写</h3>
+      <p>双比例平面布置图 · 轴线偏心 b1/b2 与 h1/h2（含 0 与负值）· 同径/分注纵筋 · 截面注写与柱表实时联动。</p>
+      <div class="card-ft"><span>含22G编号更新</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#1D4ED8" href="ch02_3_1_col_dowel.html">
+      <div class="card-top"><span class="card-tag">2.2.1 / 2.3.1a</span><span style="font-size:11.5px;color:var(--muted)">2D + 3D骨架 + 查表</span></div>
+      <h3>柱基础插筋构造与钢筋算量</h3>
+      <p>【例2-1·22G版】【习题2.16】【习题2.17】· 直锚/弯锚临界翻转 · 中部筋直锚截断 · 22G/16G 兼容对比。</p>
+      <div class="card-ft"><span>示范母版</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#1D4ED8" href="ch02_3_1b_col_mid.html">
+      <div class="card-top"><span class="card-tag">2.2.2 / 2.3.1b</span><span style="font-size:11.5px;color:var(--muted)">2D + 3D节点</span></div>
+      <h3>底层与中间层柱纵筋（含变截面）</h3>
+      <p>【例2-2】底层柱纵筋 · 【例2-3】中间层柱纵筋 · 变截面 Δ/hb ≤ 1/6 斜弯直通 vs &gt; 1/6 非直通弯折 12d+1.2laE。</p>
+      <div class="card-ft"><span>实时节点翻转</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#1D4ED8" href="ch02_3_1c_col_top.html">
+      <div class="card-top"><span class="card-tag">2.2.2 / 2.3.1c</span><span style="font-size:11.5px;color:var(--muted)">2D + 3D屋面节点</span></div>
+      <h3>顶层柱纵筋（中柱/边柱/角柱）</h3>
+      <p>【例2-4】中柱直锚/弯锚12d · 【例2-5】边角柱“柱包梁”1.5labE · 直观演示顶层高位纵筋短 ΔL。</p>
+      <div class="card-ft"><span>核心易错点</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#1D4ED8" href="ch02_3_2_col_stirrup.html">
+      <div class="card-top"><span class="card-tag">2.2.3 / 2.3.2</span><span style="font-size:11.5px;color:var(--muted)">2D + 3D箍筋笼</span></div>
+      <h3>柱箍筋构造、长度与根数算量</h3>
+      <p>【例2-6】加密区/全高加密根数 · 【例2-7】4×4 / 3×3 / 2×2 复合箍外大箍与内小箍拆分长度（135°弯钩）。</p>
+      <div class="card-ft"><span>分肢拆分</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第3章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#0284C7">第3章</span> 梁施工图设计与钢筋算量
+    <span class="sec-meta">5 节 · 完备</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#0284C7" href="ch03_2_beam_read.html">
+      <div class="card-top"><span class="card-tag">3.2</span><span style="font-size:11.5px;color:var(--muted)">2D + 3D + 断面</span></div>
+      <h3>梁平法识图：集中与原位标注</h3>
+      <p>KL/WKL/L/XL/KZL/JZL/KBL 编号 · 6项集中标注（含加腋 Yc1×c2 / PYc1×c2、高差）· 4项原位标注优先规则与截面注写。</p>
+      <div class="card-ft"><span>22G101-1</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#0284C7" href="ch03_4_1a_kl_long.html">
+      <div class="card-top"><span class="card-tag">3.4.1a</span><span style="font-size:11.5px;color:var(--muted)">2D三跨 + 3D骨架</span></div>
+      <h3>楼层框架梁 KL 纵筋构造与算量</h3>
+      <p>【例3-1~3-4】KL15(3) · 直锚/弯锚自动翻转 · 端/中支座一二排负筋 (Ln/3, Ln/4) · 架立筋150搭接 · 腰筋G/N · 不伸入支座筋。</p>
+      <div class="card-ft"><span>PPT/22G双口径</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#0284C7" href="ch03_4_1b_kl_stirrup.html">
+      <div class="card-top"><span class="card-tag">3.4.1b</span><span style="font-size:11.5px;color:var(--muted)">2D主次梁 + 3D节点</span></div>
+      <h3>框架梁箍筋、拉筋与附加吊筋算量</h3>
+      <p>【例3-8】KL15 复合箍加密区 (2hb vs 1.5hb) · 【例3-9】KL16 主次梁吊筋 (45°/60° 自动翻转) · 拉筋与附加箍筋算量。</p>
+      <div class="card-ft"><span>主次梁十字节点</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#0284C7" href="ch03_4_2_wkl.html">
+      <div class="card-top"><span class="card-tag">3.4.2</span><span style="font-size:11.5px;color:var(--muted)">2D节点 + 3D屋面</span></div>
+      <h3>屋面框架梁 WKL 节点构造与算量</h3>
+      <p>【例3-11】WKL15 · 端支座上部纵筋仅弯锚无直锚 · 柱包梁弯至梁底 vs 梁包柱 1.7labE · 同屏叠画 KL 15d 参考差值。</p>
+      <div class="card-ft"><span>KL vs WKL 辨析</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#0284C7" href="ch03_4_3_l_xl.html">
+      <div class="card-top"><span class="card-tag">3.4.3 / 3.4.4</span><span style="font-size:11.5px;color:var(--muted)">双模式 2D + 3D</span></div>
+      <h3>非框架梁 L 与悬挑梁 XL 构造与算量</h3>
+      <p>【例3-12】L3(3) 端负筋 Ln/5、la 无 E、无加密区 · 【例3-13】KL5(2A) 悬挑端与变截面 XL 斜坡渐变箍筋平均长度。</p>
+      <div class="card-ft"><span>非抗震+悬挑</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第4章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#7C3AED">第4章</span> 剪力墙施工图设计与钢筋算量
+    <span class="sec-meta">3 节 · 完备</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#7C3AED" href="ch04_1_wall_read.html">
+      <div class="card-top"><span class="card-tag">4.1</span><span style="font-size:11.5px;color:var(--muted)">2D互动 + 3D + 三表</span></div>
+      <h3>剪力墙平法识图：柱、身、梁与洞口</h3>
+      <p>YBZ/GBZ/AZ/FBZ 墙柱 · QXX(2排) 墙身 · LL/LLk/AL/BKL 墙梁 · JD/YD 洞口 · 点击构件高亮三表（列表/截面注写对照）。</p>
+      <div class="card-ft"><span>三表联动</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#7C3AED" href="ch04_3a_wall_body.html">
+      <div class="card-top"><span class="card-tag">4.3a</span><span style="font-size:11.5px;color:var(--muted)">2D双图 + 3D双排网</span></div>
+      <h3>墙身水平筋、竖向分布筋与拉筋算量</h3>
+      <p>【例4-1】【例4-2】· 一字/L形/端柱水平筋构造 · 基础/中间层/顶层竖向筋（绑扎 vs 焊接）· 拉筋矩形 vs 梅花 2 倍对比。</p>
+      <div class="card-ft"><span>22G101-1</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#7C3AED" href="ch04_3b_wall_ll.html">
+      <div class="card-top"><span class="card-tag">4.2 / 4.3b</span><span style="font-size:11.5px;color:var(--muted)">2D立面 + 3D斜筋</span></div>
+      <h3>边缘构件 YBZ/GBZ、连梁 LL 与洞口补强</h3>
+      <p>约束/构造边缘构件断面 · 中间层 vs 顶层连梁锚固区加箍 · 交叉斜筋 LL(JX) · 洞口跨越 300/800mm 补强暗梁自动切换。</p>
+      <div class="card-ft"><span>特种连梁+洞口</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第5章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#0D9488">第5章</span> 现浇板施工图设计与钢筋算量
+    <span class="sec-meta">2 节 · 完备</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#0D9488" href="ch05_2_slab_read.html">
+      <div class="card-top"><span class="card-tag">5.2 / 5.3</span><span style="font-size:11.5px;color:var(--muted)">3视图2D + 3D楼盖</span></div>
+      <h3>现浇板平法识图：有梁与无梁楼盖</h3>
+      <p>有梁楼盖 LB/WB 集中+原位注写（中心线 vs 边线）· 无梁楼盖柱上/跨中板带 ZSB/KZB · 后浇带 HJD 三种留筋与板洞 BD。</p>
+      <div class="card-ft"><span>22G101-1</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#0D9488" href="ch05_4_slab_calc.html">
+      <div class="card-top"><span class="card-tag">5.4</span><span style="font-size:11.5px;color:var(--muted)">2D平剖 + 3D四层网</span></div>
+      <h3>现浇板底筋、面筋、负筋与分布筋算量</h3>
+      <p>【教材例题】LB1/LB2 · 单/双向板判定 · 起步距 min(s/2,50) · 光圆 6.25d 弯钩 vs 带肋 · 边/中负筋直钩与分布筋搭接150。</p>
+      <div class="card-ft"><span>可分层炸开</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第6章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#B45309">第6章</span> 基础施工图设计与钢筋算量
+    <span class="sec-meta">4 节 · 完备</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#B45309" href="ch06_1_footing_iso.html">
+      <div class="card-top"><span class="card-tag">6.1 / 6.6.1</span><span style="font-size:11.5px;color:var(--muted)">2D平剖 + 3D独基</span></div>
+      <h3>独立基础平法识图与底板缩尺算量</h3>
+      <p>【例6-1】两阶独基 DJj · 22G 更名 DJp→DJz · 边长跨越 2500mm 实时触发 0.9L 缩尺交错与省钢率 · 双柱独基顶部配筋 T:。</p>
+      <div class="card-ft"><span>22G101-3 更名</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#B45309" href="ch06_2_footing_strip.html">
+      <div class="card-top"><span class="card-tag">6.2</span><span style="font-size:11.5px;color:var(--muted)">2D倒楼盖 + 3D条基</span></div>
+      <h3>条形基础与基础梁 JL 构造与算量</h3>
+      <p>梁板式（JL+TJBj/TJBz）与板式条基 · “倒楼盖”受力反置对照 KL · 有/无外伸端部 12d 封边 · 翼缘 ≥2500 缩尺与分布筋。</p>
+      <div class="card-ft"><span>倒楼盖反置原理</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#B45309" href="ch06_3_footing_raft.html">
+      <div class="card-top"><span class="card-tag">6.3 / 6.6.2</span><span style="font-size:11.5px;color:var(--muted)">2D主梁/封边 + 3D</span></div>
+      <h3>筏形基础：梁板式与平板式算量</h3>
+      <p>【例6-3】基础主梁 JL01 · 梁板式 (JZL+LPB) vs 平板式 (ZXB+KZB) · U 形封边 150 搭接 vs 交错弯折 · 马凳筋与中层网。</p>
+      <div class="card-ft"><span>22G101-3</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#B45309" href="ch06_4_pile_cap.html">
+      <div class="card-top"><span class="card-tag">6.4 / 6.5.5</span><span style="font-size:11.5px;color:var(--muted)">2D三承台 + 3D桩笼</span></div>
+      <h3>桩基础与桩基承台构造与算量</h3>
+      <p>灌注桩 ZH 螺旋箍筋展开公式 √((πD)²+s²) · 加劲箍与 35d 锚固 · 四桩板式 / 两桩梁式 / 三桩三角形承台配筋实时切换。</p>
+      <div class="card-ft"><span>3D螺旋钢筋笼</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第7章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#E11D48">第7章</span> 板式楼梯施工图设计与钢筋算量
+    <span class="sec-meta">2 节 · 完备</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#E11D48" href="ch07_1_stair_read.html">
+      <div class="card-top"><span class="card-tag">7.1–7.5</span><span style="font-size:11.5px;color:var(--muted)">12梯型图谱 + 3D</span></div>
+      <h3>板式楼梯类型与平法识图</h3>
+      <p>楼梯 4 大组成与算量归属 · AT~GT 与抗震滑动支座 ATa/ATb/ATc/CTa/CTb（聚四氟乙烯垫板）· 平面/剖面/列表注写三联动。</p>
+      <div class="card-ft"><span>22G101-2</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#E11D48" href="ch07_6_stair_calc.html">
+      <div class="card-top"><span class="card-tag">7.6</span><span style="font-size:11.5px;color:var(--muted)">2D斜坡 + 3D梯段</span></div>
+      <h3>板式楼梯梯段钢筋构造与算量</h3>
+      <p>【教材例题】C25 四级抗震 · 斜长换算 1/cosα · 高/低端负筋、下部纵筋、分布筋（含光圆 6.25d 弯钩）· 对比 ATc 双层双向。</p>
+      <div class="card-ft"><span>含用钢量对比条</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <footer>所有 22 个课件均为单文件离线 HTML，可直接复制到教室电脑双击打开。推荐配合浏览器 F11 或右上角「📽 全屏投影」与「🙈 讲课遮罩」使用。</footer>
+</main>
+
+<script>
+const t0=(()=>{try{return localStorage.getItem('pf_c2_theme')||'light';}catch{return 'light';}})();
+document.documentElement.setAttribute('data-theme',t0);
+const btn=document.getElementById('btn-theme');
+btn.textContent=t0==='dark'?'☀ 浅色':'🌙 深色';
+btn.addEventListener('click',()=>{const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('pf_c2_theme',n);}catch{}btn.textContent=n==='dark'?'☀ 浅色':'🌙 深色';});
+</script>
+</body>
+</html>

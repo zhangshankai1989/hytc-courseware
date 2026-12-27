@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第4章 4.3b · 边缘构件 YBZ/GBZ、连梁 LL 与洞口补强</title>
+<style>
+:root{--bg:#F5F3FF;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#FAF8FF;--card-muted:#F1EDFD;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(124,58,237,.055);--accent:#7C3AED;--accent-2:#6D28D9;--accent-soft:rgba(124,58,237,.11);--aura-1:rgba(124,58,237,.13);--aura-2:rgba(109,40,217,.08);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#0B0A16;--bg-elev:rgba(17,15,34,.84);--card:#121024;--card-soft:#191632;--card-muted:#231F42;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(167,139,250,.15);--line-strong:rgba(167,139,250,.28);--grid-line:rgba(167,139,250,.055);--accent:#A78BFA;--accent-2:#8B5CF6;--accent-soft:rgba(167,139,250,.18);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#7C3AED,#6D28D9);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{background:#A78BFA;color:#0F172A;border-color:#A78BFA}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.studio{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(375px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.5px;min-width:560px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:6px 5px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+table.sched td.left{text-align:left;padding-left:8px}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.f label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:6px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="text"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:6px 8px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:11.5px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:11.5px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+@media(max-width:640px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 9px}
+.kpi .kl{font-size:11px;color:var(--muted);font-weight:700}
+.kpi .kv{font-family:var(--font-mono);font-size:13.5px;font-weight:900;color:var(--accent);margin-top:2px}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px}
+table.codes{width:100%;border-collapse:collapse;font-size:11.6px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 7px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.note-box{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.6;margin-top:8px}
+.note-warn{border-left-color:var(--warn);background:var(--warn-bg)}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">LL</div>
+    <div>
+      <h1>边缘构件 YBZ/GBZ、连梁 LL 与洞口补强 <span class="pill">第4章 · 4.3b · 22G101-1</span></h1>
+      <div class="sub">阴影区/非阴影区 lc/2 · 中间层 vs 顶层连梁加箍 · LL(JX)/LL(DX)/LL(JC) · 洞口 300/800mm 补强切换</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="mid_ll" type="button">中间层连梁 LL1 + YBZ1</button>
+    <button class="chip" data-pre="top_ll" type="button">顶层连梁（锚固区加箍筋）</button>
+    <button class="chip" data-pre="ll_jx" type="button">交叉斜筋连梁 LL(JX)</button>
+    <button class="chip" data-pre="big_open" type="button">大洞口（b=1000&gt;800 补强暗梁）</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 工程详图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 构件钢筋骨架</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass" id="hud-3d-title">3D 洞口 + 暗柱 + 连梁骨架</span>
+          <span class="glass"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input id="chk-pure" type="checkbox" style="margin:0">纯骨架</label></span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 紫=暗柱 绿=连梁 橙=斜筋/暗撑 红=洞口补强</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">实时边缘构件 / 连梁 / 洞口补强算量明细表：</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 参数与构造</button>
+        <button class="tb" data-tab="c" type="button">2. 22G101 规范速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>连梁构造与楼层位置</span><span class="badge b-info" id="ll-tag">中间层 LL</span></div>
+          <div class="seg" style="margin-bottom:8px">
+            <button class="sb active" data-floor="mid" type="button">中间层（仅洞口内布箍）</button>
+            <button class="sb" data-floor="top" type="button">顶层（锚固区内增设箍筋）</button>
+          </div>
+          <div class="f"><label><span>连梁配筋类型</span></label>
+            <select id="in-lltype">
+              <option value="LL">LL 普通连梁</option>
+              <option value="JX">LL(JX) 交叉斜筋连梁</option>
+              <option value="DX">LL(DX) 集中对角斜筋连梁</option>
+              <option value="JC">LL(JC)/LL(GC) 对角暗撑连梁</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>边缘构件类型（YBZ vs GBZ）</span><span class="tnum" id="ybz-dim">lc=600</span></div>
+          <div class="seg" style="margin-bottom:8px">
+            <button class="sb active" data-ec="YBZ" type="button">YBZ 约束边缘（阴影+lc/2）</button>
+            <button class="sb" data-ec="GBZ" type="button">GBZ 构造边缘（仅阴影区）</button>
+          </div>
+          <div class="g2">
+            <div class="f"><label><span>阴影区长度 ac (mm)</span><span class="val" id="v-ac">450</span></label><input id="in-ac" type="range" min="300" max="700" step="50" value="450"></div>
+            <div class="f"><label><span>约束区总长 lc (mm)</span><span class="val" id="v-lc">700</span></label><input id="in-lc" type="range" min="500" max="1100" step="50" value="700"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>连梁与洞口尺寸（300/800mm 自动切换）</span><span class="badge b-ok" id="open-tier">中洞口补强</span></div>
+          <div class="g2">
+            <div class="f"><label><span>墙/梁宽 bw (mm)</span><span class="val" id="v-bw">200</span></label><input id="in-bw" type="range" min="180" max="450" step="20" value="200"></div>
+            <div class="f"><label><span>连梁高 hb (mm)</span><span class="val" id="v-hb">600</span></label><input id="in-hb" type="range" min="350" max="900" step="50" value="600"></div>
+            <div class="f"><label><span>洞口形态</span></label>
+              <select id="in-otype"><option value="JD">JD 矩形洞口</option><option value="YD">YD 圆形洞口</option></select>
+            </div>
+            <div class="f"><label><span>洞宽 b / 直径 D</span><span class="val" id="v-ob">700</span></label><input id="in-ob" type="range" min="200" max="1400" step="50" value="700"></div>
+            <div class="f"><label><span>连梁纵筋直径 d</span></label>
+              <select id="in-d"><option value="16">C16</option><option value="18">C18</option><option value="20">C20</option><option value="22">C22</option></select>
+            </div>
+            <div class="f"><label><span>箍筋间距 s (mm)</span></label>
+              <select id="in-s"><option value="100">@100</option><option value="150">@150</option><option value="200">@200</option></select>
+            </div>
+          </div>
+          <div id="tier-tip" style="font-size:11.5px;color:var(--muted);margin-top:6px"></div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <div style="font-size:12.5px;margin-bottom:8px;color:var(--ink-2)"><strong>22G101-1 核心构造对比与公式口诀：</strong></div>
+        <table class="codes">
+          <thead><tr><th>构件 / 部位</th><th>关键构造阈值</th><th>钢筋计算要点</th></tr></thead>
+          <tbody>
+            <tr><td><strong>YBZ</strong> 约束边缘</td><td>阴影区 + <code>非阴影区(lc-ac)</code></td><td>阴影区按暗柱配纵筋箍筋；非阴影区拉筋与墙身竖筋配套</td></tr>
+            <tr><td><strong>GBZ</strong> 构造边缘</td><td>仅阴影区</td><td>纵筋伸入基础/层高按柱算，箍筋按加密间距</td></tr>
+            <tr><td>连梁纵筋锚固</td><td><code>max(laE, 600)</code></td><td>直锚满足≥max(laE,600)免弯；不满足弯锚 <code>+15d</code></td></tr>
+            <tr><td><strong>中间层连梁箍筋</strong></td><td>仅洞口净跨 <code>ln</code> 内</td><td><code>floor((ln-100)/s) + 1</code>（两侧各起步 50）</td></tr>
+            <tr><td><strong>顶层连梁箍筋</strong></td><td>洞口内 + <strong>两侧锚固区</strong></td><td>锚固区 <code>max(laE,600)-50</code> 内增设 <code>@150</code>(或按设计)</td></tr>
+            <tr><td>连梁侧面拉筋</td><td><code>bw≤350</code> / <code>bw&gt;350</code></td><td><code>≤350</code> 用 <strong>A6</strong>；<code>&gt;350</code> 用 <strong>A8</strong>，间距 <code>2s</code></td></tr>
+            <tr><td>洞口补强 ≤300</td><td>小洞口</td><td>分布筋绕过或切断，一般不另设补强暗梁</td></tr>
+            <tr><td>洞口补强 300~800</td><td>中洞口</td><td>每边设 <strong>≥2C12</strong> 补强筋，锚入墙内 <code>laE</code></td></tr>
+            <tr><td>洞口补强 &gt;800</td><td>大洞口</td><td>上下设<strong>补强暗梁</strong>（纵筋+箍筋）+ 两侧暗柱/补强纵筋</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note-box">
+          <strong>特种连梁代号与读图要点：</strong><br>
+          • <code>LL(JX)</code> 交叉斜筋：一侧对角斜筋 <code>×2</code> + 四角拉筋 <code>×4</code> + 折线筋 <code>×2</code>。<br>
+          • <code>LL(DX)</code> 集中对角斜筋：单条对角线斜筋 <code>×2</code>。<br>
+          • <code>LL(JC)</code> 对角暗撑：暗撑截面(箍筋外皮)+单根暗撑纵筋 <code>×2</code>+暗撑箍筋。
+        </div>
+
+        <div class="note-box note-warn">
+          <strong>22G101-1 vs 教材 PPT 提醒：</strong><br>
+          • 教材 PPT p.42/44 标题曾写作 <code>LL(GC)</code>，但现行 22G101-1 与 PPT p.12 正式代号为 <strong><code>LL(JC)</code></strong>（交叉暗撑），考试与施工图以 <code>LL(JC)</code> 为准。<br>
+          • <strong>顶层连梁锚固区加箍</strong>是全书最高频算量漏项之一，切记区分中间层与顶层！
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const PRESETS = {
+  mid_ll:   { floor:'mid', lltype:'LL', ec:'YBZ', ac:450, lc:700, bw:200, hb:600, otype:'JD', ob:700, d:18, s:100 },
+  top_ll:   { floor:'top', lltype:'LL', ec:'YBZ', ac:450, lc:700, bw:200, hb:600, otype:'JD', ob:800, d:18, s:100 },
+  ll_jx:    { floor:'mid', lltype:'JX', ec:'YBZ', ac:500, lc:750, bw:250, hb:700, otype:'JD', ob:800, d:20, s:100 },
+  big_open: { floor:'mid', lltype:'LL', ec:'GBZ', ac:400, lc:400, bw:240, hb:550, otype:'JD', ob:1000, d:18, s:150 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 顶层连梁与中间层连梁在箍筋布置范围上最核心的区别是？', o:['顶层连梁不配箍筋','顶层连梁在两侧锚固区内也须增设箍筋','中间层连梁全长加倍加密','没有区别'], a:1, e:'中间层连梁仅在洞口净跨 ln 范围内布箍；顶层连梁除洞口外，两侧纵筋锚固区 max(laE,600) 内须增设箍筋。', pre:'top_ll' },
+  { id:'q2', s:'2. 当矩形/圆形洞口宽（直径）满足什么条件时，必须按规范在洞口上下增设补强暗梁？', o:['b ≤ 300mm','300 < b ≤ 800mm','b > 800mm','任何洞口都需要'], a:2, e:'≤300mm 一般不另设补强暗梁；300~800mm 每边设 ≥2C12 补强筋；>800mm 洞口上下须设补强暗梁。', pre:'big_open' },
+  { id:'q3', s:'3. 连梁纵向钢筋在两侧墙肢内的最小锚固长度要求是？', o:['max(laE, 600)','min(laE, 600)','15d','12d'], a:0, e:'连梁纵筋伸入墙内锚固长度应满足 ≥ laE 且 ≥ 600mm，即 max(laE, 600)。', pre:'mid_ll' },
+  { id:'q4', s:'4. 22G101-1 规定，当连梁/暗梁截面宽度 bw = 400mm（>350mm）时，其侧面拉筋直径应取？', o:['A6','A8','C12','C14'], a:1, e:'连梁、暗梁及边框梁拉筋直径：梁宽 bw ≤ 350mm 时为 A6；bw > 350mm 时为 A8，间距为 2 倍箍筋间距。', pre:'ll_jx' }
+];
+
+const S = {
+  theme: (()=>{try{return localStorage.getItem('pf_c2_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'mid_ll', p:{...PRESETS.mid_ll}, pure:false,
+  cam:{yaw:-0.5,pitch:0.28,zoom:1.0}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=(s)=>S.mask?'???':s;
+
+function calc(p){
+  const laE = Math.round(33 * p.d); // C40 二级抗震参考
+  const ancLen = Math.max(laE, 600);
+  const llBarLen = p.ob + 2 * ancLen;
+  const stirMid = Math.floor((p.ob - 100) / p.s) + 1;
+  const ancStirSide = p.floor==='top' ? Math.max(0, Math.floor((ancLen - 50) / 150) + 1) : 0;
+  const stirTotal = stirMid + ancStirSide * 2;
+  const tieDia = p.bw <= 350 ? 6 : 8;
+  const tier = p.ob <= 300 ? 'small' : (p.ob <= 800 ? 'mid' : 'big');
+  const tierLabel = tier==='small'?'小洞口 (≤300mm)':(tier==='mid'?'中洞口 (300~800mm)':'大洞口 (>800mm)');
+  const diagLen = p.lltype==='LL' ? 0 : Math.round(Math.sqrt(p.ob*p.ob + Math.pow(p.hb-100,2)) + 2*ancLen*0.6);
+  const ecNonShade = p.ec==='YBZ' ? Math.max(0, p.lc - p.ac) : 0;
+  const ecVertCount = p.ec==='YBZ' ? 8 : 6;
+  const ecStirCount = Math.floor((3000 - 100) / 100) + 1;
+  return {laE,ancLen,llBarLen,stirMid,ancStirSide,stirTotal,tieDia,tier,tierLabel,diagLen,ecNonShade,ecVertCount,ecStirCount};
+}
+
+function draw2D(){
+  const svg = document.getElementById('svg-2d'); svg.innerHTML = '';
+  const p = S.p, c = calc(p), dark = S.theme==='dark';
+  const ink = dark?'#E2E8F0':'#0F172A', sub = dark?'#94A3B8':'#475569';
+  const bgBox = dark?'#191632':'#FAF8FF', concFill = dark?'#232046':'#EDE9FE';
+
+  // LEFT: Elevation of Coupling Beam + Opening + Edge Columns
+  svg.appendChild(se('rect',{x:12,y:10,width:454,height:395,rx:10,fill:bgBox,stroke:dark?'rgba(167,139,250,.22)':'rgba(15,23,42,.12)','stroke-width':1.2}));
+  svg.appendChild(se('text',{x:26,y:30,fill:ink,'font-size':12,'font-weight':800},
+    `① 连梁与洞口立面（${p.floor==='top'?'顶层：锚固区加箍':'中间层：仅洞口内布箍'} · ${p.lltype==='LL'?'LL':`LL(${p.lltype})`}）`));
+
+  const ex0=46, ex1=432, ey0=56, ey1=360;
+  const colW=56, openW=clamp(p.ob*0.16, 62, 200), oxL=239-openW/2, oxR=239+openW/2;
+  const beamH=clamp(p.hb*0.11, 52, 92), by0=ey0, by1=by0+beamH;
+
+  // Flanking Wall & Edge Columns
+  svg.appendChild(se('rect',{x:ex0,y:ey0,width:oxL-ex0,height:ey1-ey0,fill:concFill,stroke:sub,'stroke-width':1.3}));
+  svg.appendChild(se('rect',{x:oxR,y:ey0,width:ex1-oxR,height:ey1-ey0,fill:concFill,stroke:sub,'stroke-width':1.3}));
+  svg.appendChild(se('rect',{x:ex0,y:ey0,width:colW,height:ey1-ey0,fill:'rgba(124,58,237,.18)',stroke:'#7C3AED','stroke-width':1.8}));
+  svg.appendChild(se('rect',{x:ex1-colW,y:ey0,width:colW,height:ey1-ey0,fill:'rgba(124,58,237,.18)',stroke:'#7C3AED','stroke-width':1.8}));
+  svg.appendChild(se('text',{x:ex0+colW/2,y:240,'text-anchor':'middle',fill:'#7C3AED','font-size':10.5,'font-weight':800},p.ec));
+  svg.appendChild(se('text',{x:ex1-colW/2,y:240,'text-anchor':'middle',fill:'#7C3AED','font-size':10.5,'font-weight':800},p.ec));
+
+  // Beam concrete
+  svg.appendChild(se('rect',{x:oxL,y:by0,width:openW,height:beamH,fill:dark?'rgba(5,150,105,.24)':'rgba(5,150,105,.15)',stroke:'#059669','stroke-width':2}));
+
+  // Opening below beam
+  if(p.otype==='JD'){
+    svg.appendChild(se('rect',{x:oxL,y:by1,width:openW,height:ey1-by1,fill:dark?'#0B0A16':'#fff',stroke:'#DC2626','stroke-width':1.8}));
+    svg.appendChild(se('text',{x:239,y:by1+(ey1-by1)/2+4,'text-anchor':'middle',fill:'#DC2626','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`JD b=${p.ob}`));
+  } else {
+    const rr=clamp(openW/2, 26, 78), cyO=by1+90;
+    svg.appendChild(se('rect',{x:oxL,y:by1,width:openW,height:ey1-by1,fill:concFill,stroke:sub,'stroke-width':1}));
+    svg.appendChild(se('circle',{cx:239,cy:cyO,r:rr,fill:dark?'#0B0A16':'#fff',stroke:'#DC2626','stroke-width':2}));
+    svg.appendChild(se('circle',{cx:239,cy:cyO,r:rr+7,fill:'none',stroke:'#DC2626','stroke-width':1.3,'stroke-dasharray':'4,2'}));
+    svg.appendChild(se('text',{x:239,y:cyO+4,'text-anchor':'middle',fill:'#DC2626','font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`YD D=${p.ob}`));
+  }
+
+  // Opening reinforcement tier visual
+  if(c.tier==='big'){
+    // Hidden beam at top & bottom of opening (Red/Amber)
+    svg.appendChild(se('rect',{x:oxL-36,y:by1,width:openW+72,height:24,fill:'rgba(220,38,38,.18)',stroke:'#DC2626','stroke-width':1.6,'stroke-dasharray':'5,2'}));
+    svg.appendChild(se('text',{x:239,y:by1+15,'text-anchor':'middle',fill:'#DC2626','font-size':9.5,'font-weight':800},'大洞口补强暗梁 (>800mm)'));
+    svg.appendChild(se('rect',{x:oxL-36,y:ey1-24,width:openW+72,height:24,fill:'rgba(220,38,38,.18)',stroke:'#DC2626','stroke-width':1.6,'stroke-dasharray':'5,2'}));
+    svg.appendChild(se('line',{x1:oxL-6,y1:by1,x2:oxL-6,y2:ey1,stroke:'#DC2626','stroke-width':2.4}));
+    svg.appendChild(se('line',{x1:oxR+6,y1:by1,x2:oxR+6,y2:ey1,stroke:'#DC2626','stroke-width':2.4}));
+  } else if(c.tier==='mid'){
+    svg.appendChild(se('line',{x1:oxL-24,y1:by1-6,x2:oxR+24,y2:by1-6,stroke:'#DC2626','stroke-width':2.2}));
+    svg.appendChild(se('line',{x1:oxL-6,y1:by1-22,x2:oxL-6,y2:ey1,stroke:'#DC2626','stroke-width':2.2}));
+    svg.appendChild(se('line',{x1:oxR+6,y1:by1-22,x2:oxR+6,y2:ey1,stroke:'#DC2626','stroke-width':2.2}));
+    svg.appendChild(se('text',{x:239,y:ey1-12,'text-anchor':'middle',fill:'#DC2626','font-size':9.8,'font-weight':800},'每边补强 ≥2C12，锚入 laE'));
+  } else {
+    svg.appendChild(se('text',{x:239,y:ey1-12,'text-anchor':'middle',fill:sub,'font-size':9.8,'font-weight':700},'≤300 小洞口：分布筋绕过/不设暗梁'));
+  }
+
+  // Coupling beam longitudinal bars extending into walls (max(laE,600))
+  const ancPx = 76;
+  const barX0 = Math.max(ex0+8, oxL-ancPx), barX1 = Math.min(ex1-8, oxR+ancPx);
+  svg.appendChild(se('line',{x1:barX0,y1:by0+10,x2:barX1,y2:by0+10,stroke:'#059669','stroke-width':2.8}));
+  svg.appendChild(se('line',{x1:barX0,y1:by1-10,x2:barX1,y2:by1-10,stroke:'#059669','stroke-width':2.8}));
+  if(p.floor==='top'){
+    svg.appendChild(se('line',{x1:barX0,y1:by0+10,x2:barX0,y2:by0+40,stroke:'#059669','stroke-width':2.6}));
+    svg.appendChild(se('line',{x1:barX1,y1:by0+10,x2:barX1,y2:by0+40,stroke:'#059669','stroke-width':2.6}));
+  }
+
+  // Beam stirrups (mid vs top!)
+  const sStep = clamp(p.s*0.14, 12, 22);
+  for(let xx=oxL+8; xx<=oxR-6; xx+=sStep){
+    svg.appendChild(se('line',{x1:xx,y1:by0+10,x2:xx,y2:by1-10,stroke:'#059669','stroke-width':1.5}));
+  }
+  if(p.floor==='top'){
+    for(let xx=barX0+10; xx<oxL-4; xx+=15){
+      svg.appendChild(se('line',{x1:xx,y1:by0+10,x2:xx,y2:by1-10,stroke:'#D97706','stroke-width':2}));
+    }
+    for(let xx=oxR+8; xx<barX1-6; xx+=15){
+      svg.appendChild(se('line',{x1:xx,y1:by0+10,x2:xx,y2:by1-10,stroke:'#D97706','stroke-width':2}));
+    }
+    svg.appendChild(se('text',{x:(barX0+oxL)/2,y:by0-6,'text-anchor':'middle',fill:'#D97706','font-size':9.5,'font-weight':800},'锚固区加箍'));
+    svg.appendChild(se('text',{x:(oxR+barX1)/2,y:by0-6,'text-anchor':'middle',fill:'#D97706','font-size':9.5,'font-weight':800},'锚固区加箍'));
+  }
+
+  // Special coupling beam diagonals
+  if(p.lltype==='JX' || p.lltype==='DX' || p.lltype==='JC'){
+    svg.appendChild(se('line',{x1:oxL-20,y1:by0+12,x2:oxR+20,y2:by1-12,stroke:'#D97706','stroke-width':p.lltype==='JC'?4.5:2.8,'stroke-dasharray':p.lltype==='JC'?'6,3':'none'}));
+    svg.appendChild(se('line',{x1:oxL-20,y1:by1-12,x2:oxR+20,y2:by0+12,stroke:'#D97706','stroke-width':p.lltype==='JC'?4.5:2.8,'stroke-dasharray':p.lltype==='JC'?'6,3':'none'}));
+    if(p.lltype==='JX'){
+      // Corner ties hint
+      [[oxL+6,by0+12],[oxR-6,by0+12],[oxL+6,by1-12],[oxR-6,by1-12]].forEach(([cx,cy])=>svg.appendChild(se('circle',{cx,cy,r:4,fill:'#DC2626'})));
+    }
+  }
+
+  svg.appendChild(se('text',{x:239,y:386,'text-anchor':'middle',fill:ink,'font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},
+    `锚固 max(laE,600)=${c.ancLen}mm · 连梁总长=${mk(c.llBarLen)}mm · 箍筋=${mk(c.stirTotal)}支`));
+
+  // RIGHT TOP: YBZ vs GBZ Cross Section
+  svg.appendChild(se('rect',{x:478,y:10,width:210,height:202,rx:10,fill:bgBox,stroke:dark?'rgba(167,139,250,.22)':'rgba(15,23,42,.12)','stroke-width':1.2}));
+  svg.appendChild(se('text',{x:583,y:30,'text-anchor':'middle',fill:ink,'font-size':11.5,'font-weight':800},
+    `② ${p.ec} 断面（${p.ec==='YBZ'?'阴影+非阴影区':'仅阴影区'}）`));
+
+  const sx=498, sy=82, acPx=p.ec==='YBZ'?100:136, nonPx=p.ec==='YBZ'?66:0, sh=46;
+  // Shaded zone
+  svg.appendChild(se('rect',{x:sx,y:sy,width:acPx,height:sh,fill:'rgba(124,58,237,.28)',stroke:'#7C3AED','stroke-width':2}));
+  // Rebars & stirrups in shaded
+  for(let i=0;i<3;i++){
+    const bx=sx+10+i*(acPx-20)/2;
+    svg.appendChild(se('circle',{cx:bx,cy:sy+9,r:3.5,fill:'#7C3AED'}));
+    svg.appendChild(se('circle',{cx:bx,cy:sy+sh-9,r:3.5,fill:'#7C3AED'}));
+  }
+  svg.appendChild(se('text',{x:sx+acPx/2,y:sy+sh+18,'text-anchor':'middle',fill:'#7C3AED','font-size':9.5,'font-weight':800},`阴影区 ac=${p.ac}`));
+  if(p.ec==='YBZ'){
+    svg.appendChild(se('rect',{x:sx+acPx,y:sy,width:nonPx,height:sh,fill:'rgba(217,119,6,.14)',stroke:'#D97706','stroke-width':1.6,'stroke-dasharray':'4,2'}));
+    svg.appendChild(se('line',{x1:sx+acPx+22,y1:sy+6,x2:sx+acPx+22,y2:sy+sh-6,stroke:'#D97706','stroke-width':1.6}));
+    svg.appendChild(se('line',{x1:sx+acPx+44,y1:sy+6,x2:sx+acPx+44,y2:sy+sh-6,stroke:'#D97706','stroke-width':1.6}));
+    svg.appendChild(se('text',{x:sx+acPx+nonPx/2,y:sy+sh+18,'text-anchor':'middle',fill:'#D97706','font-size':9.2,'font-weight':800},`lc-ac=${c.ecNonShade}`));
+    svg.appendChild(se('text',{x:583,y:170,'text-anchor':'middle',fill:ink,'font-size':10,'font-family':'var(--font-mono)'},`总约束长 lc = ${p.lc}mm`));
+  } else {
+    svg.appendChild(se('text',{x:583,y:170,'text-anchor':'middle',fill:sub,'font-size':10},'GBZ 无非阴影区扩展要求'));
+  }
+  svg.appendChild(se('text',{x:583,y:190,'text-anchor':'middle',fill:sub,'font-size':9.5,'font-family':'var(--font-mono)'},`纵筋${c.ecVertCount}根 · 加密箍${c.ecStirCount}道`));
+
+  // RIGHT BOTTOM: Coupling Beam Section (bw<=350 vs >350 tie rule)
+  svg.appendChild(se('rect',{x:478,y:224,width:210,height:181,rx:10,fill:bgBox,stroke:dark?'rgba(167,139,250,.22)':'rgba(15,23,42,.12)','stroke-width':1.2}));
+  svg.appendChild(se('text',{x:583,y:244,'text-anchor':'middle',fill:ink,'font-size':11.5,'font-weight':800},'③ 连梁断面与拉筋直径'));
+  const bwPx=clamp(p.bw*0.18, 38, 76), bhPx=94, bx=583-bwPx/2, by=260;
+  svg.appendChild(se('rect',{x:bx,y:by,width:bwPx,height:bhPx,fill:concFill,stroke:'#059669','stroke-width':2}));
+  svg.appendChild(se('rect',{x:bx+7,y:by+7,width:bwPx-14,height:bhPx-14,fill:'none',stroke:'#059669','stroke-width':1.5}));
+  // Top/bot bars
+  [bx+12,bx+bwPx-12].forEach(cx=>{
+    svg.appendChild(se('circle',{cx,cy:by+12,r:3.8,fill:'#059669'}));
+    svg.appendChild(se('circle',{cx,cy:by+bhPx-12,r:3.8,fill:'#059669'}));
+  });
+  // Side bars & tie
+  svg.appendChild(se('line',{x1:bx+6,y1:by+bhPx/2,x2:bx+bwPx-6,y2:by+bhPx/2,stroke:c.tieDia===8?'#D97706':'#7C3AED','stroke-width':2.2}));
+  svg.appendChild(se('text',{x:583,y:372,'text-anchor':'middle',fill:c.tieDia===8?'#D97706':'#7C3AED','font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},
+    `bw=${p.bw} ${p.bw<=350?'≤350':'＞350'} → 拉筋 A${c.tieDia}`));
+  svg.appendChild(se('text',{x:583,y:390,'text-anchor':'middle',fill:sub,'font-size':9.5},`间距 = 2×箍筋间距 (@${p.s*2})`));
+}
+
+function draw3D(){
+  const cv = document.getElementById('c3d');
+  const dpr = Math.min(window.devicePixelRatio||1,2), r = cv.getBoundingClientRect();
+  if(r.width < 10) return;
+  cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
+  const ctx = cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W = r.width, H = r.height, dark = S.theme==='dark', p = S.p, c = calc(p);
+  ctx.fillStyle = dark?'#0B0A16':'#F5F3FF'; ctx.fillRect(0,0,W,H);
+
+  const cyaw=Math.cos(S.cam.yaw), syaw=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cyaw+z*syaw, z1=-x*syaw+z*cyaw, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(720/(720+z2+280))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+10+y2*s,z:z2};};
+  const line=(a,b,col,lw,dash=null)=>{const p1=proj(...a),p2=proj(...b);ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.restore();};
+  const poly=(pts,fill,stroke)=>{const q=pts.map(a=>proj(...a));ctx.beginPath();q.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}};
+
+  const hw=155, ohw=clamp(p.ob*0.075, 38, 86), y0=-105, y1=105, beamH=clamp(p.hb*0.085, 42, 72), by0=y1-beamH, hd=clamp(p.bw*0.07, 14, 24);
+  if(!S.pure){
+    const cf=dark?'rgba(167,139,250,0.12)':'rgba(124,58,237,0.09)';
+    const cs=dark?'rgba(196,181,253,0.40)':'rgba(109,40,217,0.32)';
+    const box=(xa,xb,ya,yb)=>{
+      poly([[xa,ya,hd],[xb,ya,hd],[xb,yb,hd],[xa,yb,hd]],cf,cs);
+      poly([[xa,ya,-hd],[xb,ya,-hd],[xb,yb,-hd],[xa,yb,-hd]],cf,cs);
+      poly([[xa,yb,hd],[xb,yb,hd],[xb,yb,-hd],[xa,yb,-hd]],cf,cs);
+    };
+    box(-hw,-ohw,y0,y1); box(ohw,hw,y0,y1); box(-ohw,ohw,by0,y1);
+  }
+
+  // Flanking Edge Columns (Purple)
+  const drawCol=(xa,xb)=>{
+    [xa+5,(xa+xb)/2,xb-5].forEach(x=>[-hd+4,hd-4].forEach(z=>line([x,y0,z],[x,y1+8,z],'#7C3AED',2.8)));
+    for(let y=y0+12;y<=y1-8;y+=20){
+      line([xa+5,y,-hd+4],[xb-5,y,-hd+4],'#A855F7',1.3);
+      line([xb-5,y,-hd+4],[xb-5,y,hd-4],'#A855F7',1.3);
+      line([xb-5,y,hd-4],[xa+5,y,hd-4],'#A855F7',1.3);
+      line([xa+5,y,hd-4],[xa+5,y,-hd+4],'#A855F7',1.3);
+    }
+  };
+  drawCol(-hw,-hw+44); drawCol(hw-44,hw);
+
+  // Coupling Beam longitudinal bars (Green)
+  const ancX=Math.min(hw-10, ohw+58);
+  [-hd+5,hd-5].forEach(z=>{
+    line([-ancX,by0+6,z],[ancX,by0+6,z],'#059669',2.8);
+    line([-ancX,y1-6,z],[ancX,y1-6,z],'#059669',2.8);
+    if(p.floor==='top'){
+      line([-ancX,y1-6,z],[-ancX,by0+6,z],'#059669',2.4);
+      line([ancX,y1-6,z],[ancX,by0+6,z],'#059669',2.4);
+    }
+  });
+
+  // Coupling Beam stirrups (mid vs top!)
+  const drawStir=(x,col)=>{
+    line([x,by0+6,-hd+5],[x,y1-6,-hd+5],col,1.5);
+    line([x,y1-6,-hd+5],[x,y1-6,hd-5],col,1.5);
+    line([x,y1-6,hd-5],[x,by0+6,hd-5],col,1.5);
+    line([x,by0+6,hd-5],[x,by0+6,-hd+5],col,1.5);
+  };
+  for(let x=-ohw+8;x<=ohw-6;x+=15) drawStir(x,'#10B981');
+  if(p.floor==='top'){
+    for(let x=-ancX+10;x<-ohw-4;x+=16) drawStir(x,'#D97706');
+    for(let x=ohw+8;x<ancX-6;x+=16) drawStir(x,'#D97706');
+  }
+
+  // Special diagonal bars (Orange)
+  if(p.lltype!=='LL'){
+    [-hd+6,hd-6].forEach(z=>{
+      line([-ohw-20,by0+8,z],[ohw+20,y1-8,z],'#F59E0B',p.lltype==='JC'?4:2.8,p.lltype==='JC'?[6,3]:null);
+      line([-ohw-20,y1-8,z],[ohw+20,by0+8,z],'#F59E0B',p.lltype==='JC'?4:2.8,p.lltype==='JC'?[6,3]:null);
+    });
+  }
+
+  // Big opening reinforcement hidden beams (Red)
+  if(c.tier==='big'){
+    [-hd+4,hd-4].forEach(z=>{
+      line([-ohw-32,by0-4,z],[ohw+32,by0-4,z],'#DC2626',2.5);
+      line([-ohw-32,by0-22,z],[ohw+32,by0-22,z],'#DC2626',2.5);
+      line([-ohw-4,y0,z],[-ohw-4,by0,z],'#DC2626',2.5);
+      line([ohw+4,y0,z],[ohw+4,by0,z],'#DC2626',2.5);
+    });
+  } else if(c.tier==='mid'){
+    [-hd+4,hd-4].forEach(z=>{
+      line([-ohw-22,by0-4,z],[ohw+22,by0-4,z],'#DC2626',2.2);
+      line([-ohw-4,y0,z],[-ohw-4,by0+22,z],'#DC2626',2.2);
+      line([ohw+4,y0,z],[ohw+4,by0+22,z],'#DC2626',2.2);
+    });
+  }
+  ctx.restore();
+}
+
+function render(){
+  const p = S.p, c = calc(p);
+  document.getElementById('in-lltype').value = p.lltype;
+  document.getElementById('in-ac').value = p.ac; document.getElementById('v-ac').textContent = p.ac;
+  document.getElementById('in-lc').value = p.lc; document.getElementById('v-lc').textContent = p.lc;
+  document.getElementById('in-bw').value = p.bw; document.getElementById('v-bw').textContent = p.bw;
+  document.getElementById('in-hb').value = p.hb; document.getElementById('v-hb').textContent = p.hb;
+  document.getElementById('in-otype').value = p.otype;
+  document.getElementById('in-ob').value = p.ob; document.getElementById('v-ob').textContent = p.ob;
+  document.getElementById('in-d').value = String(p.d);
+  document.getElementById('in-s').value = String(p.s);
+
+  document.getElementById('ll-tag').textContent = `${p.floor==='top'?'顶层':'中间层'} ${p.lltype==='LL'?'LL':`LL(${p.lltype})`}`;
+  document.getElementById('ybz-dim').textContent = p.ec==='YBZ' ? `lc=${p.lc} (非阴影${c.ecNonShade})` : `仅阴影区 ac=${p.ac}`;
+  const ot = document.getElementById('open-tier');
+  ot.textContent = c.tierLabel;
+  ot.className = `badge ${c.tier==='big'?'b-warn':(c.tier==='mid'?'b-info':'b-ok')}`;
+  document.getElementById('tier-tip').innerHTML = c.tier==='big'
+    ? `<strong style="color:var(--warn)">已超过 800mm：</strong>自动触发上下<strong>补强暗梁</strong>+两侧补强纵筋！`
+    : (c.tier==='mid' ? `<strong>300~800mm 中洞口：</strong>每边设 2C12 补强筋，锚入墙内 laE=${c.laE}mm。` : `≤300mm 小洞口：墙身分布筋绕过或切断，一般不另设补强暗梁。`);
+
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.querySelectorAll('[data-floor]').forEach(b=>b.classList.toggle('active',b.dataset.floor===p.floor));
+  document.querySelectorAll('[data-ec]').forEach(b=>b.classList.toggle('active',b.dataset.ec===p.ec));
+  document.getElementById('btn-mask').classList.toggle('mask-on', S.mask);
+
+  document.getElementById('top-badges').innerHTML = `<span class="badge b-info tnum">${p.ec} · ${p.lltype==='LL'?'LL':`LL(${p.lltype})`}</span><span class="badge ${p.floor==='top'?'b-warn':'b-ok'}">${p.floor==='top'?'顶层加箍':'中间层'}</span>`;
+  document.getElementById('hud-3d-title').textContent = `3D ${p.floor==='top'?'顶层锚固区加箍':'中间层'} · ${p.lltype==='LL'?'普通连梁':`LL(${p.lltype})`}`;
+
+  const ms = s => S.mask ? '<span class="curtain">?</span>' : s;
+  document.getElementById('kpi-row').innerHTML = `
+    <div class="kpi"><div class="kl">连梁纵筋总长</div><div class="kv">${ms(c.llBarLen)}</div></div>
+    <div class="kpi"><div class="kl">连梁箍筋总支数</div><div class="kv">${ms(c.stirTotal)} 支</div></div>
+    <div class="kpi"><div class="kl">锚固长度 max(laE,600)</div><div class="kv">${ms(c.ancLen)}</div></div>
+    <div class="kpi"><div class="kl">侧面拉筋直径</div><div class="kv">A${c.tieDia} @${p.s*2}</div></div>`;
+
+  document.getElementById('readout-strip').innerHTML = `<strong>构造判别：</strong><span class="fp">${c.tierLabel}</span><span class="fp">${p.floor==='top'?`锚固区增设 ${c.ancStirSide}×2 支`:'仅洞口净跨布箍'}</span><span class="fp">bw=${p.bw} → A${c.tieDia}</span>`;
+
+  document.getElementById('sched-tbl').innerHTML = `<thead><tr><th>构件 / 项目</th><th>构造依据</th><th>单根长(mm)</th><th>数量 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td class="hl">边缘构件 ${p.ec} 纵筋</td><td class="left">${p.ec==='YBZ'?`阴影区 ac=${p.ac} + 非阴影区 ${c.ecNonShade}`:`仅阴影区 ac=${p.ac}`}</td><td class="mono">${ms(3000+320)}</td><td class="mono">${c.ecVertCount} 根(示意)</td></tr>
+      <tr><td class="hl">连梁上下纵筋</td><td class="left">洞宽 ${p.ob} + 2×max(laE,600)</td><td class="mono">${ms(c.llBarLen)}</td><td class="mono">按图注 2C${p.d}/3C${p.d}</td></tr>
+      <tr><td class="hl">连梁洞口箍筋</td><td class="left">floor((ln-100)/${p.s})+1</td><td class="mono">${ms(2*(p.bw+p.hb-60)+120)}</td><td class="mono">${ms(c.stirMid)} 支</td></tr>
+      <tr><td class="hl">顶层锚固区增设箍</td><td class="left">${p.floor==='top'?`两侧锚固区 ${c.ancLen}-50 内 @150`:'中间层不设'}</td><td class="mono">${p.floor==='top'?ms(2*(p.bw+p.hb-60)+120):'—'}</td><td class="mono">${p.floor==='top'?ms(c.ancStirSide*2)+' 支':'0 支'}</td></tr>
+      <tr><td class="hl">${p.lltype==='LL'?'特种斜筋':'LL('+p.lltype+') 斜筋'}</td><td class="left">${p.lltype==='LL'?'当前为普通连梁，无斜筋':'斜长 + 锚固'}</td><td class="mono">${p.lltype==='LL'?'—':ms(c.diagLen)}</td><td class="mono">${p.lltype==='LL'?'—':'对称 ×2'}</td></tr>
+      <tr><td class="hl">洞口补强钢筋</td><td class="left">${c.tierLabel}</td><td class="mono">${c.tier==='small'?'—':ms(p.ob+2*c.laE)}</td><td class="mono">${c.tier==='big'?'补强暗梁':(c.tier==='mid'?'每边 2C12':'绕过')}</td></tr>
+    </tbody>`;
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],done=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${done?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${done?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('pf_c2_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  document.querySelectorAll('[data-floor]').forEach(b=>b.addEventListener('click',()=>{S.pre=null;S.p.floor=b.dataset.floor;render();}));
+  document.querySelectorAll('[data-ec]').forEach(b=>b.addEventListener('click',()=>{S.pre=null;S.p.ec=b.dataset.ec;render();}));
+  const bind=(id,k,n=true)=>document.getElementById(id).addEventListener('input',e=>{S.pre=null;S.p[k]=n?Number(e.target.value):e.target.value;render();});
+  bind('in-lltype','lltype',false);bind('in-ac','ac');bind('in-lc','lc');bind('in-bw','bw');bind('in-hb','hb');bind('in-otype','otype',false);bind('in-ob','ob');bind('in-d','d');bind('in-s','s');
+  document.getElementById('chk-pure').addEventListener('change',e=>{S.pure=e.target.checked;draw3D();});
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.5,pitch:0.28,zoom:1.0};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.45,1.25);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>
