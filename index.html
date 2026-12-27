@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>工程造价专业 · 交互式可视化教学课件中心</title>
+<style>
+:root{--bg:#F3F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.15);--grid:rgba(30,64,175,.045);--accent:#1D4ED8;--shadow:0 16px 40px -20px rgba(15,23,42,.22),0 2px 8px rgba(15,23,42,.04);--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+[data-theme="dark"]{--bg:#080E1A;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#131F36;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid:rgba(56,189,248,.045);--accent:#60A5FA}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 960px 520px at 8% -8%,rgba(29,78,216,.14),transparent 70%),radial-gradient(ellipse 820px 500px at 94% 0%,rgba(13,148,136,.14),transparent 68%),linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:100% 100%,100% 100%,36px 36px,36px 36px;color:var(--ink);font-family:var(--font);line-height:1.55;display:flex;flex-direction:column}
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg-elev);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#1D4ED8,#0D9488);display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;letter-spacing:-0.02em}
+.brand h1{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-0.02em}
+.brand p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:1120px;width:100%;margin:0 auto;padding:40px 20px 56px;flex:1}
+.hero{margin-bottom:28px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line-strong);color:var(--accent);margin-bottom:14px}
+.hero h2{margin:0 0 10px;font-size:clamp(26px,4vw,36px);font-weight:900;letter-spacing:-0.03em;line-height:1.2}
+.hero p{margin:0;max-width:720px;font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;margin-top:24px}
+a.course{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+a.course::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--grad)}
+a.course:hover{transform:translateY(-4px);border-color:var(--cc);box-shadow:0 22px 44px -22px rgba(15,23,42,.3)}
+.c-head{display:flex;align-items:center;gap:14px}
+.c-icon{width:52px;height:52px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:21px;font-weight:900;flex-shrink:0}
+.c-title h3{margin:0;font-size:20px;font-weight:800;line-height:1.25}
+.c-title span{font-size:12.5px;color:var(--muted);font-weight:600}
+.c-desc{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.68;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card-soft);border:1px solid var(--line-strong);color:var(--ink-2)}
+.c-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;font-weight:800;color:var(--cc)}
+.tips{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tip strong{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+.tip span{font-size:12.5px;color:var(--muted);line-height:1.55}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 20px 28px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">造价</div>
+    <div>
+      <h1>淮阴师范学院 · 工程造价专业交互式课件中心</h1>
+      <p>地理科学与规划学院 · 2D 原理剖面 + 3D 构造地形透视 · 纯静态零依赖秒开</p>
+    </div>
+  </div>
+  <button id="btn-theme" class="btn" type="button">🌙 深色</button>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="pill">2 门专业核心课 · 7+7 章 · 共 32 节单课时交互课件</div>
+    <h2>把施工图纸与外业仪器搬进浏览器</h2>
+    <p>配套雨课堂知识图谱与 24 小时智能学伴使用，支持电脑投影演示与手机端随时拖拽参数、验证 22G101 锚固临界与测量限差平差，全部课件零外部依赖、加载即交互。</p>
+  </section>
+
+  <section class="courses">
+    <a class="course" style="--cc:#1D4ED8;--grad:linear-gradient(135deg,#1D4ED8,#0284C7)" href="pingfa/index.html">
+      <div class="c-head">
+        <div class="c-icon">平</div>
+        <div class="c-title">
+          <h3>平法识图与钢筋计算</h3>
+          <span>22G101-1 / -2 / -3 统一口径 · 22 节完备</span>
+        </div>
+      </div>
+      <p class="c-desc">完整覆盖绪论、柱、梁、剪力墙、现浇板、基础、板式楼梯七大章节，内置 2D 平法剖面联动、3D 钢筋骨架透视、直/弯锚临界翻转与复合箍筋拆分算量。</p>
+      <div class="tags">
+        <span class="tag">第1–7章全覆盖</span>
+        <span class="tag">22 节交互课件</span>
+        <span class="tag">0.9L 缩尺 &amp; WKL 节点</span>
+      </div>
+      <div class="c-foot"><span>进入《平法识图》课程导航</span><span>立即打开 →</span></div>
+    </a>
+
+    <a class="course" style="--cc:#0D9488;--grad:linear-gradient(135deg,#0D9488,#0284C7)" href="celiang/index.html">
+      <div class="c-head">
+        <div class="c-icon">测</div>
+        <div class="c-title">
+          <h3>工程测量</h3>
+          <span>《测量学 第5版》核心精讲 · 10 节完备</span>
+        </div>
+      </div>
+      <p class="c-desc">覆盖坐标系与曲率限度、水准测量与路线平差、经纬仪测角与 2C/指标差检校、钢尺改正与导线平差、方格网土方估算及道路圆曲线放样。</p>
+      <div class="tags">
+        <span class="tag">第1–7章全覆盖</span>
+        <span class="tag">10 节交互课件</span>
+        <span class="tag">限差判定 &amp; 整数配平</span>
+      </div>
+      <div class="c-foot"><span>进入《工程测量》课程导航</span><span>立即打开 →</span></div>
+    </a>
+  </section>
+
+  <section class="tips">
+    <div class="tip"><strong>📱 手机/微信随时学</strong><span>直接点开雨课堂【拓展资源】或收藏本页网址，无需安装任何 App。</span></div>
+    <div class="tip"><strong>⚡ 零外链极速交互</strong><span>全部 SVG / 3D Canvas 与计算逻辑内嵌于单文件 HTML，校园网秒开。</span></div>
+    <div class="tip"><strong>🎯 严守现行规范</strong><span>平法统一按 22G101-1/2/3 口径，测量严格执行现行限差与数据诚信规范。</span></div>
+  </section>
+</main>
+
+<footer>淮阴师范学院 · 地理科学与规划学院 · 工程造价专业教学数字化建设</footer>
+
+<script>
+const root = document.documentElement;
+const btn = document.getElementById('btn-theme');
+const saved = localStorage.getItem('courseware_theme');
+if (saved === 'dark') { root.setAttribute('data-theme', 'dark'); btn.textContent = '☀️ 浅色'; }
+btn.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  btn.textContent = next === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  localStorage.setItem('courseware_theme', next);
+});
+</script>
+</body>
+</html>
