@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>工程测量 · 交互式可视化教学课件总导航</title>
+<style>
+:root{--bg:#F3F6FB;--bg-elev:rgba(255,255,255,.86);--card:#FFF;--card-soft:#F8FAFC;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.15);--grid:rgba(30,64,175,.045);--accent:#0D9488;--shadow:0 12px 32px -18px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.04);--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+[data-theme="dark"]{--bg:#080E1A;--bg-elev:rgba(15,23,42,.82);--card:#0F172A;--card-soft:#131F36;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid:rgba(56,189,248,.045);--accent:#2DD4BF}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 460px at 8% -6%,rgba(13,148,136,.13),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 2%,rgba(29,78,216,.12),transparent 68%),linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font);line-height:1.5}
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg-elev);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0D9488,#1D4ED8);display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px}
+.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.02em}
+.brand p{margin:1px 0 0;font-size:12px;color:var(--muted)}
+.hdr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stat-pill{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--card-soft);border:1px solid var(--line-strong);color:var(--ink-2)}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:1280px;margin:0 auto;padding:22px 20px 52px}
+.sec-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:16px;font-weight:800}
+.sec-title:first-child{margin-top:0}
+.ch-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.sec-src{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card-soft);border:1px solid var(--line-strong);color:var(--muted)}
+.sec-meta{font-size:12px;font-weight:600;color:var(--muted);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden}
+a.card::before{content:"";position:absolute;left:0;top:0;right:0;height:3.5px;background:var(--cc,#0D9488)}
+a.card:hover{transform:translateY(-3px);border-color:var(--cc,#0D9488);box-shadow:0 16px 36px -18px rgba(15,23,42,.26)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--card-soft);border:1px solid var(--line-strong);color:var(--cc,#0D9488)}
+.card h3{margin:0;font-size:15px;font-weight:800;line-height:1.35}
+.card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;flex:1}
+.card-ft{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--cc,#0D9488)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">测</div>
+    <div>
+      <h1>工程测量 · 交互式可视化教学课件总导航</h1>
+      <p>《测量学 第5版》核心精讲 10 节 HTML 课件（第1–7章全覆盖）· 2D 原理手簿仿真 + 3D 仪器地形透视 · 100% 离线免联网运行</p>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <span class="stat-pill">7 章 · 10 节精讲核心课</span>
+    <a class="btn" style="text-decoration:none" href="../index.html">← 双课总入口</a>
+    <button id="btn-theme" class="btn" type="button">🌙 深色</button>
+  </div>
+</div></header>
+
+<main>
+  <!-- 第1章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#0D9488">第1章</span> 绪论与测量基准
+    <span class="sec-src">PPT 同步精讲</span>
+    <span class="sec-meta">1 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#0D9488" href="ch01_2_coord_curve.html">
+      <div class="card-top"><span class="card-tag">1.2</span><span style="font-size:11.5px;color:var(--muted)">2D切面 + 3D椭球</span></div>
+      <h3>坐标系、高程基准与地球曲率限度</h3>
+      <p>大地水准面与水平面误差对比（10km 距离 8.2mm vs 高程 7848mm）· 测量↔建筑坐标换算 · 1956黄海↔1985国家高程与高差实战。</p>
+      <div class="card-ft"><span>含 PPT 原例与随堂测</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第2章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#1D4ED8">第2章</span> 水准测量与高程平差
+    <span class="sec-src">PPT 同步精讲</span>
+    <span class="sec-meta">2 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#1D4ED8" href="ch02_2_level_read.html">
+      <div class="card-top"><span class="card-tag">2.1–2.3 / 2.6</span><span style="font-size:11.5px;color:var(--muted)">目镜读数 + 3D仪器</span></div>
+      <h3>水准仪构造、气泡整平与水准尺读数</h3>
+      <p>DS3 微倾水准仪与索佳 B20 自动安平光路 · 左手大拇指粗平与符合气泡精平模拟 · 十字丝黑/红面读数训练与扶尺倾斜/球气差量化。</p>
+      <div class="card-ft"><span>含随机读数练习</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#1D4ED8" href="ch02_5_level_adj.html">
+      <div class="card-top"><span class="card-tag">2.4–2.5</span><span style="font-size:11.5px;color:var(--muted)">断面图 + 3D走廊</span></div>
+      <h3>连续水准外业与水准路线平差</h3>
+      <p>PPT 附合水准平差原例（BM.A→BM.B，含 h2 勘误提示）· 5 站连续外业手簿 · 闭合/支水准路线与平原/山区限差实时配平。</p>
+      <div class="card-ft"><span>整数 mm 严格配平</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第3章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#0284C7">第3章</span> 角度测量与经纬仪检校
+    <span class="sec-src">PPT 同步精讲</span>
+    <span class="sec-meta">3 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#0284C7" href="ch03_4a_theodolite.html">
+      <div class="card-top"><span class="card-tag">3.1–3.4.1</span><span style="font-size:11.5px;color:var(--muted)">分微尺 + 3D倒镜</span></div>
+      <h3>经纬仪构造、分微尺读数与测回法</h3>
+      <p>PPT 测回法原例 ∠AOB=74°19′15″ · DJ6 分微尺读数窗（估读 0.1′=6″）· 跨 0°/360° 加 360° 规则与半测回互差 40″ 判定。</p>
+      <div class="card-ft"><span>DMS 整数秒精算</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#0284C7" href="ch03_4b_direction_2c.html">
+      <div class="card-top"><span class="card-tag">3.4.2</span><span style="font-size:11.5px;color:var(--muted)">雷达图 + 3D全圆</span></div>
+      <h3>方向观测法（全圆测回）与 2C 校核</h3>
+      <p>PPT 四方向原例（OA/OB/OC/OD）· 盘左顺时针/盘右逆时针动画 · 自动算归零差、2C 互差、归零方向值与 J2/J6 限差翻转。</p>
+      <div class="card-ft"><span>J2 / J6 双等级</span><span>进入课堂 →</span></div>
+    </a>
+    <a class="card" style="--cc:#0284C7" href="ch03_5_vertical_axis.html">
+      <div class="card-top"><span class="card-tag">3.5–3.7</span><span style="font-size:11.5px;color:var(--muted)">双竖盘 + 3D五轴</span></div>
+      <h3>竖直角、指标差与经纬仪轴线检校</h3>
+      <p>顺/逆时针双竖盘同屏联动（度盘随镜转动）· 指标差 x=(L+R-360°)/2 严格抵消 · 3D 五大轴线（VV/LL/HH/CC/L′L′）与误差辨析。</p>
+      <div class="card-ft"><span>7项检校公式速查</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第4章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#7C3AED">第4章</span> 距离测量与直线定向
+    <span class="sec-src">教材拓展核心</span>
+    <span class="sec-meta">1 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#7C3AED" href="ch04_1_tape_azimuth.html">
+      <div class="card-top"><span class="card-tag">4.1–4.3</span><span style="font-size:11.5px;color:var(--muted)">量距/罗盘 + 3D解算</span></div>
+      <h3>钢尺三项改正、视距测距与坐标正反算</h3>
+      <p>钢尺尺长/温度/倾斜改正实时计算 · 光学视距 D=Klcos²α · 方位角 0°–360° 与象限角互化 · 四象限坐标正反算联动罗盘。</p>
+      <div class="card-ft"><span>《测量学 第5版》</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第5章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#059669">第5章</span> 导线控制测量与平差
+    <span class="sec-src">教材拓展核心</span>
+    <span class="sec-meta">1 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#059669" href="ch05_2_traverse_adj.html">
+      <div class="card-top"><span class="card-tag">5.2</span><span style="font-size:11.5px;color:var(--muted)">控制网 + 3D残差</span></div>
+      <h3>闭合与附合导线控制测量平差</h3>
+      <p>四边形闭合导线与附合导线全流程 · 未闭合缺口放大矢量 · 角度/坐标增量闭合差整数配平与相对闭合差 K≤1/2000 判定。</p>
+      <div class="card-ft"><span>完整导线平差手簿</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第6章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#B45309">第6章</span> 大比例尺地形图与等高线
+    <span class="sec-src">教材拓展核心</span>
+    <span class="sec-meta">1 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#B45309" href="ch06_2_topo_earthwork.html">
+      <div class="card-top"><span class="card-tag">6.2–6.3</span><span style="font-size:11.5px;color:var(--muted)">2D等高线 + 3D山体</span></div>
+      <h3>地形图识读、动态断面与方格网土方</h3>
+      <p>双峰/鞍部/山脊/山谷实时等高线与 3D 地形联动 · 拖动 A/B 点绘制断面图并求坡度 · 比例尺精度与 3×3 方格网挖填平衡估算。</p>
+      <div class="card-ft"><span>Marching Squares</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <!-- 第7章 -->
+  <div class="sec-title">
+    <span class="ch-badge" style="background:#E11D48">第7章</span> 施工放样与道路圆曲线
+    <span class="sec-src">教材拓展核心</span>
+    <span class="sec-meta">1 节</span>
+  </div>
+  <div class="grid">
+    <a class="card" style="--cc:#E11D48" href="ch07_2_setting_curve.html">
+      <div class="card-top"><span class="card-tag">7.2–7.3</span><span style="font-size:11.5px;color:var(--muted)">双模式 2D + 3D现场</span></div>
+      <h3>建筑施工放样与道路圆曲线测设</h3>
+      <p>极坐标法放样角点拨角与测距 · 高程抄平应读数 b=HA+a-HB 与基坑传递 · 圆曲线主点要素 T/L/E/q 与切线支距/偏角法细部放样。</p>
+      <div class="card-ft"><span>建筑 + 道路双场景</span><span>进入课堂 →</span></div>
+    </a>
+  </div>
+
+  <footer>所有 10 个课件均为单文件离线 HTML，可直接复制到教室电脑双击打开。推荐配合浏览器 F11 或右上角「📽 全屏投影」与「🙈 讲课遮罩」使用。</footer>
+</main>
+
+<script>
+const t0=(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})();
+document.documentElement.setAttribute('data-theme',t0);
+const btn=document.getElementById('btn-theme');
+btn.textContent=t0==='dark'?'☀ 浅色':'🌙 深色';
+btn.addEventListener('click',()=>{
+  const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',n);
+  try{localStorage.setItem('em_c_theme',n);}catch{}
+  btn.textContent=n==='dark'?'☀ 浅色':'🌙 深色';
+});
+</script>
+</body>
+</html>

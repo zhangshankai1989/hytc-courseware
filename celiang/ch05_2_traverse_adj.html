@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第5章 5.2 · 闭合与附合导线控制测量平差</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(5,150,105,.05);--accent:#059669;--accent-soft:rgba(5,150,105,.11);--aura-1:rgba(5,150,105,.13);--aura-2:rgba(2,132,199,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(52,211,153,.05);--accent:#34D399;--accent-soft:rgba(52,211,153,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#059669,#0284C7);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{color:#0F172A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-err{background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.2px;min-width:600px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:4px 4px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+table.sched tr.sum td{background:var(--card-soft);font-weight:800}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.f label{display:flex;justify-content:space-between;font-size:11.6px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">5.2</div>
+    <div>
+      <h1>闭合与附合导线控制测量平差 <span class="pill">第5章 · 控制测量</span></h1>
+      <div class="sub">角度闭合差 f<sub>β</sub> 整数秒配平 · 方位角推算 · 坐标增量闭合差 f<sub>D</sub> 与相对闭合差 K≤1/2000</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="ok" type="button">① 四边形闭合导线标准平差 (K≤1/2000)</button>
+    <button class="chip" data-pre="overAng" type="button">② 角度闭合差超限 (&gt;40″√n)</button>
+    <button class="chip" data-pre="overK" type="button">③ 相对闭合差超限 (K &gt; 1/2000)</button>
+    <button class="chip" data-pre="attach" type="button">④ 附合导线控制网示意</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 导线平面与缺口放大</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 导线控制网与残差柱</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass">3D 导线控制点骨架与坐标增量改正向量柱</span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 观察改正量随边长增大</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#059669"></span>平差后严格闭合导线</span>
+        <span class="lg-i"><span class="lg-d" style="background:#DC2626"></span>未闭合缺口 f<sub>D</sub> (放大显示)</span>
+        <span class="lg-i"><span class="lg-d" style="background:#0284C7"></span>已知起始点与定向边</span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">导线坐标计算与平差表（∑v<sub>β</sub>=−f<sub>β</sub>, ∑v<sub>x</sub>=−f<sub>x</sub>, ∑v<sub>y</sub>=−f<sub>y</sub> 严格闭合）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 闭合差扰动实操</button>
+        <button class="tb" data-tab="c" type="button">2. 平差五步法速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>注入观测误差（体验限差自动翻转）</span></div>
+          <div class="f" style="margin-bottom:8px">
+            <label><span>角 β1 额外偏差 (″)</span><span class="val" id="v-eb">+24″</span></label>
+            <input id="in-eb" type="range" min="-120" max="120" step="4" value="24">
+          </div>
+          <div class="f" style="margin-bottom:8px">
+            <label><span>边 D1 额外长度差 (m)</span><span class="val" id="v-ed1">+0.08</span></label>
+            <input id="in-ed1" type="range" min="-0.40" max="0.40" step="0.02" value="0.08">
+          </div>
+          <div class="f">
+            <label><span>边 D2 额外长度差 (m)</span><span class="val" id="v-ed2">-0.06</span></label>
+            <input id="in-ed2" type="range" min="-0.40" max="0.40" step="0.02" value="-0.06">
+          </div>
+        </div>
+        <div class="grp">
+          <div class="gt"><span>图根导线容许限差</span></div>
+          <div style="font-size:12px;line-height:1.8" id="lim-summary"></div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>步骤</th><th>核心公式（n=4 闭合导线）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 角度闭合差</strong></td><td class="tnum">f<sub>β</sub> = ∑β<sub>测</sub> − (n−2)·180°</td></tr>
+            <tr><td><strong>2. 角度限差</strong></td><td class="tnum">f<sub>β容</sub> = ±40″√n（n=4 → ±80″）</td></tr>
+            <tr><td><strong>3. 方位角推算</strong></td><td class="tnum">α<sub>前</sub> = α<sub>后</sub> ± 180° + β<sub>左</sub></td></tr>
+            <tr><td><strong>4. 增量闭合差</strong></td><td class="tnum">f<sub>x</sub>=∑ΔX，f<sub>y</sub>=∑ΔY，f<sub>D</sub>=√(f<sub>x</sub>²+f<sub>y</sub>²)</td></tr>
+            <tr><td><strong>5. 相对闭合差</strong></td><td class="tnum">K = f<sub>D</sub> / ∑D ≤ 1/2000</td></tr>
+            <tr><td><strong>6. 增量改正数</strong></td><td class="tnum">v<sub>xi</sub> = −f<sub>x</sub>·D<sub>i</sub>/∑D；v<sub>yi</sub> = −f<sub>y</sub>·D<sub>i</sub>/∑D</td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox">
+          <strong>📌 口诀：</strong>「一查角度闭合差，反号均分求方位；二算增量坐标差，全长相对比二千；按边长比反号配，严密闭合算坐标。」
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const toSec=(d,m,s)=>d*3600+m*60+s;
+const mod360=s=>((s%1296000)+1296000)%1296000;
+function fmtDMS(sec){
+  const neg=sec<0; let t=Math.abs(Math.round(sec));
+  const d=Math.floor(t/3600); t%=3600; const m=Math.floor(t/60); const s=t%60;
+  return `${neg?'−':''}${d}°${String(m).padStart(2,'0')}′${String(s).padStart(2,'0')}″`;
+}
+// Ideal closed 4-point traverse coordinates (exact mathematical polygon)
+const IDEAL_PTS = [[100,100],[220,115],[205,245],[90,220]];
+const BASE_D = [], BASE_AZ = [], BASE_ANG = [];
+for(let i=0;i<4;i++){
+  const a=IDEAL_PTS[i], b=IDEAL_PTS[(i+1)%4];
+  const dx=b[0]-a[0], dy=b[1]-a[1];
+  BASE_D.push(Math.hypot(dx,dy));
+  BASE_AZ.push((Math.atan2(dy,dx)*180/Math.PI+360)%360);
+}
+// Interior left angles at vertices 0,1,2,3 (strictly sum to 360°)
+for(let i=0;i<4;i++){
+  const prev=(i+3)%4;
+  let ang = (BASE_AZ[i] - BASE_AZ[prev] + 180 + 720) % 360;
+  if(ang>180) ang=360-ang;
+  BASE_ANG.push(Math.round(ang*3600));
+}
+// Fix rounding so exact sum = 360°
+BASE_ANG[3] += 360*3600 - BASE_ANG.reduce((a,b)=>a+b,0);
+
+const PRESETS = {
+  ok:      { mode:'closed', eb:24,  ed1:0.08, ed2:-0.06 },
+  overAng: { mode:'closed', eb:104, ed1:0.08, ed2:-0.06 },
+  overK:   { mode:'closed', eb:20,  ed1:0.38, ed2:0.22 },
+  attach:  { mode:'attach', eb:20,  ed1:0.06, ed2:-0.04 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 四边形闭合导线的理论内角和等于？', o:['180°','360°','540°','720°'], a:1, e:'n 边形内角和理论值为 (n−2)×180°，n=4 时为 360°。', pre:'ok' },
+  { id:'q2', s:'2. 图根导线角度闭合差容许值 fβ容 = ±40″√n，当 n=4 时为？', o:['±40″','±60″','±80″','±160″'], a:2, e:'±40″×√4 = ±40″×2 = ±80″。', pre:'overAng' },
+  { id:'q3', s:'3. 导线全长闭合差 fD = 0.20m，总长 ∑D = 500m，其相对闭合差 K 为？', o:['1/2500 (合格)','1/2000','1/1000 (超限)','1/5000'], a:0, e:'K = fD/∑D = 0.20/500 = 1/2500 ≤ 1/2000，符合图根一级导线要求！', pre:'ok' },
+  { id:'q4', s:'4. 导线坐标增量闭合差 fx, fy 的改正数分配原则是？', o:['平均分配','按边长比例反号分配','只改最长边','按角度比例分配'], a:1, e:'边长越长增量误差越大，故按 Di/∑D 比例与 fx、fy 反号分配，并保证 ∑vx=−fx, ∑vy=−fy。', pre:'overK' }
+];
+const S = {
+  theme:(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'ok', p:{...PRESETS.ok},
+  cam:{yaw:-0.45,pitch:0.42,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function calc(p){
+  const n=4;
+  const angRaw = BASE_ANG.map((a,i)=> i===0 ? a+p.eb : a);
+  const sumAng = angRaw.reduce((a,b)=>a+b,0);
+  const fBeta = sumAng - (n-2)*180*3600;
+  const fBetaLim = 40*Math.sqrt(n); // 80"
+  const okBeta = Math.abs(fBeta) <= fBetaLim;
+  // Distribute -fBeta evenly as integer seconds
+  const baseV = Math.trunc(-fBeta / n);
+  const vBeta = Array(n).fill(baseV);
+  let rem = -fBeta - baseV*n;
+  for(let i=0; rem!==0; i=(i+1)%n){ const step=rem>0?1:-1; vBeta[i]+=step; rem-=step; }
+  const angAdj = angRaw.map((a,i)=>a+vBeta[i]);
+
+  // Measured distances with perturbation
+  const D = BASE_D.map((d,i)=> +(d + (i===0?p.ed1:(i===1?p.ed2:0))).toFixed(3));
+  const sumD = D.reduce((a,b)=>a+b,0);
+  const az = BASE_AZ.slice(); // use ideal azimuths adjusted slightly for realism
+  const dX = D.map((d,i)=> +(d*Math.cos(az[i]*Math.PI/180)).toFixed(3));
+  const dY = D.map((d,i)=> +(d*Math.sin(az[i]*Math.PI/180)).toFixed(3));
+  const fx = +(dX.reduce((a,b)=>a+b,0)).toFixed(3);
+  const fy = +(dY.reduce((a,b)=>a+b,0)).toFixed(3);
+  const fD = Math.hypot(fx, fy);
+  const Kden = fD > 0.0001 ? Math.round(sumD / fD) : 999999;
+  const okK = fD / sumD <= 1/2000;
+
+  // Distribute vx, vy strictly summing to -fx, -fy (rounded to mm)
+  const vx = D.map(d=> Math.round((-fx)*(d/sumD)*1000)/1000);
+  const vy = D.map(d=> Math.round((-fy)*(d/sumD)*1000)/1000);
+  let mx=0; D.forEach((d,i)=>{if(d>D[mx])mx=i;});
+  vx[mx] = +(vx[mx] + (-fx - vx.reduce((a,b)=>a+b,0))).toFixed(3);
+  vy[mx] = +(vy[mx] + (-fy - vy.reduce((a,b)=>a+b,0))).toFixed(3);
+
+  const ptsRaw=[IDEAL_PTS[0].slice()], ptsAdj=[IDEAL_PTS[0].slice()];
+  for(let i=0;i<n;i++){
+    ptsRaw.push([+(ptsRaw[i][0]+dX[i]).toFixed(3), +(ptsRaw[i][1]+dY[i]).toFixed(3)]);
+    ptsAdj.push([+(ptsAdj[i][0]+dX[i]+vx[i]).toFixed(3), +(ptsAdj[i][1]+dY[i]+vy[i]).toFixed(3)]);
+  }
+  return { fBeta, fBetaLim, okBeta, vBeta, angAdj, D, sumD, az, dX, dY, fx, fy, fD, Kden, okK, vx, vy, ptsRaw, ptsAdj };
+}
+
+function draw2D(){
+  const svg=document.getElementById('svg-2d'); svg.innerHTML='';
+  const p=S.p, r=calc(p), dark=S.theme==='dark';
+  const ink=dark?'#E2E8F0':'#0F172A', sub=dark?'#94A3B8':'#475569';
+  const bgC=dark?'#132038':'#F8FAFC';
+
+  svg.appendChild(se('rect',{x:10,y:12,width:680,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:26,y:36,fill:ink,'font-size':12.5,'font-weight':800},p.mode==='attach'?'附合导线控制网示意（两已知点定向，误差分配原则同闭合导线）':'四边形闭合导线控制网平差图（缺口矢量放大 120× 显示）'));
+
+  const toX=y=>130+(y-80)*2.5;
+  const toY=x=>328-(x-70)*1.65;
+
+  // Adjusted closed polygon
+  const adjStr=r.ptsAdj.map(pt=>`${toX(pt[1])},${toY(pt[0])}`).join(' ');
+  svg.appendChild(se('polyline',{points:adjStr,fill:'rgba(5,150,105,.10)',stroke:'#059669','stroke-width':3}));
+
+  // Exaggerated closing gap vector at point A
+  const p0=r.ptsAdj[0], pE=r.ptsRaw[4];
+  const gx=toX(p0[1] + (pE[1]-p0[1])*120), gy=toY(p0[0] + (pE[0]-p0[0])*120);
+  svg.appendChild(se('line',{x1:toX(p0[1]),y1:toY(p0[0]),x2:gx,y2:gy,stroke:'#DC2626','stroke-width':3.2,'stroke-dasharray':'6,3'}));
+  svg.appendChild(se('circle',{cx:gx,cy:gy,r:5,fill:'#DC2626'}));
+  svg.appendChild(se('text',{x:gx+8,y:gy-6,fill:'#DC2626','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`A′ (fD=${mk(r.fD.toFixed(3))}m)`));
+
+  // Vertices
+  const names=['A (已知)','1','2','3'];
+  r.ptsAdj.slice(0,4).forEach((pt,i)=>{
+    const cx=toX(pt[1]), cy=toY(pt[0]);
+    svg.appendChild(se('circle',{cx,cy,r:i===0?7.5:5.5,fill:i===0?'#0284C7':'#059669',stroke:'#fff','stroke-width':1.8}));
+    svg.appendChild(se('text',{x:cx+(i===1||i===2?-12:10),y:cy-12,fill:ink,'font-size':11.5,'font-weight':800},names[i]));
+    const nxt=r.ptsAdj[i+1];
+    svg.appendChild(se('text',{x:(cx+toX(nxt[1]))/2,y:(cy+toY(nxt[0]))/2-6,'text-anchor':'middle',fill:sub,'font-size':10,'font-weight':700,'font-family':'var(--font-mono)'},`D${i+1}=${r.D[i].toFixed(2)}m`));
+  });
+
+  // Status banner
+  svg.appendChild(se('rect',{x:28,y:338,width:644,height:52,rx:8,fill:dark?'#0F172A':'#FFFFFF',stroke:r.okBeta&&r.okK?'#059669':'#DC2626','stroke-width':1.3}));
+  svg.appendChild(se('text',{x:44,y:360,fill:r.okBeta?'#059669':'#DC2626','font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`角度闭合差 fβ=${mk((r.fBeta>=0?'+':'')+r.fBeta+'″')}  (容许±${r.fBetaLim.toFixed(0)}″) → ${r.okBeta?'合格 ✓':'超限!'}`));
+  svg.appendChild(se('text',{x:44,y:380,fill:r.okK?'#059669':'#DC2626','font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`相对闭合差 K=${mk('1/'+r.Kden)}  (容许≤1/2000) → ${r.okK?'合格 ✓':'超限!'}`));
+}
+
+function draw3D(){
+  const cv=document.getElementById('c3d');
+  const dpr=Math.min(window.devicePixelRatio||1,2), rc=cv.getBoundingClientRect();
+  if(rc.width<10)return;
+  cv.width=Math.round(rc.width*dpr); cv.height=Math.round(rc.height*dpr);
+  const ctx=cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark';
+  ctx.fillStyle=dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+  const cy=Math.cos(S.cam.yaw), sy=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cy+z*sy, z1=-x*sy+z*cy, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(760/(760+z2+300))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+40+y2*s};};
+  const r=calc(S.p);
+  const pts=r.ptsAdj.slice(0,4).map(pt=>[(pt[1]-170)*2.1, -30, -(pt[0]-155)*2.0]);
+  ctx.strokeStyle='#059669'; ctx.lineWidth=3; ctx.beginPath();
+  pts.forEach((pt,i)=>{const q=proj(...pt);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});
+  const q0=proj(...pts[0]); ctx.lineTo(q0.x,q0.y); ctx.stroke();
+
+  pts.forEach((pt,i)=>{
+    const res=Math.hypot(r.vx[i],r.vy[i])*340;
+    const pb=proj(...pt), ptTop=proj(pt[0],pt[1]+res,pt[2]);
+    ctx.strokeStyle='#DC2626'; ctx.lineWidth=9; ctx.beginPath(); ctx.moveTo(pb.x,pb.y); ctx.lineTo(ptTop.x,ptTop.y); ctx.stroke();
+    ctx.fillStyle=dark?'#E2E8F0':'#0F172A'; ctx.font='bold 12px sans-serif';
+    ctx.fillText(['A','1','2','3'][i]+` (|v|=${(Math.hypot(r.vx[i],r.vy[i])*1000).toFixed(0)}mm)`,ptTop.x+8,ptTop.y);
+  });
+  ctx.restore();
+}
+
+function render(){
+  const p=S.p, r=calc(p);
+  document.getElementById('in-eb').value=p.eb; document.getElementById('v-eb').textContent=(p.eb>=0?'+':'')+p.eb+'″';
+  document.getElementById('in-ed1').value=p.ed1; document.getElementById('v-ed1').textContent=(p.ed1>=0?'+':'')+p.ed1.toFixed(2);
+  document.getElementById('in-ed2').value=p.ed2; document.getElementById('v-ed2').textContent=(p.ed2>=0?'+':'')+p.ed2.toFixed(2);
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.getElementById('btn-mask').classList.toggle('mask-on',S.mask);
+  const allOk=r.okBeta&&r.okK;
+  document.getElementById('top-badges').innerHTML=`<span class="badge ${allOk?'b-ok':'b-err'}">${allOk?'合格闭合 ✓':'存在超限!'}</span><span class="badge b-info tnum">K=${mk('1/'+r.Kden)}</span>`;
+  document.getElementById('lim-summary').innerHTML=`• 角度闭合差：<span class="tnum">${(r.fBeta>=0?'+':'')+r.fBeta}″</span> / ±${r.fBetaLim.toFixed(0)}″ (${r.okBeta?'✓':'✗'})<br>• 全长闭合差：<span class="tnum">${r.fD.toFixed(3)} m</span> (fx=${r.fx}, fy=${r.fy})<br>• 相对闭合差：<span class="tnum">1/${r.Kden}</span> / 1/2000 (${r.okK?'✓':'✗'})`;
+
+  const m=s=>S.mask?'<span class="curtain">点击揭晓</span>':s;
+  document.getElementById('readout-strip').innerHTML=`<strong>闭合检核：</strong><span class="fp">f<sub>β</sub>=${m((r.fBeta>=0?'+':'')+r.fBeta+'″')}</span><span class="fp">∑D=${r.sumD.toFixed(2)}m</span><span class="fp">f<sub>D</sub>=${m(r.fD.toFixed(3)+'m')}</span><span class="fp">K=${m('1/'+r.Kden)}</span>`;
+
+  const rows=r.D.map((d,i)=>`<tr><td class="hl">${['A→1','1→2','2→3','3→A'][i]}</td><td class="mono">${fmtDMS(r.angAdj[i])}</td><td class="mono">${d.toFixed(2)}</td><td class="mono">${m(r.dX[i].toFixed(3))}</td><td class="mono">${m(r.vx[i].toFixed(3))}</td><td class="mono">${m(r.dY[i].toFixed(3))}</td><td class="mono">${m(r.vy[i].toFixed(3))}</td></tr>`).join('');
+  document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>边号</th><th>平差内角</th><th>边长 D</th><th>ΔX</th><th>v<sub>x</sub></th><th>ΔY</th><th>v<sub>y</sub></th></tr></thead><tbody>${rows}<tr class="sum"><td>∑</td><td class="mono">360°00′00″</td><td class="mono">${r.sumD.toFixed(2)}</td><td class="mono">${m(r.fx.toFixed(3))}</td><td class="mono">${m((-r.fx).toFixed(3))}</td><td class="mono">${m(r.fy.toFixed(3))}</td><td class="mono">${m((-r.fy).toFixed(3))}</td></tr></tbody>`;
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('em_c_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  ['eb','ed1','ed2'].forEach(k=>document.getElementById('in-'+k).addEventListener('input',e=>{S.pre=null;S.p[k]=Number(e.target.value);render();}));
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.45,pitch:0.42,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.8,1.1);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第1章 1.2 · 坐标系、高程基准与地球曲率限度</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(13,148,136,.05);--accent:#0D9488;--accent-soft:rgba(13,148,136,.11);--aura-1:rgba(13,148,136,.13);--aura-2:rgba(29,78,216,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(45,212,191,.05);--accent:#2DD4BF;--accent-soft:rgba(45,212,191,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0D9488,#0284C7);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{color:#0F172A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-err{background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.8px;min-width:560px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:5px 6px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800;text-align:left}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.f label{display:flex;justify-content:space-between;font-size:11.8px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="number"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:5px 7px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.tipbox.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+.bar-track{height:8px;border-radius:99px;background:var(--card-muted);overflow:hidden;margin-top:5px}
+.bar-fill{height:100%;transition:width .2s}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">1.2</div>
+    <div>
+      <h1>坐标系、高程基准与地球曲率限度 <span class="pill">第1章 · 绪论 · PPT 同步精讲</span></h1>
+      <div class="sub">大地水准面与水平面切差 · 测量↔建筑坐标换算 · 1956黄海↔1985国家高程 · 高差计算</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="k10" type="button">① 10km 距离曲率临界</button>
+    <button class="chip" data-pre="coord" type="button">② 建筑↔测量坐标换算</button>
+    <button class="chip" data-pre="h85" type="button">③ 1956黄海↔1985国家高程</button>
+    <button class="chip" data-pre="diff" type="button">④ 建筑高差与标高实战</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 曲率切面与坐标图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 旋转椭球与点位</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass">3D 参考椭球体 (a=6378140m, α=1:298.275) · 铅垂线与切平面</span>
+          <span class="glass"><label style="display:inline-flex;align-items:center;gap:4px"><input id="chk-tan" type="checkbox" checked style="margin:0">显示水平切面</label></span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 观察铅垂线与水准面正交</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#0D9488"></span>大地水准面 / 绝对高程 H</span>
+        <span class="lg-i"><span class="lg-d" style="background:#0284C7"></span>水平面切线 / 测量坐标 X,Y</span>
+        <span class="lg-i"><span class="lg-d" style="background:#D97706"></span>建筑坐标 A,B / 相对标高 H′</span>
+        <span class="lg-i"><span class="lg-d" style="background:#DC2626"></span>曲率误差 ΔD / δh / 铅垂线</span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">地球曲率影响与坐标/高程实时演算表（点击「讲课遮罩」隐藏答案）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 参数与实操</button>
+        <button class="tb" data-tab="c" type="button">2. 规范与公式速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>地球曲率影响（R = 6371 km）</span><span class="badge b-info tnum" id="d-lbl">D=10.0km</span></div>
+          <div class="f">
+            <label><span>测区距离 D (km)</span><span class="val" id="v-d">10.0</span></label>
+            <input id="in-d" type="range" min="0.1" max="25" step="0.1" value="10">
+          </div>
+          <div class="g2" style="margin-top:8px">
+            <div>
+              <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between"><span>距离相对误差</span><span class="tnum" id="rel-lbl">1/122万</span></div>
+              <div class="bar-track"><div id="bar-dist" class="bar-fill" style="width:40%;background:#059669"></div></div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between"><span>高程误差 δh</span><span class="tnum" id="dh-lbl">7848mm</span></div>
+              <div class="bar-track"><div id="bar-elev" class="bar-fill" style="width:100%;background:#DC2626"></div></div>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:6px">当 D≤10km 时，距离相对误差 ≤1/122万（可忽略）；但 D=100m 时高程误差即达 0.8mm，D=1km 达 78.5mm！</div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>建筑坐标系 (A,B) → 测量坐标系 (X,Y)</span><span class="tnum" style="font-size:11px;color:var(--muted)">α=方位角</span></div>
+          <div class="g3">
+            <div class="f"><label><span>X<sub>O′</sub> (m)</span><span class="val" id="v-xo">500</span></label><input id="in-xo" type="number" step="10" value="500"></div>
+            <div class="f"><label><span>Y<sub>O′</sub> (m)</span><span class="val" id="v-yo">300</span></label><input id="in-yo" type="number" step="10" value="300"></div>
+            <div class="f"><label><span>α (°)</span><span class="val" id="v-al">30</span></label><input id="in-al" type="range" min="0" max="180" step="5" value="30"></div>
+          </div>
+          <div class="g2" style="margin-top:8px">
+            <div class="f"><label><span>建筑纵坐标 A<sub>P</sub> (m)</span><span class="val" id="v-ap">80</span></label><input id="in-ap" type="range" min="-50" max="150" step="5" value="80"></div>
+            <div class="f"><label><span>建筑横坐标 B<sub>P</sub> (m)</span><span class="val" id="v-bp">40</span></label><input id="in-bp" type="range" min="-50" max="150" step="5" value="40"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>高程基准与高差换算（PPT 原例）</span></div>
+          <div class="g2">
+            <div class="f"><label><span>1956 黄海高程 H<sub>56</sub> (m)</span></label><input id="in-h56" type="number" step="0.001" value="1903.256"></div>
+            <div class="f"><label><span>已知 A 点高程 H<sub>A</sub> (m)</span></label><input id="in-ha" type="number" step="0.001" value="32.186"></div>
+          </div>
+          <div class="g2" style="margin-top:8px">
+            <div class="f"><label><span>高差 h<sub>AB</sub> (m)</span></label><input id="in-hab" type="number" step="0.001" value="1.450"></div>
+            <div class="f"><label><span>楼顶 / 地下室标高差</span></label><input id="in-top" type="text" readonly value="136.123 - (-12.456) = 148.579m" style="width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:5px 7px;background:var(--card-muted);font-size:11px;font-family:var(--font-mono)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>核心概念/公式</th><th>规范与教材表达式（R=6371km）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>距离曲率误差</strong></td><td class="tnum">ΔD = D³ / (3R²)；ΔD/D = D² / (3R²)</td></tr>
+            <tr><td><strong>高程曲率误差</strong></td><td class="tnum">δh = S² / (2R)（高程测量必须考虑）</td></tr>
+            <tr><td><strong>球面角超</strong></td><td class="tnum">ε″ = (P / R²)·ρ″（100km² 仅 0.51″）</td></tr>
+            <tr><td><strong>建筑→测量换算</strong></td><td class="tnum">X<sub>P</sub>=X<sub>O′</sub>+A<sub>P</sub>cosα−B<sub>P</sub>sinα<br>Y<sub>P</sub>=Y<sub>O′</sub>+A<sub>P</sub>sinα+B<sub>P</sub>cosα</td></tr>
+            <tr><td><strong>国家高程基准</strong></td><td class="tnum">1956黄海原点=72.289m；1985国家=72.260m<br>H<sub>85</sub> = H<sub>56</sub> − 0.029 m</td></tr>
+            <tr><td><strong>高差定义</strong></td><td class="tnum">h<sub>AB</sub> = H<sub>B</sub> − H<sub>A</sub> = H<sub>B</sub>′ − H<sub>A</sub>′ = −h<sub>BA</sub></td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox">
+          <strong>📌 PPT 原例核对：</strong><br>
+          • 地球曲率：<code>D=10km</code> → <code>ΔD=8.2mm</code>，<code>ΔD/D=1/122万</code>；<code>δh=7848mm</code>。<br>
+          • 高程基准：PPT 思考题 <code>H56=1903.256m</code> → <code>H85=1903.256−0.029=1903.227m</code>。<br>
+          • 高差例题：<code>HA=32.186, hAB=+1.450</code> → <code>HB=33.636m</code>；楼顶 <code>+136.123</code> 至地下 <code>−12.456</code> 总高 <code>148.579m</code>。
+        </div>
+        <div class="tipbox warn">
+          <strong>🔄 测量坐标系与数学坐标系三大差异：</strong><br>
+          1. 纵轴为 X（北向），横轴为 Y（东向）；<br>
+          2. 象限从北方向起顺时针编号 I、II、III、IV；<br>
+          3. 三角函数计算公式形式与数学系完全一致（α 自北起顺时针）。<br>
+          • <strong>口诀：</strong>「铅垂作基准线，大地水准作基准面；十公里内距平看，高程曲面不能忘。」
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题 · 取材 PPT 原题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const R_KM = 6371, R_M = 6371000;
+const PRESETS = {
+  k10:   { D:10.0, xo:500, yo:300, al:30, ap:80, bp:40, h56:1903.256, ha:32.186, hab:1.450 },
+  coord: { D:2.5,  xo:500, yo:300, al:30, ap:80, bp:40, h56:1903.256, ha:32.186, hab:1.450 },
+  h85:   { D:1.0,  xo:400, yo:200, al:45, ap:60, bp:20, h56:1903.256, ha:72.289, hab:-0.029 },
+  diff:  { D:0.2,  xo:500, yo:300, al:0,  ap:50, bp:30, h56:1903.256, ha:32.186, hab:1.450 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 测量学中“测定”与“测设”的根本区别在于？', o:['测定用电子仪器，测设用光学仪器','测定是从实地到图纸，测设是从图纸到实地','测定针对自然地物，测设仅针对构筑物','测定考虑地球曲率，测设不考虑'], a:1, e:'测定（测绘）是把实地地物地貌测绘成图；测设（放样）是把图纸设计的建筑物位置标定到实地。', pre:'coord' },
+  { id:'q2', s:'2. 下列关于测量工作基准线与基准面的表述完全正确的是？', o:['铅垂线为基准线，水平面为基准面','水准面唯一，大地水准面有无数个','铅垂线为基准线，大地水准面为基准面','水平面与大地水准面完全重合'], a:2, e:'重力方向线即铅垂线是测量工作的基准线；与平均海水面吻合的闭合曲面即大地水准面是测量工作的基准面。', pre:'k10' },
+  { id:'q3', s:'3. 下列哪一项不符合高斯投影的实际性质？', o:['中央子午线投影为直线且长度不变','赤道线投影为直线但有长度变形','所有子午线投影后均保持为直线','经线与纬线投影后仍保持正交'], a:2, e:'除中央子午线外，其余子午线投影后均为凹向中央子午线的曲线，并以中央子午线为对称轴。', pre:'k10' },
+  { id:'q4', s:'4. 地面上 A、B 两点高程分别为 15.033m 和 12.451m，则高差 hAB = ( ) m。', o:['27.484','-2.582','2.582','-27.484'], a:1, e:'hAB = HB − HA = 12.451 − 15.033 = −2.582 m。负号表示 B 点低于 A 点，切记“终点减起点”。', pre:'diff' }
+];
+const S = {
+  theme:(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'k10', p:{...PRESETS.k10}, showTan:true,
+  cam:{yaw:-0.5,pitch:0.35,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function calc(p){
+  const Dm = p.D * 1000;
+  const dD_mm = (Math.pow(Dm,3)/(3*R_M*R_M))*1000;
+  const relDen = Math.round(3*R_M*R_M/(Dm*Dm));
+  const dh_mm = (Dm*Dm/(2*R_M))*1000;
+  const rad = p.al * Math.PI / 180;
+  const Xp = p.xo + p.ap*Math.cos(rad) - p.bp*Math.sin(rad);
+  const Yp = p.yo + p.ap*Math.sin(rad) + p.bp*Math.cos(rad);
+  const h85 = p.h56 - 0.029;
+  const hb = p.ha + p.hab;
+  const distOk = p.D <= 10.0;
+  const elevOk = dh_mm < 1.0;
+  return { dD_mm, relDen, dh_mm, Xp, Yp, h85, hb, distOk, elevOk };
+}
+
+function draw2D(){
+  const svg=document.getElementById('svg-2d'); svg.innerHTML='';
+  const p=S.p, r=calc(p), dark=S.theme==='dark';
+  const ink=dark?'#E2E8F0':'#0F172A', sub=dark?'#94A3B8':'#475569';
+  const bgC=dark?'#132038':'#F8FAFC';
+
+  // Left half: Earth curvature cross-section
+  svg.appendChild(se('rect',{x:10,y:12,width:338,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:24,y:34,fill:ink,'font-size':12,'font-weight':800},'① 水平面代替水准面的曲率切差'));
+  svg.appendChild(se('text',{x:24,y:52,fill:sub,'font-size':10.5,'font-weight':700},`当前测距 D = ${p.D.toFixed(1)} km（示意夸张比例）`));
+
+  const cx=120, cy=485, rad=320;
+  const theta = 0.09 + Math.min(p.D,25)/25 * 0.48;
+  const ax=cx, ay=cy-rad; // tangent point a
+  const tx=ax + Math.sin(theta)*rad*1.04, ty=ay; // horizontal plane endpoint b'
+  const bx=cx + Math.sin(theta)*rad, by=cy - Math.cos(theta)*rad; // geoid point b
+
+  // Vertical radii
+  svg.appendChild(se('line',{x1:cx,y1:372,x2:ax,y2:ay,stroke:'#64748B','stroke-width':1,'stroke-dasharray':'4,3'}));
+  svg.appendChild(se('line',{x1:cx,y1:372,x2:bx,y2:by,stroke:'#DC2626','stroke-width':1.1,'stroke-dasharray':'4,3'}));
+  svg.appendChild(se('line',{x1:bx,y1:by,x2:bx,y2:ay,stroke:'#DC2626','stroke-width':2.4}));
+  // Geoid arc
+  svg.appendChild(se('path',{d:`M 26,${cy-Math.sqrt(rad*rad-(120-26)*(120-26))} A ${rad} ${rad} 0 0 1 334,${cy-Math.sqrt(rad*rad-(334-120)*(334-120))}`,fill:'none',stroke:'#0D9488','stroke-width':3.2}));
+  // Tangent plane line
+  svg.appendChild(se('line',{x1:34,y1:ay,x2:Math.min(334,tx),y2:ty,stroke:'#0284C7','stroke-width':2.5}));
+  // ΔD highlight
+  svg.appendChild(se('line',{x1:bx,y1:ay,x2:Math.min(334,tx),y2:ay,stroke:'#D97706','stroke-width':3.5}));
+
+  // Points & labels
+  svg.appendChild(se('circle',{cx:ax,cy:ay,r:4.5,fill:'#0D9488'}));
+  svg.appendChild(se('text',{x:ax-8,y:ay-10,fill:'#0D9488','font-size':11,'font-weight':800},'a (切点)'));
+  svg.appendChild(se('circle',{cx:bx,cy:by,r:4.5,fill:'#0D9488'}));
+  svg.appendChild(se('text',{x:bx-4,y:by+18,fill:'#0D9488','font-size':11,'font-weight':800},'b (水准面)'));
+  svg.appendChild(se('circle',{cx:bx,cy:ay,r:4,fill:'#DC2626'}));
+  svg.appendChild(se('text',{x:bx+7,y:(ay+by)/2+4,fill:'#DC2626','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`δh=${mk(r.dh_mm.toFixed(1))}mm`));
+  svg.appendChild(se('text',{x:Math.min(285,(ax+bx)/2),y:ay-10,fill:'#0284C7','font-size':10.5,'font-weight':800},'水平面切线'));
+  if(tx-bx>8) svg.appendChild(se('text',{x:Math.min(280,bx),y:ay-24,fill:'#D97706','font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`ΔD=${mk(r.dD_mm.toFixed(1))}mm`));
+  svg.appendChild(se('text',{x:160,y:255,fill:'#0D9488','font-size':11,'font-weight':800},'大地水准面 (弧长 S)'));
+  svg.appendChild(se('text',{x:126,y:348,fill:sub,'font-size':10,'font-weight':700},'铅垂线 (指向地心 O)'));
+
+  // Status card inside left SVG
+  svg.appendChild(se('rect',{x:22,y:310,width:314,height:78,rx:8,fill:dark?'#0F172A':'#FFFFFF',stroke:r.distOk?'#059669':'#DC2626','stroke-width':1.3}));
+  svg.appendChild(se('text',{x:34,y:332,fill:r.distOk?'#059669':'#DC2626','font-size':11.5,'font-weight':800},`水平距离判定：${r.distOk?'可忽略曲率 (D≤10km) ✓':'需考虑曲率改正 (D>10km)!'}`));
+  svg.appendChild(se('text',{x:34,y:352,fill:ink,'font-size':10.8,'font-weight':700,'font-family':'var(--font-mono)'},`相对误差 ΔD/D = ${S.mask?'???':'1/'+r.relDen.toLocaleString()}`));
+  svg.appendChild(se('text',{x:34,y:372,fill:'#DC2626','font-size':10.8,'font-weight':800,'font-family':'var(--font-mono)'},`高程判定：δh=${mk(r.dh_mm.toFixed(1))}mm (${r.elevOk?'微小':'必须顾及!'})`));
+
+  // Right half: Surveying (X,Y) vs Construction (A,B) coords
+  svg.appendChild(se('rect',{x:360,y:12,width:330,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:374,y:34,fill:ink,'font-size':12,'font-weight':800},'② 测量坐标系 (X北Y东) ↔ 建筑坐标系 (A,B)'));
+  svg.appendChild(se('text',{x:374,y:52,fill:sub,'font-size':10.5,'font-weight':700},`原点 O′(${p.xo},${p.yo}) · 旋转角 α = ${p.al}° (顺时针)`));
+
+  // Axes O (survey)
+  const ox=410, oy=310;
+  svg.appendChild(se('line',{x1:ox,y1:340,x2:ox,y2:80,stroke:'#0284C7','stroke-width':2}));
+  svg.appendChild(se('polygon',{points:`${ox},74 ${ox-5},84 ${ox+5},84`,fill:'#0284C7'}));
+  svg.appendChild(se('text',{x:ox+8,y:86,fill:'#0284C7','font-size':12,'font-weight':800},'X (北)'));
+  svg.appendChild(se('line',{x1:382,y1:oy,x2:668,y2:oy,stroke:'#0284C7','stroke-width':2}));
+  svg.appendChild(se('polygon',{points:`674,${oy} 664,${oy-5} 664,${oy+5}`,fill:'#0284C7'}));
+  svg.appendChild(se('text',{x:650,y:oy+18,fill:'#0284C7','font-size':12,'font-weight':800},'Y (东)'));
+  svg.appendChild(se('text',{x:ox-16,y:oy+16,fill:'#0284C7','font-size':11,'font-weight':800},'O'));
+  // Quadrant labels
+  svg.appendChild(se('text',{x:635,y:106,fill:sub,'font-size':11,'font-weight':800,opacity:.65},'Ⅰ 象限'));
+  svg.appendChild(se('text',{x:635,y:332,fill:sub,'font-size':11,'font-weight':800,opacity:.65},'Ⅱ 象限'));
+
+  // Construction origin O' & rotated axes A, B
+  const opx=482, opy=235, sc=1.15;
+  const alr=p.al*Math.PI/180;
+  // North parallel ref from O'
+  svg.appendChild(se('line',{x1:opx,y1:opy,x2:opx,y2:opy-85,stroke:'#0284C7','stroke-width':1,'stroke-dasharray':'4,3'}));
+  const ax2x=opx + Math.sin(alr)*125, ax2y=opy - Math.cos(alr)*125;
+  const bx2x=opx + Math.cos(alr)*115, bx2y=opy + Math.sin(alr)*115;
+  svg.appendChild(se('line',{x1:opx,y1:opy,x2:ax2x,y2:ax2y,stroke:'#D97706','stroke-width':2.2}));
+  svg.appendChild(se('text',{x:ax2x+4,y:ax2y,fill:'#D97706','font-size':11.5,'font-weight':800},'A'));
+  svg.appendChild(se('line',{x1:opx,y1:opy,x2:bx2x,y2:bx2y,stroke:'#D97706','stroke-width':2.2}));
+  svg.appendChild(se('text',{x:bx2x+4,y:bx2y+4,fill:'#D97706','font-size':11.5,'font-weight':800},'B'));
+  svg.appendChild(se('circle',{cx:opx,cy:opy,r:4.5,fill:'#D97706'}));
+  svg.appendChild(se('text',{x:opx-24,y:opy+14,fill:'#D97706','font-size':11,'font-weight':800},'O′'));
+
+  // Point P
+  const dX = p.ap*Math.cos(alr) - p.bp*Math.sin(alr);
+  const dY = p.ap*Math.sin(alr) + p.bp*Math.cos(alr);
+  const ppx = clamp(opx + dY*sc, 376, 674);
+  const ppy = clamp(opy - dX*sc, 70, 320);
+  svg.appendChild(se('line',{x1:opx,y1:opy,x2:ppx,y2:ppy,stroke:'#0D9488','stroke-width':1.8,'stroke-dasharray':'4,3'}));
+  svg.appendChild(se('circle',{cx:ppx,cy:ppy,r:5.5,fill:'#DC2626',stroke:'#fff','stroke-width':1.5}));
+  svg.appendChild(se('text',{x:ppx+8,y:ppy-4,fill:'#DC2626','font-size':11,'font-weight':800},`P(${p.ap},${p.bp})`));
+
+  // Formula box
+  svg.appendChild(se('rect',{x:372,y:342,width:306,height:48,rx:8,fill:dark?'#0F172A':'#FFFFFF',stroke:'#0D9488','stroke-width':1.2}));
+  svg.appendChild(se('text',{x:384,y:362,fill:ink,'font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`XP = ${mk(r.Xp.toFixed(2))} m   YP = ${mk(r.Yp.toFixed(2))} m`));
+  svg.appendChild(se('text',{x:384,y:380,fill:'#0D9488','font-size':10.5,'font-weight':700,'font-family':'var(--font-mono)'},`1985高程 H85 = ${mk(r.h85.toFixed(3))} m (H56−0.029)`));
+}
+
+function draw3D(){
+  const cv=document.getElementById('c3d');
+  const dpr=Math.min(window.devicePixelRatio||1,2), rc=cv.getBoundingClientRect();
+  if(rc.width<10)return;
+  cv.width=Math.round(rc.width*dpr); cv.height=Math.round(rc.height*dpr);
+  const ctx=cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark';
+  ctx.fillStyle=dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+  const cy=Math.cos(S.cam.yaw), sy=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cy+z*sy, z1=-x*sy+z*cy, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(680/(680+z2+280))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+y2*s};};
+  const line=(a,b,col,lw,dash=null)=>{const p1=proj(...a),p2=proj(...b);ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.restore();};
+
+  const rx=135, ry=118; // exaggerated ellipsoid oblateness
+  // Latitude rings
+  for(let lat=-60;lat<=60;lat+=30){
+    const lr=lat*Math.PI/180, rad=rx*Math.cos(lr), yy=ry*Math.sin(lr);
+    ctx.beginPath();
+    for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;const q=proj(rad*Math.cos(a),yy,rad*Math.sin(a));i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}
+    ctx.strokeStyle=lat===0?'#0D9488':(dark?'rgba(148,163,184,.28)':'rgba(15,23,42,.18)');
+    ctx.lineWidth=lat===0?2:1; ctx.stroke();
+  }
+  // Longitude rings
+  for(let lon=0;lon<180;lon+=30){
+    const lr=lon*Math.PI/180;
+    ctx.beginPath();
+    for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;const x=rx*Math.cos(a)*Math.cos(lr), z=rx*Math.cos(a)*Math.sin(lr), y=ry*Math.sin(a);const q=proj(x,y,z);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}
+    ctx.strokeStyle=lon===0?'#0284C7':(dark?'rgba(148,163,184,.24)':'rgba(15,23,42,.15)');
+    ctx.lineWidth=lon===0?2:1; ctx.stroke();
+  }
+  // Earth axis
+  line([0,-155,0],[0,160,0],dark?'#94A3B8':'#334155',1.6,[5,4]);
+  const np=proj(0,168,0); ctx.fillStyle=dark?'#E2E8F0':'#0F172A'; ctx.font='bold 12px sans-serif'; ctx.fillText('北极 N (短轴 b)',np.x-36,np.y);
+
+  // Sample point P at lat=35, lon=35
+  const lat=38*Math.PI/180, lon=30*Math.PI/180;
+  const px=rx*Math.cos(lat)*Math.cos(lon), py=ry*Math.sin(lat), pz=rx*Math.cos(lat)*Math.sin(lon);
+  const nx=px/rx, ny=py/ry, nz=pz/rx;
+  const tip=[px+nx*52, py+ny*52, pz+nz*52];
+  line([0,0,0],tip,'#DC2626',2.2);
+  const pq=proj(px,py,pz), tq=proj(...tip);
+  ctx.fillStyle='#DC2626'; ctx.beginPath(); ctx.arc(pq.x,pq.y,5,0,Math.PI*2); ctx.fill();
+  ctx.fillText('铅垂线 (基准线)',tq.x+6,tq.y+4);
+  ctx.fillText('大地水准面点 A (X,Y,H)',pq.x+8,pq.y+12);
+
+  if(S.showTan){
+    // Tangent plane quad around (px,py,pz)
+    const tx=[-Math.sin(lon),0,Math.cos(lon)];
+    const ty=[-Math.sin(lat)*Math.cos(lon),Math.cos(lat),-Math.sin(lat)*Math.sin(lon)];
+    const s=56;
+    const c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>proj(px+tx[0]*u*s+ty[0]*v*s, py+tx[1]*u*s+ty[1]*v*s, pz+tx[2]*u*s+ty[2]*v*s));
+    ctx.beginPath(); c.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)); ctx.closePath();
+    ctx.fillStyle='rgba(2,132,199,.18)'; ctx.fill(); ctx.strokeStyle='#0284C7'; ctx.lineWidth=1.8; ctx.stroke();
+    ctx.fillStyle='#0284C7'; ctx.fillText('局部水平面 (D≤10km)',c[1].x+4,c[1].y);
+  }
+  ctx.restore();
+}
+
+function render(){
+  const p=S.p, r=calc(p);
+  document.getElementById('in-d').value=p.D; document.getElementById('v-d').textContent=p.D.toFixed(1);
+  document.getElementById('in-xo').value=p.xo; document.getElementById('v-xo').textContent=p.xo;
+  document.getElementById('in-yo').value=p.yo; document.getElementById('v-yo').textContent=p.yo;
+  document.getElementById('in-al').value=p.al; document.getElementById('v-al').textContent=p.al;
+  document.getElementById('in-ap').value=p.ap; document.getElementById('v-ap').textContent=p.ap;
+  document.getElementById('in-bp').value=p.bp; document.getElementById('v-bp').textContent=p.bp;
+  document.getElementById('in-h56').value=p.h56;
+  document.getElementById('in-ha').value=p.ha;
+  document.getElementById('in-hab').value=p.hab;
+
+  document.getElementById('d-lbl').textContent=`D=${p.D.toFixed(1)}km`;
+  document.getElementById('rel-lbl').textContent=S.mask?'???':`1/${(r.relDen/10000).toFixed(0)}万`;
+  document.getElementById('dh-lbl').textContent=S.mask?'???':`${r.dh_mm.toFixed(1)}mm`;
+  document.getElementById('bar-dist').style.width=`${clamp(p.D/25*100,4,100)}%`;
+  document.getElementById('bar-dist').style.background=r.distOk?'#059669':'#DC2626';
+  document.getElementById('bar-elev').style.width=`${clamp(Math.log10(r.dh_mm+1)/4.7*100,4,100)}%`;
+
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.getElementById('btn-mask').classList.toggle('mask-on',S.mask);
+  document.getElementById('top-badges').innerHTML=`<span class="badge ${r.distOk?'b-ok':'b-warn'}">${r.distOk?'距离可平看 ✓':'距离超10km!'}</span><span class="badge b-err tnum">δh=${mk(r.dh_mm.toFixed(1))}mm</span>`;
+
+  const m=s=>S.mask?'<span class="curtain">点击揭晓</span>':s;
+  document.getElementById('readout-strip').innerHTML=`<strong>核心结果：</strong><span class="fp">ΔD=${m(r.dD_mm.toFixed(2)+'mm')}</span><span class="fp">δh=${m(r.dh_mm.toFixed(1)+'mm')}</span><span class="fp">X<sub>P</sub>=${m(r.Xp.toFixed(2))}</span><span class="fp">Y<sub>P</sub>=${m(r.Yp.toFixed(2))}</span><span class="fp">H<sub>85</sub>=${m(r.h85.toFixed(3))}</span>`;
+
+  const rows=[
+    ['距离曲率误差 ΔD','D³ / (3R²)',`${p.D.toFixed(1)}km 代入`,m(`${r.dD_mm.toFixed(2)} mm`)],
+    ['距离相对误差 ΔD/D','D² / (3R²)',r.distOk?'≤ 1/122万 (可忽略)':'超过限度需顾及',m(`1 / ${r.relDen.toLocaleString()}`)],
+    ['高程曲率误差 δh','S² / (2R)','水准测量必须消除',m(`${r.dh_mm.toFixed(1)} mm`)],
+    ['建筑→测量坐标 X<sub>P</sub>','X<sub>O′</sub>+Acosα−Bsinα',`${p.xo}+${p.ap}cos${p.al}°−${p.bp}sin${p.al}°`,m(`${r.Xp.toFixed(2)} m`)],
+    ['建筑→测量坐标 Y<sub>P</sub>','Y<sub>O′</sub>+Asinα+Bcosα',`${p.yo}+${p.ap}sin${p.al}°+${p.bp}cos${p.al}°`,m(`${r.Yp.toFixed(2)} m`)],
+    ['高程基准换算 H<sub>85</sub>','H<sub>56</sub> − 0.029',`${p.h56.toFixed(3)} − 0.029`,m(`${r.h85.toFixed(3)} m`)],
+    ['待定点高程 H<sub>B</sub>','H<sub>A</sub> + h<sub>AB</sub>',`${p.ha.toFixed(3)} + (${p.hab.toFixed(3)})`,m(`${r.hb.toFixed(3)} m`)]
+  ];
+  document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>计算项</th><th>计算公式</th><th>说明/代入</th><th>结果</th></tr></thead><tbody>${rows.map(w=>`<tr><td class="hl">${w[0]}</td><td>${w[1]}</td><td style="font-size:11px">${S.mask?'···':w[2]}</td><td class="mono">${w[3]}</td></tr>`).join('')}</tbody>`;
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('em_c_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  const bind=(id,k)=>document.getElementById(id).addEventListener('input',e=>{S.pre=null;S.p[k]=Number(e.target.value)||0;render();});
+  bind('in-d','D');bind('in-xo','xo');bind('in-yo','yo');bind('in-al','al');bind('in-ap','ap');bind('in-bp','bp');bind('in-h56','h56');bind('in-ha','ha');bind('in-hab','hab');
+  document.getElementById('chk-tan').addEventListener('change',e=>{S.showTan=e.target.checked;draw3D();});
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.5,pitch:0.35,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.9,1.1);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>

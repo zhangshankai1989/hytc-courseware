@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第2章 2.2 · 水准仪构造、气泡整平与水准尺读数</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(29,78,216,.05);--accent:#1D4ED8;--accent-soft:rgba(29,78,216,.11);--aura-1:rgba(29,78,216,.13);--aura-2:rgba(13,148,136,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(96,165,250,.05);--accent:#60A5FA;--accent-soft:rgba(96,165,250,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1D4ED8,#0D9488);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{color:#0F172A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-err{background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.8px;min-width:560px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:5px 6px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800;text-align:left}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.f label{display:flex;justify-content:space-between;font-size:11.8px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="number"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:5px 7px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:11.5px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .sb.active{color:#0F172A}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.tipbox.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">2.2</div>
+    <div>
+      <h1>水准仪构造、气泡整平与水准尺读数 <span class="pill">第2章 · 水准测量 · PPT 同步精讲</span></h1>
+      <div class="sub">高差法/视线高法 · 十字丝黑红面读数 · 左手大拇指粗平与符合气泡精平 · 误差量化与 B20 自动安平</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="ppt" type="button">① PPT 原例：1.251m / 0.717m</button>
+    <button class="chip" data-pre="dual" type="button">② 双面尺测站校核 (4687/4787)</button>
+    <button class="chip" data-pre="varh" type="button">③ 变仪器高法校核 (≤6mm)</button>
+    <button class="chip" data-pre="err" type="button">④ 扶尺倾斜 2° 与视距不等误差</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 虚拟实操台</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D DS3水准仪 / B20光路</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass" id="lbl-3d-mode">3D DS3 微倾水准仪结构模型</span>
+          <span class="glass"><label style="display:inline-flex;align-items:center;gap:4px"><input id="chk-auto" type="checkbox" style="margin:0">切换 B20 自动安平光路</label></span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 认识望远镜/水准器/基座</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#1D4ED8"></span>水平视线 H<sub>i</sub></span>
+        <span class="lg-i"><span class="lg-d" style="background:#059669"></span>后视读数 a / 精平合格</span>
+        <span class="lg-i"><span class="lg-d" style="background:#DC2626"></span>前视读数 b / 倾斜误差</span>
+        <span class="lg-i"><span class="lg-d" style="background:#D97706"></span>红面辅尺 (K=4687/4787)</span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">单测站高差法/视线高法与误差校核表（点击「讲课遮罩」隐藏答案）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 实操与参数</button>
+        <button class="tb" data-tab="c" type="button">2. 规范与公式速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>水准尺读数仿真（可随机出题）</span><button id="btn-rand" class="btn" type="button">🎲 随机读数</button></div>
+          <div class="seg" style="margin-bottom:8px">
+            <button class="sb active" data-face="blk" type="button">黑面尺（主尺）</button>
+            <button class="sb" data-face="red" type="button">红面尺（K=4687/4787）</button>
+          </div>
+          <div class="g2">
+            <div class="f"><label><span>后视读数 a (m)</span><span class="val" id="v-a">1.251</span></label><input id="in-a" type="range" min="0.300" max="2.800" step="0.001" value="1.251"></div>
+            <div class="f"><label><span>前视读数 b (m)</span><span class="val" id="v-b">0.717</span></label><input id="in-b" type="range" min="0.300" max="2.800" step="0.001" value="0.717"></div>
+          </div>
+          <div class="g2" style="margin-top:8px">
+            <div class="f"><label><span>已知 A 点高程 H<sub>A</sub> (m)</span></label><input id="in-ha" type="number" step="0.001" value="19.153"></div>
+            <div class="f"><label><span>测站校核模式</span></label>
+              <select id="in-chk">
+                <option value="dual">双面尺法（K1=4687, K2=4787）</option>
+                <option value="varh">变仪器高法（二次高差≤6mm）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>气泡整平模拟（左手大拇指法则）</span><span class="badge b-ok" id="lvl-badge">精平完成 ✓</span></div>
+          <div class="g3">
+            <div class="f"><label><span>脚螺旋 1</span><span class="val" id="v-s1">0</span></label><input id="in-s1" type="range" min="-10" max="10" step="1" value="0"></div>
+            <div class="f"><label><span>脚螺旋 2</span><span class="val" id="v-s2">0</span></label><input id="in-s2" type="range" min="-10" max="10" step="1" value="0"></div>
+            <div class="f"><label><span>微倾螺旋</span><span class="val" id="v-mt">0</span></label><input id="in-mt" type="range" min="-10" max="10" step="1" value="0"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px">
+            <span style="font-size:11.5px;color:var(--muted)">气泡偏离超过 ±1 时读数标红预警</span>
+            <button id="btn-autolvl" class="btn" type="button">一键居中精平</button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>误差分析（尺倾斜 &amp; 前后视距差）</span></div>
+          <div class="g3">
+            <div class="f"><label><span>扶尺倾角 θ (°)</span><span class="val" id="v-th">0.0</span></label><input id="in-th" type="range" min="0" max="5" step="0.5" value="0"></div>
+            <div class="f"><label><span>后视距 D<sub>后</sub> (m)</span><span class="val" id="v-da">35</span></label><input id="in-da" type="range" min="10" max="100" step="5" value="35"></div>
+            <div class="f"><label><span>前视距 D<sub>前</sub> (m)</span><span class="val" id="v-db">35</span></label><input id="in-db" type="range" min="10" max="100" step="5" value="35"></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:6px">注意：前视距=后视距可彻底消除地球曲率与大气折光综合误差 <code>f=0.43D²/R</code> 及 i 角误差！</div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>项目</th><th>规范标准 / 计算公式（GB 50026-2020）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>高差法</strong></td><td class="tnum">h<sub>AB</sub> = a − b；H<sub>B</sub> = H<sub>A</sub> + h<sub>AB</sub></td></tr>
+            <tr><td><strong>视线高法</strong></td><td class="tnum">H<sub>i</sub> = H<sub>A</sub> + a；H<sub>B</sub> = H<sub>i</sub> − b</td></tr>
+            <tr><td><strong>双面尺常数</strong></td><td class="tnum">K<sub>1</sub> = 4687 mm，K<sub>2</sub> = 4787 mm（红−黑 = K±3mm）</td></tr>
+            <tr><td><strong>DS3 水准管</strong></td><td class="tnum">分划值 τ = 20″ / 2mm（圆水准器用于粗平）</td></tr>
+            <tr><td><strong>自动安平原理</strong></td><td class="tnum">d = f·tanα = s·tanβ；补偿系数 n = f / s</td></tr>
+            <tr><td><strong>尺倾斜误差</strong></td><td class="tnum">Δb = b′(1 − cosθ)（b′=2.5m, θ=2° → 1.5mm）</td></tr>
+            <tr><td><strong>照准误差</strong></td><td class="tnum">m<sub>照</sub> = ±(60″/V)·(D/ρ″)（V=28, D=100m → ±1.05mm）</td></tr>
+            <tr><td><strong>球气差</strong></td><td class="tnum">c=D²/(2R)，r=c/7，f=c−r=0.43D²/R</td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox">
+          <strong>📌 使用五步口诀（PPT §2.3）：</strong><br>
+          安置 → 粗平（圆水准气泡，左手大拇指法则）→ 瞄准（粗瞄、对光、精瞄、消视差）→ 精平（微倾螺旋使符合气泡吻合）→ 读数（中丝读 4 位：米/分米/厘米/估读毫米）。
+        </div>
+        <div class="tipbox warn">
+          <strong>⚠ 易错提醒：</strong><br>
+          • 课间实训视距控制在 <code>30~40m</code>，普通水准视线长度 ≤ <code>100m</code>；<br>
+          • 后视转向前视时必须重新精平，但<strong>切记不能动脚螺旋</strong>，只能动微倾螺旋；<br>
+          • 观测顺序采用“后—前—前—后”可削弱仪器与尺垫下沉影响。
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const R_M = 6371000, RHO = 206265;
+const PRESETS = {
+  ppt:  { face:'blk', a:1.251, b:0.717, ha:19.153, chk:'dual', s1:0, s2:0, mt:0, th:0, da:35, db:35 },
+  dual: { face:'red', a:1.632, b:1.271, ha:19.153, chk:'dual', s1:0, s2:0, mt:0, th:0, da:35, db:35 },
+  varh: { face:'blk', a:1.862, b:0.952, ha:19.514, chk:'varh', s1:0, s2:0, mt:0, th:0, da:40, db:40 },
+  err:  { face:'blk', a:1.500, b:2.500, ha:20.000, chk:'dual', s1:2, s2:0, mt:3, th:2, da:30, db:90 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 水准测量中，测定两点间高差的主要仪器是？', o:['水准仪','经纬仪','钢尺','GPS 接收机'], a:0, e:'水准仪提供水平视线，配合水准尺直接测定高差，是高程测量精度最高的主要仪器。', pre:'ppt' },
+  { id:'q2', s:'2. 以下哪种方法属于测站校核的方法？', o:['变仪器高法','闭合水准路线法','附合水准路线法','往返水准路线法'], a:0, e:'变仪器高法和双面尺法属于单测站校核；闭合、附合、往返属于线路校核。', pre:'varh' },
+  { id:'q3', s:'3. 后视读数 a=1.251m，前视读数 b=0.717m，则高差 hAB 与视线方向为？', o:['−0.534m，B低于A','+0.534m，B高于A','+1.968m，B高于A','无法判断'], a:1, e:'hAB = a − b = 1.251 − 0.717 = +0.534m，正号表示前视点 B 高于后视点 A（前尺短则地面高）。', pre:'ppt' },
+  { id:'q4', s:'4. 为什么要求水准仪安置在前后视距大致相等处？', o:['节省走路时间','消除地球曲率、折光与 i 角误差','增大视场亮度','避免脚螺旋磨损'], a:1, e:'地球曲率与大气折光综合误差 f=0.43D²/R 与距离平方成正比，当 D后≈D前 时两尺误差相减抵消！', pre:'err' }
+];
+const S = {
+  theme:(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'ppt', p:{...PRESETS.ppt}, autoMode:false,
+  cam:{yaw:-0.55,pitch:0.32,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function calc(p){
+  const aRed = p.a + 4.687, bRed = p.b + 4.787;
+  const hAB = p.a - p.b;
+  const Hi = p.ha + p.a;
+  const hB = Hi - p.b;
+  const hRed = (aRed - bRed) + 0.100; // K2-K1 = 0.100m
+  const rad = p.th*Math.PI/180;
+  const tiltErr_mm = p.b*(1-Math.cos(rad))*1000;
+  const mSight_mm = (60/28)*(p.db*1000/RHO);
+  const fA_mm = 0.43*p.da*p.da/(R_M)*1000;
+  const fB_mm = 0.43*p.db*p.db/(R_M)*1000;
+  const fNet_mm = fB_mm - fA_mm;
+  const bubbleErr = Math.hypot(p.s1, p.s2);
+  const levelOk = bubbleErr <= 1.2 && Math.abs(p.mt) <= 1;
+  return { aRed, bRed, hAB, Hi, hB, hRed, tiltErr_mm, mSight_mm, fA_mm, fB_mm, fNet_mm, bubbleErr, levelOk };
+}
+
+function draw2D(){
+  const svg=document.getElementById('svg-2d'); svg.innerHTML='';
+  const p=S.p, r=calc(p), dark=S.theme==='dark';
+  const ink=dark?'#E2E8F0':'#0F172A', sub=dark?'#94A3B8':'#475569';
+  const bgC=dark?'#132038':'#F8FAFC';
+
+  // Left: Station cross section
+  svg.appendChild(se('rect',{x:10,y:12,width:380,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:24,y:34,fill:ink,'font-size':12,'font-weight':800},'① 单测站水准测量原理剖面（高差法 / 视线高法）'));
+  const gA=295, gB=clamp(gA - r.hAB*42, 210, 345), losY=145;
+  // Ground profile
+  svg.appendChild(se('path',{d:`M 26,${gA} Q 190,${(gA+gB)/2+16} 374,${gB} L 374,376 L 26,376 Z`,fill:dark?'#1E293B':'#E2E8F0',stroke:sub,'stroke-width':1.3}));
+  // Staves A & B
+  const ax=82, bx=318;
+  svg.appendChild(se('line',{x1:ax,y1:gA,x2:ax,y2:92,stroke:'#059669','stroke-width':6}));
+  svg.appendChild(se('line',{x1:bx,y1:gB,x2:bx+Math.sin(p.th*Math.PI/180)*45,y2:92,stroke:'#DC2626','stroke-width':6}));
+  if(p.th>0){
+    svg.appendChild(se('line',{x1:bx,y1:gB,x2:bx,y2:92,stroke:'#DC2626','stroke-width':1.4,'stroke-dasharray':'4,3',opacity:.6}));
+    svg.appendChild(se('text',{x:bx-28,y:86,fill:'#DC2626','font-size':10,'font-weight':800},`倾角θ=${p.th}°`));
+  }
+  // Instrument tripod
+  const ix=ax+(bx-ax)*(p.da/(p.da+p.db));
+  svg.appendChild(se('line',{x1:ix,y1:losY+4,x2:ix-22,y2:290,stroke:ink,'stroke-width':2.2}));
+  svg.appendChild(se('line',{x1:ix,y1:losY+4,x2:ix+22,y2:290,stroke:ink,'stroke-width':2.2}));
+  svg.appendChild(se('rect',{x:ix-18,y:losY-7,width:36,height:14,rx:3,fill:'#1D4ED8'}));
+  // Line of sight
+  svg.appendChild(se('line',{x1:ax,y1:losY,x2:bx+Math.sin(p.th*Math.PI/180)*30,y2:losY,stroke:r.levelOk?'#1D4ED8':'#DC2626','stroke-width':2,'stroke-dasharray':r.levelOk?'none':'6,3'}));
+  svg.appendChild(se('text',{x:ix,y:losY-16,'text-anchor':'middle',fill:'#1D4ED8','font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`Hi=${mk(r.Hi.toFixed(3))}m`));
+  svg.appendChild(se('text',{x:ax-40,y:(losY+gA)/2,fill:'#059669','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`a=${p.a.toFixed(3)}`));
+  svg.appendChild(se('text',{x:bx+8,y:(losY+gB)/2,fill:'#DC2626','font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`b=${p.b.toFixed(3)}`));
+  svg.appendChild(se('text',{x:ax,y:gA+20,'text-anchor':'middle',fill:ink,'font-size':11,'font-weight':800},`后视 A (${p.ha.toFixed(3)})`));
+  svg.appendChild(se('text',{x:bx,y:gB+20,'text-anchor':'middle',fill:ink,'font-size':11,'font-weight':800},`前视 B (${mk(r.hB.toFixed(3))})`));
+  // Distance arrows
+  svg.appendChild(se('text',{x:(ax+ix)/2,y:362,'text-anchor':'middle',fill:sub,'font-size':10.5,'font-weight':700,'font-family':'var(--font-mono)'},`D后=${p.da}m`));
+  svg.appendChild(se('text',{x:(ix+bx)/2,y:362,'text-anchor':'middle',fill:sub,'font-size':10.5,'font-weight':700,'font-family':'var(--font-mono)'},`D前=${p.db}m`));
+  svg.appendChild(se('text',{x:200,y:390,'text-anchor':'middle',fill:Math.abs(p.da-p.db)>5?'#D97706':'#059669','font-size':10.5,'font-weight':800},Math.abs(p.da-p.db)>5?`前后视距差=${Math.abs(p.da-p.db)}m → 残余球气差 ${r.fNet_mm.toFixed(3)}mm`:'前后视距相等 → 球气差与 i 角误差相互抵消 ✓'));
+
+  // Right top: Eyepiece reticle reading simulator (focus on back reading a)
+  svg.appendChild(se('rect',{x:402,y:12,width:288,height:218,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:416,y:32,fill:ink,'font-size':12,'font-weight':800},`② 望远镜目镜视场（${p.face==='blk'?'黑面主尺':'红面辅尺'}）`));
+  const ecx=546, ecy=128, er=82;
+  const clipId='eyecp';
+  const defs=se('defs'), cp=se('clipPath',{id:clipId});
+  cp.appendChild(se('circle',{cx:ecx,cy:ecy,r:er})); defs.appendChild(cp); svg.appendChild(defs);
+  svg.appendChild(se('circle',{cx:ecx,cy:ecy,r:er,fill:dark?'#0F172A':'#FFFFFF',stroke:ink,'stroke-width':2.5}));
+
+  const grp=se('g',{'clip-path':`url(#${clipId})`});
+  const val = p.face==='blk' ? p.a : r.aRed;
+  const barCol = p.face==='blk' ? (dark?'#E2E8F0':'#0F172A') : '#DC2626';
+  const pxPerCm = 7.5; // 1cm = 7.5px
+  // Rod background
+  grp.appendChild(se('rect',{x:ecx-24,y:ecy-er,width:48,height:er*2,fill:dark?'#1E293B':'#F8FAFC',stroke:sub,'stroke-width':1}));
+  const centerCm = val * 100;
+  for(let cm=Math.floor(centerCm-12); cm<=Math.ceil(centerCm+12); cm++){
+    if(cm<0) continue;
+    const yy = ecy - (cm - centerCm)*pxPerCm; // upright E-staff: upward increases reading
+    if(cm%2===0){
+      grp.appendChild(se('rect',{x:ecx-24,y:yy-pxPerCm,width:28,height:pxPerCm,fill:barCol,opacity:.85}));
+    }
+    if(cm%10===0){
+      grp.appendChild(se('text',{x:ecx+8,y:yy+4,fill:barCol,'font-size':12,'font-weight':900,'font-family':'var(--font-mono)'},String(Math.round(cm/10))));
+    }
+  }
+  // Crosshair stadia lines
+  grp.appendChild(se('line',{x1:ecx,y1:ecy-er,x2:ecx,y2:ecy+er,stroke:'#1D4ED8','stroke-width':1.4}));
+  grp.appendChild(se('line',{x1:ecx-er,y1:ecy,x2:ecx+er,y2:ecy,stroke:'#DC2626','stroke-width':1.8}));
+  grp.appendChild(se('line',{x1:ecx-26,y1:ecy-36,x2:ecx+26,y2:ecy-36,stroke:'#1D4ED8','stroke-width':1.2,'stroke-dasharray':'3,2'}));
+  grp.appendChild(se('line',{x1:ecx-26,y1:ecy+36,x2:ecx+26,y2:ecy+36,stroke:'#1D4ED8','stroke-width':1.2,'stroke-dasharray':'3,2'}));
+  svg.appendChild(grp);
+  svg.appendChild(se('text',{x:ecx,y:222,'text-anchor':'middle',fill:p.face==='blk'?'#1D4ED8':'#DC2626','font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`中丝读数 = ${mk(val.toFixed(3))} m`));
+
+  // Right bottom: Circular bubble + Coincidence bubble
+  svg.appendChild(se('rect',{x:402,y:242,width:288,height:160,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:416,y:262,fill:ink,'font-size':12,'font-weight':800},'③ 圆水准粗平 & 符合气泡精平'));
+  // Circular bubble
+  const cbx=476, cby=326, cbr=42;
+  svg.appendChild(se('circle',{cx:cbx,cy:cby,r:cbr,fill:'#D9F99D',stroke:ink,'stroke-width':2}));
+  svg.appendChild(se('circle',{cx:cbx,cy:cby,r:13,fill:'none',stroke:ink,'stroke-width':1.2}));
+  const bpx = cbx + p.s1*2.4, bpy = cby + p.s2*2.4;
+  svg.appendChild(se('circle',{cx:bpx,cy:bpy,r:10,fill:'#FFFFFF',stroke:r.bubbleErr<=1.2?'#059669':'#DC2626','stroke-width':2,opacity:.88}));
+  svg.appendChild(se('text',{x:cbx,y:388,'text-anchor':'middle',fill:sub,'font-size':10.5,'font-weight':700},`圆水准 (${r.bubbleErr<=1.2?'居中 ✓':'偏离!'})`));
+
+  // Coincidence tubular bubble
+  const tbx=552, tby=306, tbw=120, tbh=38;
+  svg.appendChild(se('rect',{x:tbx,y:tby,width:tbw,height:tbh,rx:19,fill:'#D9F99D',stroke:ink,'stroke-width':1.8}));
+  svg.appendChild(se('line',{x1:tbx+tbw/2,y1:tby,x2:tbx+tbw/2,y2:tby+tbh,stroke:ink,'stroke-width':1.2}));
+  const off = p.mt * 3.5;
+  // Upper & lower half parabolas
+  svg.appendChild(se('path',{d:`M ${tbx+tbw/2-28+off},${tby+19} Q ${tbx+tbw/2-14+off},${tby+3} ${tbx+tbw/2+off},${tby+19}`,fill:'#FFF',stroke:Math.abs(p.mt)<=1?'#059669':'#DC2626','stroke-width':2}));
+  svg.appendChild(se('path',{d:`M ${tbx+tbw/2-off},${tby+19} Q ${tbx+tbw/2+14-off},${tby+35} ${tbx+tbw/2+28-off},${tby+19}`,fill:'#FFF',stroke:Math.abs(p.mt)<=1?'#059669':'#DC2626','stroke-width':2}));
+  svg.appendChild(se('text',{x:tbx+tbw/2,y:366,'text-anchor':'middle',fill:Math.abs(p.mt)<=1?'#059669':'#DC2626','font-size':10.5,'font-weight':800},Math.abs(p.mt)<=1?'符合气泡吻合 ✓':'微倾螺旋未居中!'));
+  svg.appendChild(se('text',{x:tbx+tbw/2,y:388,'text-anchor':'middle',fill:sub,'font-size':10,'font-weight':700},'符合水准器 (20″/2mm)'));
+}
+
+function draw3D(){
+  const cv=document.getElementById('c3d');
+  const dpr=Math.min(window.devicePixelRatio||1,2), rc=cv.getBoundingClientRect();
+  if(rc.width<10)return;
+  cv.width=Math.round(rc.width*dpr); cv.height=Math.round(rc.height*dpr);
+  const ctx=cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark';
+  ctx.fillStyle=dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+
+  if(S.autoMode){
+    // 2D-in-3D optical path schematic for SOKKIA B20 automatic compensator
+    ctx.fillStyle=dark?'#E2E8F0':'#0F172A'; ctx.font='bold 14px sans-serif';
+    ctx.fillText('索佳 B20 自动安平水准仪 · 补偿器光路原理 (d = f·tanα = s·tanβ, n = f/s)', 28, 38);
+    const cy=H/2+15;
+    // Tilted telescope outline
+    ctx.save(); ctx.translate(W/2,cy); ctx.rotate(0.08);
+    ctx.strokeStyle='#1D4ED8'; ctx.lineWidth=3; ctx.strokeRect(-220,-52,440,104);
+    ctx.fillStyle='rgba(29,78,216,.12)'; ctx.fillRect(-220,-52,440,104);
+    // Objective lens
+    ctx.fillStyle='#0284C7'; ctx.fillRect(-210,-40,10,80);
+    ctx.fillStyle=dark?'#E2E8F0':'#0F172A'; ctx.font='bold 12px sans-serif';
+    ctx.fillText('物镜',-215,-60); ctx.fillText('补偿器 (吊丝)',40,-60); ctx.fillText('十字丝分划板',165,-60);
+    // Compensator prism
+    ctx.fillStyle='#059669'; ctx.beginPath(); ctx.moveTo(55,-26); ctx.lineTo(85,0); ctx.lineTo(55,26); ctx.closePath(); ctx.fill();
+    // Crosshair
+    ctx.strokeStyle='#DC2626'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(205,-34); ctx.lineTo(205,34); ctx.stroke();
+    ctx.restore();
+    // Horizontal ray -> bends to crosshair
+    ctx.strokeStyle='#D97706'; ctx.lineWidth=2.6; ctx.beginPath();
+    ctx.moveTo(60,cy); ctx.lineTo(W/2+70,cy); ctx.lineTo(W/2+202,cy+16); ctx.stroke();
+    ctx.fillStyle='#D97706'; ctx.font='bold 12px sans-serif';
+    ctx.fillText('水平光线 (进入物镜)',66,cy-10);
+    ctx.fillText('偏转角 β = n·α',W/2+92,cy-12);
+    ctx.restore(); return;
+  }
+
+  const cyaw=Math.cos(S.cam.yaw), syaw=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cyaw+z*syaw, z1=-x*syaw+z*cyaw, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(760/(760+z2+280))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+20+y2*s};};
+  const line=(a,b,col,lw)=>{const p1=proj(...a),p2=proj(...b);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();};
+  const box=(x0,y0,z0,x1,y1,z1,fill,st)=>{
+    const f=[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], t=[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], r=[[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]];
+    [f,t,r].forEach(pts=>{const q=pts.map(a=>proj(...a));ctx.beginPath();q.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=st;ctx.lineWidth=1.4;ctx.stroke();});
+  };
+  // Tripod legs
+  [[70,-165,50],[-70,-165,50],[0,-165,-75]].forEach(pt=>line([0,-40,0],pt,dark?'#94A3B8':'#475569',4));
+  // Tribrach base & 3 foot screws
+  box(-45,-40,-35,45,-25,35,'rgba(100,116,139,.35)',dark?'#CBD5E1':'#334155');
+  [[-28,-25,22],[28,-25,22],[0,-25,-22]].forEach(([x,y,z])=>{line([x,y,z],[x,y+18,z],'#D97706',7);});
+  // Main DS3 telescope body
+  box(-95,8,-20,95,52,20,'rgba(29,78,216,.28)','#1D4ED8');
+  // Objective & eyepiece caps
+  box(-110,12,-16,-95,48,16,'rgba(2,132,199,.45)','#0284C7');
+  box(95,18,-12,115,42,12,'rgba(15,23,42,.45)',dark?'#E2E8F0':'#0F172A');
+  // Tubular level bubble on side
+  box(-45,22,20,45,38,34,'rgba(5,150,105,.32)','#059669');
+  // Circular level bubble on base
+  const cb=proj(32,-6,24); ctx.fillStyle='#84CC16'; ctx.beginPath(); ctx.arc(cb.x,cb.y,9,0,Math.PI*2); ctx.fill();
+  // Optical sightline
+  line([-180,30,0],[180,30,0],'#DC2626',1.6);
+  // Labels
+  ctx.fillStyle=dark?'#E2E8F0':'#0F172A'; ctx.font='bold 12px sans-serif';
+  const lbl=(pt,txt)=>{const q=proj(...pt);ctx.fillText(txt,q.x+5,q.y-4);};
+  lbl([-112,56,0],'物镜'); lbl([98,48,0],'目镜'); lbl([-20,46,34],'符合管水准器'); lbl([38,-2,28],'圆水准器'); lbl([-55,-20,24],'基座脚螺旋'); lbl([0,66,0],'DS3 望远镜');
+  ctx.restore();
+}
+
+function render(){
+  const p=S.p, r=calc(p);
+  document.getElementById('in-a').value=p.a; document.getElementById('v-a').textContent=p.a.toFixed(3);
+  document.getElementById('in-b').value=p.b; document.getElementById('v-b').textContent=p.b.toFixed(3);
+  document.getElementById('in-ha').value=p.ha;
+  document.getElementById('in-chk').value=p.chk;
+  document.getElementById('in-s1').value=p.s1; document.getElementById('v-s1').textContent=p.s1;
+  document.getElementById('in-s2').value=p.s2; document.getElementById('v-s2').textContent=p.s2;
+  document.getElementById('in-mt').value=p.mt; document.getElementById('v-mt').textContent=p.mt;
+  document.getElementById('in-th').value=p.th; document.getElementById('v-th').textContent=p.th.toFixed(1);
+  document.getElementById('in-da').value=p.da; document.getElementById('v-da').textContent=p.da;
+  document.getElementById('in-db').value=p.db; document.getElementById('v-db').textContent=p.db;
+
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.querySelectorAll('[data-face]').forEach(b=>b.classList.toggle('active',b.dataset.face===p.face));
+  document.getElementById('btn-mask').classList.toggle('mask-on',S.mask);
+  const lb=document.getElementById('lvl-badge');
+  lb.textContent=r.levelOk?'精平完成 ✓':'气泡未居中!';
+  lb.className=`badge ${r.levelOk?'b-ok':'b-err'}`;
+  document.getElementById('top-badges').innerHTML=`<span class="badge ${r.levelOk?'b-ok':'b-err'}">${r.levelOk?'精平 ✓':'未整平!'}</span><span class="badge b-info tnum">hAB=${mk((r.hAB>=0?'+':'')+r.hAB.toFixed(3))}m</span>`;
+  document.getElementById('lbl-3d-mode').textContent=S.autoMode?'索佳 B20 自动安平补偿器光路原理':'3D DS3 微倾水准仪结构模型';
+
+  const m=s=>S.mask?'<span class="curtain">点击揭晓</span>':s;
+  document.getElementById('readout-strip').innerHTML=`<strong>核心结果：</strong><span class="fp">h<sub>AB</sub>=${m((r.hAB>=0?'+':'')+r.hAB.toFixed(3)+'m')}</span><span class="fp">H<sub>i</sub>=${m(r.Hi.toFixed(3)+'m')}</span><span class="fp">H<sub>B</sub>=${m(r.hB.toFixed(3)+'m')}</span><span class="fp">倾角差=${m(r.tiltErr_mm.toFixed(2)+'mm')}</span>`;
+
+  const rows=[
+    ['高差法计算 h<sub>AB</sub>','a − b',`${p.a.toFixed(3)} − ${p.b.toFixed(3)}`,m(`${(r.hAB>=0?'+':'')+r.hAB.toFixed(3)} m`)],
+    ['视线高法 H<sub>i</sub>','H<sub>A</sub> + a',`${p.ha.toFixed(3)} + ${p.a.toFixed(3)}`,m(`${r.Hi.toFixed(3)} m`)],
+    ['前视点高程 H<sub>B</sub>','H<sub>i</sub> − b (或 H<sub>A</sub>+h<sub>AB</sub>)',`${r.Hi.toFixed(3)} − ${p.b.toFixed(3)}`,m(`${r.hB.toFixed(3)} m`)],
+    ['双面尺红面校核','(a<sub>红</sub>−b<sub>红</sub>)+0.100',`(${r.aRed.toFixed(3)}−${r.bRed.toFixed(3)})+0.100`,m(`${(r.hRed>=0?'+':'')+r.hRed.toFixed(3)} m`)],
+    ['扶尺倾斜误差 Δb','b′(1 − cosθ)',`b′=${p.b.toFixed(3)}m, θ=${p.th}°`,m(`${r.tiltErr_mm.toFixed(2)} mm`)],
+    ['残余球气差 f<sub>净</sub>','0.43(D<sub>前</sub>²−D<sub>后</sub>²)/R',`D前=${p.db}m, D后=${p.da}m`,m(`${r.fNet_mm.toFixed(3)} mm`)],
+    ['照准中误差 m<sub>照</sub>','±(60″/28)·(D<sub>前</sub>/ρ″)',`D=${p.db}m`,m(`±${r.mSight_mm.toFixed(2)} mm`)]
+  ];
+  document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>计算项</th><th>公式</th><th>代入数值</th><th>结果</th></tr></thead><tbody>${rows.map(w=>`<tr><td class="hl">${w[0]}</td><td>${w[1]}</td><td style="font-size:11px">${S.mask?'···':w[2]}</td><td class="mono">${w[3]}</td></tr>`).join('')}</tbody>`;
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('em_c_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-face]').forEach(b=>b.addEventListener('click',()=>{S.p.face=b.dataset.face;render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  const bind=(id,k,n=true)=>document.getElementById(id).addEventListener('input',e=>{S.pre=null;S.p[k]=n?Number(e.target.value):e.target.value;render();});
+  bind('in-a','a');bind('in-b','b');bind('in-ha','ha');bind('in-chk','chk',false);bind('in-s1','s1');bind('in-s2','s2');bind('in-mt','mt');bind('in-th','th');bind('in-da','da');bind('in-db','db');
+  document.getElementById('btn-autolvl').addEventListener('click',()=>{S.p.s1=0;S.p.s2=0;S.p.mt=0;render();});
+  document.getElementById('btn-rand').addEventListener('click',()=>{S.pre=null;S.p.a=+(0.5+Math.random()*1.9).toFixed(3);S.p.b=+(0.5+Math.random()*1.9).toFixed(3);S.mask=true;render();});
+  document.getElementById('chk-auto').addEventListener('change',e=>{S.autoMode=e.target.checked;draw3D();render();});
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.55,pitch:0.32,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.8,1.1);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>

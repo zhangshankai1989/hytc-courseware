@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第2章 2.5 · 连续水准外业与水准路线平差</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(29,78,216,.05);--accent:#1D4ED8;--accent-soft:rgba(29,78,216,.11);--aura-1:rgba(29,78,216,.13);--aura-2:rgba(13,148,136,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(96,165,250,.05);--accent:#60A5FA;--accent-soft:rgba(96,165,250,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#1D4ED8,#0D9488);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{color:#0F172A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-err{background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.6px;min-width:580px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:5px 5px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+table.sched tr.sum td{background:var(--card-soft);font-weight:800}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.f label{display:flex;justify-content:space-between;font-size:11.6px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select,.f input[type="number"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:5px 7px;background:var(--card);font-weight:600;font-size:12.5px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:11.5px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .sb.active{color:#0F172A}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.tipbox.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+.bar-track{height:9px;border-radius:99px;background:var(--card-muted);overflow:hidden;margin-top:5px}
+.bar-fill{height:100%;transition:width .2s}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">2.5</div>
+    <div>
+      <h1>连续水准外业与水准路线平差 <span class="pill">第2章 · 内外业计算 · PPT 同步精讲</span></h1>
+      <div class="sub">附合/闭合/支水准路线 · 转点 TP 传递高程 · 闭合差整数毫米严格配平 · 平原/山区限差判定</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="attach" type="button">① PPT 附合水准平差原例</button>
+    <button class="chip" data-pre="field" type="button">② PPT 5站连续水准外业手簿</button>
+    <button class="chip" data-pre="closed" type="button">③ 闭合水准路线平差 (按站数 n)</button>
+    <button class="chip" data-pre="over" type="button">④ 闭合差超限警报 (触发重测)</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 路线纵断面与拓扑</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 地形走廊传递高程</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass">3D 多站水准测量高程走廊（转点 TP 尺垫传递高程）</span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 观察各测段高差起伏</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#1D4ED8"></span>已知水准点 BM</span>
+        <span class="lg-i"><span class="lg-d" style="background:#0D9488"></span>平差后高程线</span>
+        <span class="lg-i"><span class="lg-d" style="background:#D97706"></span>观测路线 / 改正数 v<sub>hi</sub></span>
+        <span class="lg-i"><span class="lg-d" style="background:#DC2626"></span>高差闭合差 f<sub>h</sub></span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)" id="tbl-title">水准路线内业平差计算表（点击「讲课遮罩」隐藏计算答案）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 参数与限差</button>
+        <button class="tb" data-tab="c" type="button">2. 规范与勘误速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>路线类型与地形限差</span><span class="badge b-ok tnum" id="tol-lbl">合格</span></div>
+          <div class="seg" style="margin-bottom:8px">
+            <button class="sb active" data-rtype="attach" type="button">附合水准路线</button>
+            <button class="sb" data-rtype="closed" type="button">闭合水准路线</button>
+          </div>
+          <div class="seg">
+            <button class="sb active" data-terrain="plain" type="button">平原 ±40√L (mm)</button>
+            <button class="sb" data-terrain="mtn" type="button">山区 ±12√n (mm)</button>
+          </div>
+          <div class="bar-track"><div id="fh-bar" class="bar-fill" style="width:25%;background:#059669"></div></div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between">
+            <span id="fh-now" class="tnum">|fh|=25mm</span>
+            <span id="fh-lim" class="tnum">容许 ±100mm</span>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>已知起点 / 终点高程 (m)</span></div>
+          <div class="g2">
+            <div class="f"><label><span>起点 H<sub>始</sub> (BM.A)</span></label><input id="in-hs" type="number" step="0.001" value="6.543"></div>
+            <div class="f"><label><span>终点 H<sub>终</sub> (BM.B)</span></label><input id="in-he" type="number" step="0.001" value="9.578"></div>
+          </div>
+        </div>
+
+        <div class="grp" id="seg-ctrls">
+          <div class="gt"><span>各测段观测高差 h<sub>i</sub> 与长度 L<sub>i</sub> / 站数 n<sub>i</sub></span></div>
+          <div class="g2" style="margin-bottom:7px">
+            <div class="f"><label><span>段1 h<sub>1</sub> (m)</span><span class="val" id="v-h0">+1.331</span></label><input id="in-h0" type="number" step="0.001" value="1.331"></div>
+            <div class="f"><label><span>段1 L<sub>1</sub> (km)</span></label><input id="in-l0" type="number" step="0.05" min="0.1" value="0.60"></div>
+          </div>
+          <div class="g2" style="margin-bottom:7px">
+            <div class="f"><label><span>段2 h<sub>2</sub> (m)</span><span class="val" id="v-h1">+1.813</span></label><input id="in-h1" type="number" step="0.001" value="1.813"></div>
+            <div class="f"><label><span>段2 L<sub>2</sub> (km)</span></label><input id="in-l1" type="number" step="0.05" min="0.1" value="2.00"></div>
+          </div>
+          <div class="g2" style="margin-bottom:7px">
+            <div class="f"><label><span>段3 h<sub>3</sub> (m)</span><span class="val" id="v-h2">-1.424</span></label><input id="in-h2" type="number" step="0.001" value="-1.424"></div>
+            <div class="f"><label><span>段3 L<sub>3</sub> (km)</span></label><input id="in-l2" type="number" step="0.05" min="0.1" value="1.60"></div>
+          </div>
+          <div class="g2">
+            <div class="f"><label><span>段4 h<sub>4</sub> (m)</span><span class="val" id="v-h3">+1.340</span></label><input id="in-h3" type="number" step="0.001" value="1.340"></div>
+            <div class="f"><label><span>段4 L<sub>4</sub> (km)</span></label><input id="in-l3" type="number" step="0.05" min="0.1" value="2.05"></div>
+          </div>
+          <div style="font-size:11.2px;color:var(--muted);margin-top:7px">提示：在预设 ② 下，主表自动切换为 PPT 第 43 页 5 站连续水准外业手簿检核。</div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>路线类型</th><th>高差闭合差 f<sub>h</sub> 公式</th></tr></thead>
+          <tbody>
+            <tr><td><strong>附合水准路线</strong></td><td class="tnum">f<sub>h</sub> = ∑h<sub>测</sub> − (H<sub>终</sub> − H<sub>始</sub>)</td></tr>
+            <tr><td><strong>闭合水准路线</strong></td><td class="tnum">f<sub>h</sub> = ∑h<sub>测</sub></td></tr>
+            <tr><td><strong>支水准路线</strong></td><td class="tnum">f<sub>h</sub> = ∑h<sub>往</sub> + ∑h<sub>返</sub></td></tr>
+            <tr><td><strong>普通水准限差</strong></td><td class="tnum">平原 ±40√L；山区 ±12√n (mm)</td></tr>
+            <tr><td><strong>改正数分配</strong></td><td class="tnum">v<sub>hi</sub> = −(f<sub>h</sub>/∑L)·L<sub>i</sub>（取整保证 ∑v=−f<sub>h</sub>）</td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox warn">
+          <strong>📌 PPT 原例勘误提醒（非常重要！）：</strong><br>
+          • <strong>附合水准路线原例（第50–56页）：</strong>示意图给出 <code>h2 = +1.813m</code>，合计 <code>∑h测 = +3.060m</code>，<code>fh = +25mm</code>；但第51页原始表格误印为 <code>+1.831m</code>（若按1.831则 ∑h=+3.078 不符）。本课件严格采用正确的 <strong>+1.813m</strong>，按最大边长配平余数得改正数 <code>[-2, -8, -6, -9]mm</code>、高程 <code>7.872 / 9.677 / 8.247m</code>（PPT 手算将 −1mm 放在 L3=1.60km 上得 <code>[-2, -8, -7, -8]mm</code>、<code>8.246m</code>，均满足严密闭合）。
+        </div>
+        <div class="tipbox">
+          <strong>🔄 连续水准外业手簿检核（第43页）：</strong><br>
+          <code>∑a = 6.607m</code>，<code>∑b = 6.178m</code> → <code>∑a−∑b = +0.429m</code><br>
+          <code>∑h+ = 1.365</code>，<code>∑h− = 0.936</code> → <code>∑h = +0.429m</code><br>
+          <code>HB − HA = 19.582 − 19.153 = +0.429m</code>（三项完全相等 ✓）
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const FIELD_BOOK = [
+  { st:'1', from:'BM.A', to:'TP.1', a:1.632, b:1.271, H0:19.153 },
+  { st:'2', from:'TP.1', to:'TP.2', a:1.862, b:0.952 },
+  { st:'3', from:'TP.2', to:'TP.3', a:1.346, b:1.252 },
+  { st:'4', from:'TP.3', to:'TP.4', a:0.931, b:1.478 },
+  { st:'5', from:'TP.4', to:'B',    a:0.836, b:1.225 }
+];
+const PRESETS = {
+  attach: { mode:'adjust', rtype:'attach', terrain:'plain', hs:6.543, he:9.578, pts:['BM.A','1','2','3','BM.B'], h:[1.331,1.813,-1.424,1.340], L:[0.60,2.00,1.60,2.05], n:[4,14,10,14] },
+  field:  { mode:'field',  rtype:'attach', terrain:'plain', hs:6.543, he:9.578, pts:['BM.A','1','2','3','BM.B'], h:[1.331,1.813,-1.424,1.340], L:[0.60,2.00,1.60,2.05], n:[4,14,10,14] },
+  closed: { mode:'adjust', rtype:'closed', terrain:'mtn',   hs:42.310,he:42.310,pts:['BM1','1','2','3','BM1'],   h:[1.245,0.882,-1.654,-0.451],L:[0.40,0.60,0.50,0.50], n:[4,6,5,5] },
+  over:   { mode:'adjust', rtype:'attach', terrain:'plain', hs:6.543, he:9.578, pts:['BM.A','1','2','3','BM.B'], h:[1.331,1.928,-1.424,1.340], L:[0.60,2.00,1.60,2.05], n:[4,14,10,14] }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 转点 TP（Turning Point）在连续水准测量中的作用是？', o:['必须永久保存','只起传递高程作用，需放尺垫','用于测量水平角','只作为终点'], a:1, e:'转点是分段设站时临时加设的立尺点，仅起传递高程作用，必须放置尺垫并踩实。', pre:'field' },
+  { id:'q2', s:'2. PPT 附合水准原例 ∑h测=+3.060m，HA=6.543m，HB=9.578m，则闭合差 fh =？', o:['−25 mm','+25 mm','+100 mm','0 mm'], a:1, e:'fh = ∑h测 − (HB−HA) = 3.060 − (9.578−6.543) = 3.060 − 3.035 = +0.025m = +25mm。', pre:'attach' },
+  { id:'q3', s:'3. 该附合水准路线总长 ∑L=6.25km，平原地区高差闭合差容许值 fh容 为？', o:['±40 mm','±100 mm','±25 mm','±250 mm'], a:1, e:'平原地区普通水准 fh容 = ±40√L = ±40×√6.25 = ±40×2.5 = ±100mm。|fh|=25mm≤100mm 合格！', pre:'attach' },
+  { id:'q4', s:'4. 闭合差调整时，各测段高差改正数 vhi 的分配原则是？', o:['与路线长度（或站数）成正比，与 fh 同号','与路线长度成正比，与 fh 反号','所有测段强制相等','只改最后一站'], a:1, e:'改正数必须与闭合差反号以抵消误差，并按各测段长度 L（或站数 n）比例分配，整数取舍后确保 ∑vhi = −fh。', pre:'over' }
+];
+
+const S = {
+  theme:(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'attach', p:JSON.parse(JSON.stringify(PRESETS.attach)),
+  cam:{yaw:-0.35,pitch:0.32,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function calcAdjust(p){
+  const sumL = p.L.reduce((a,b)=>a+b,0);
+  const sumN = p.n.reduce((a,b)=>a+b,0);
+  const sumH = Math.round(p.h.reduce((a,b)=>a+b,0)*1000)/1000;
+  const theo = p.rtype==='closed' ? 0 : (p.he - p.hs);
+  const fh_mm = Math.round((sumH - theo)*1000);
+  const tol_mm = p.terrain==='plain' ? Math.round(40*Math.sqrt(sumL)) : Math.round(12*Math.sqrt(sumN));
+  const ok = Math.abs(fh_mm) <= tol_mm;
+  // Distribute integer mm strictly summing to -fh_mm
+  const weights = p.terrain==='plain' ? p.L : p.n;
+  const sumW = weights.reduce((a,b)=>a+b,0);
+  const v_mm = weights.map(w=>Math.round((-fh_mm)*w/sumW));
+  let diff = (-fh_mm) - v_mm.reduce((a,b)=>a+b,0);
+  if(diff!==0){
+    let maxIdx=0; weights.forEach((w,i)=>{if(w>weights[maxIdx])maxIdx=i;});
+    v_mm[maxIdx] += diff;
+  }
+  const hAdj = p.h.map((h,i)=>Math.round((h*1000 + v_mm[i]))/1000);
+  const Hraw = [p.hs], Hadj = [p.hs];
+  for(let i=0;i<p.h.length;i++){
+    Hraw.push(Math.round((Hraw[i]+p.h[i])*1000)/1000);
+    Hadj.push(Math.round((Hadj[i]+hAdj[i])*1000)/1000);
+  }
+  return { sumL, sumN, sumH, theo, fh_mm, tol_mm, ok, v_mm, hAdj, Hraw, Hadj };
+}
+
+function draw2D(){
+  const svg=document.getElementById('svg-2d'); svg.innerHTML='';
+  const p=S.p, r=calcAdjust(p), dark=S.theme==='dark';
+  const ink=dark?'#E2E8F0':'#0F172A', sub=dark?'#94A3B8':'#475569';
+  const bgC=dark?'#132038':'#F8FAFC';
+
+  svg.appendChild(se('text',{x:16,y:22,fill:ink,'font-size':12,'font-weight':800},p.mode==='field'?'PPT 5站连续水准测量纵断面（BM.A 19.153 → TP1~4 → B 19.582）':`${p.rtype==='closed'?'闭合':'附合'}水准路线平差纵断面与闭合差放大示意`));
+  svg.appendChild(se('rect',{x:16,y:34,width:668,height:278,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+
+  let pts, Hs, labels, Ls;
+  if(p.mode==='field'){
+    pts=[0,1,2,3,4,5];
+    Hs=[19.153]; FIELD_BOOK.forEach(s=>Hs.push(+(Hs[Hs.length-1]+(s.a-s.b)).toFixed(3)));
+    labels=['BM.A','TP.1','TP.2','TP.3','TP.4','B'];
+    Ls=[1,1,1,1,1];
+  } else {
+    pts=[0,1,2,3,4];
+    Hs=r.Hadj;
+    labels=p.rtype==='closed'?['BM1','1','2','3','BM1′']:p.pts;
+    Ls=p.L;
+  }
+
+  const hMin=Math.min(...Hs)-0.6, hMax=Math.max(...Hs)+0.6;
+  const x0=68, xW=564, y0=74, yH=196;
+  const totL=Ls.reduce((a,b)=>a+b,0);
+  const xs=[x0]; let acc=0;
+  Ls.forEach(l=>{acc+=l; xs.push(x0 + acc/totL*xW);});
+  const hy=h=>y0 + yH - (h-hMin)/(hMax-hMin)*yH;
+
+  // Grid lines
+  for(let k=0;k<=4;k++){
+    const yy=y0 + k*yH/4;
+    svg.appendChild(se('line',{x1:x0-10,y1:yy,x2:x0+xW+10,y2:yy,stroke:dark?'#1E293B':'#E2E8F0','stroke-width':1}));
+  }
+  // Adjusted profile polyline
+  const pathPts = Hs.map((h,i)=>`${xs[i]},${hy(h)}`).join(' ');
+  svg.appendChild(se('polyline',{points:pathPts,fill:'none',stroke:'#0D9488','stroke-width':3}));
+
+  // If adjust mode, draw exaggerated raw error line & fh bar
+  if(p.mode==='adjust'){
+    const rawPts = r.Hraw.map((h,i)=>`${xs[i]},${hy(h) - clamp((h-Hs[i])*420,-42,42)}`).join(' ');
+    svg.appendChild(se('polyline',{points:rawPts,fill:'none',stroke:'#DC2626','stroke-width':1.8,'stroke-dasharray':'6,3'}));
+    // Closing error marker at end
+    const ex=xs[4], eyA=hy(Hs[4]), eyR=eyA - clamp(r.fh_mm*0.45,-40,40);
+    svg.appendChild(se('line',{x1:ex+8,y1:eyA,x2:ex+8,y2:eyR,stroke:'#DC2626','stroke-width':3}));
+    svg.appendChild(se('text',{x:ex-4,y:Math.min(eyA,eyR)-10,'text-anchor':'end',fill:'#DC2626','font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`fh=${r.fh_mm>=0?'+':''}${mk(r.fh_mm)}mm (放大)`));
+  }
+
+  // Points & segment annotations
+  Hs.forEach((h,i)=>{
+    const isBM = i===0 || i===Hs.length-1;
+    svg.appendChild(se('circle',{cx:xs[i],cy:hy(h),r:isBM?6.5:5,fill:isBM?'#1D4ED8':'#0D9488',stroke:'#fff','stroke-width':1.6}));
+    svg.appendChild(se('text',{x:xs[i],y:hy(h)-12,'text-anchor':'middle',fill:ink,'font-size':10.5,'font-weight':800},labels[i]));
+    svg.appendChild(se('text',{x:xs[i],y:hy(h)+20,'text-anchor':'middle',fill:isBM?'#1D4ED8':'#0D9488','font-size':10,'font-weight':700,'font-family':'var(--font-mono)'},isBM?h.toFixed(3):mk(h.toFixed(3))));
+    if(i<Ls.length && p.mode==='adjust'){
+      const mx=(xs[i]+xs[i+1])/2, my=(hy(Hs[i])+hy(Hs[i+1]))/2;
+      svg.appendChild(se('text',{x:mx,y:my+14,'text-anchor':'middle',fill:'#D97706','font-size':9.5,'font-weight':800,'font-family':'var(--font-mono)'},`v=${mk((r.v_mm[i]>=0?'+':'')+r.v_mm[i])}mm`));
+      svg.appendChild(se('text',{x:mx,y:296,'text-anchor':'middle',fill:sub,'font-size':9.8,'font-weight':700,'font-family':'var(--font-mono)'},p.terrain==='plain'?`L=${Ls[i].toFixed(2)}km`:`n=${p.n[i]}站`));
+    }
+  });
+
+  // Bottom bar: route topology & limit status
+  svg.appendChild(se('rect',{x:16,y:324,width:668,height:76,rx:10,fill:dark?'#0F172A':'#FFFFFF',stroke:p.mode==='field'?'#059669':(r.ok?'#059669':'#DC2626'),'stroke-width':1.3}));
+  if(p.mode==='field'){
+    svg.appendChild(se('text',{x:32,y:350,fill:'#059669','font-size':12,'font-weight':800},'外业手簿三项检核：∑a − ∑b = ∑h = H终 − H始 ✓'));
+    svg.appendChild(se('text',{x:32,y:376,fill:ink,'font-size':11.5,'font-weight':700,'font-family':'var(--font-mono)'},`∑a = 6.607m    ∑b = 6.178m    ∑a−∑b = ${mk('+0.429')}m    ∑h = ${mk('+0.429')}m    HB = ${mk('19.582')}m`));
+  } else {
+    svg.appendChild(se('text',{x:32,y:350,fill:r.ok?'#059669':'#DC2626','font-size':12,'font-weight':800},`限差判定：|fh| = ${mk(Math.abs(r.fh_mm))}mm ${r.ok?'≤':'>'} fh容 = ±${r.tol_mm}mm → ${r.ok?'合格，准予平差 ✓':'超限！必须检查或重测外业！'}`));
+    svg.appendChild(se('text',{x:32,y:376,fill:ink,'font-size':11.2,'font-weight':700,'font-family':'var(--font-mono)'},`∑${p.terrain==='plain'?'L='+r.sumL.toFixed(2)+'km':'n='+r.sumN+'站'}   ∑h测=${r.sumH>=0?'+':''}${r.sumH.toFixed(3)}m   ∑h理=${r.theo>=0?'+':''}${r.theo.toFixed(3)}m   ∑v=${mk(-r.fh_mm)}mm`));
+  }
+}
+
+function draw3D(){
+  const cv=document.getElementById('c3d');
+  const dpr=Math.min(window.devicePixelRatio||1,2), rc=cv.getBoundingClientRect();
+  if(rc.width<10)return;
+  cv.width=Math.round(rc.width*dpr); cv.height=Math.round(rc.height*dpr);
+  const ctx=cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark';
+  ctx.fillStyle=dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+  const cy=Math.cos(S.cam.yaw), sy=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cy+z*sy, z1=-x*sy+z*cy, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(760/(760+z2+280))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+40+y2*s};};
+  const r=calcAdjust(S.p), Hs=S.p.mode==='field'?[19.153,19.514,20.424,20.518,19.971,19.582]:r.Hadj;
+  const hMin=Math.min(...Hs)-0.5;
+  const pts=Hs.map((h,i)=>{const t=i/(Hs.length-1);const x=-210+t*420;const z=Math.sin(t*Math.PI*1.3)*45;const y=(h-hMin)*38;return{x,y,z,h,i};});
+
+  // Ground datum plane
+  const gp=[[-250,0,-90],[250,0,-90],[250,0,90],[-250,0,90]].map(a=>proj(...a));
+  ctx.beginPath(); gp.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)); ctx.closePath();
+  ctx.fillStyle=dark?'rgba(148,163,184,.08)':'rgba(15,23,42,.05)'; ctx.fill();
+
+  // Draw pillars & sightlines between stations
+  pts.forEach((pt,i)=>{
+    const b=proj(pt.x,0,pt.z), top=proj(pt.x,pt.y,pt.z);
+    ctx.strokeStyle=(i===0||i===pts.length-1)?'#1D4ED8':'#0D9488'; ctx.lineWidth=8;
+    ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(top.x,top.y); ctx.stroke();
+    // Staff above point
+    const sTop=proj(pt.x,pt.y+36,pt.z);
+    ctx.strokeStyle='#DC2626'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(top.x,top.y); ctx.lineTo(sTop.x,sTop.y); ctx.stroke();
+    ctx.fillStyle=dark?'#E2E8F0':'#0F172A'; ctx.font='bold 11px sans-serif';
+    ctx.fillText(S.p.mode==='field'?['BM.A','TP1','TP2','TP3','TP4','B'][i]:S.p.pts[i],top.x-14,top.y-42);
+    if(i<pts.length-1){
+      const n=pts[i+1];
+      const ly=Math.max(pt.y,n.y)+26;
+      const p1=proj(pt.x,ly,pt.z), p2=proj(n.x,ly,n.z);
+      ctx.strokeStyle='#D97706'; ctx.lineWidth=2; ctx.setLineDash([5,3]);
+      ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y); ctx.stroke(); ctx.setLineDash([]);
+      const mp=proj((pt.x+n.x)/2,ly,(pt.z+n.z)/2);
+      ctx.fillStyle='#1D4ED8'; ctx.beginPath(); ctx.arc(mp.x,mp.y,5,0,Math.PI*2); ctx.fill();
+    }
+  });
+  ctx.restore();
+}
+
+function render(){
+  const p=S.p, r=calcAdjust(p);
+  document.getElementById('in-hs').value=p.hs;
+  document.getElementById('in-he').value=p.he;
+  for(let i=0;i<4;i++){
+    document.getElementById(`in-h${i}`).value=p.h[i];
+    document.getElementById(`v-h${i}`).textContent=(p.h[i]>=0?'+':'')+p.h[i].toFixed(3);
+    document.getElementById(`in-l${i}`).value=p.L[i];
+  }
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.querySelectorAll('[data-rtype]').forEach(b=>b.classList.toggle('active',b.dataset.rtype===p.rtype));
+  document.querySelectorAll('[data-terrain]').forEach(b=>b.classList.toggle('active',b.dataset.terrain===p.terrain));
+  document.getElementById('btn-mask').classList.toggle('mask-on',S.mask);
+
+  const tl=document.getElementById('tol-lbl');
+  tl.textContent=p.mode==='field'?'外业检核 ✓':(r.ok?'合格 ✓':'超限重测!');
+  tl.className=`badge tnum ${p.mode==='field'||r.ok?'b-ok':'b-err'}`;
+  document.getElementById('fh-bar').style.width=`${clamp(Math.abs(r.fh_mm)/r.tol_mm*100,4,100)}%`;
+  document.getElementById('fh-bar').style.background=r.ok?'#059669':'#DC2626';
+  document.getElementById('fh-now').textContent=`|fh|=${Math.abs(r.fh_mm)}mm`;
+  document.getElementById('fh-lim').textContent=`容许 ±${r.tol_mm}mm`;
+  document.getElementById('top-badges').innerHTML=`<span class="badge ${r.ok?'b-ok':'b-err'} tnum">fh=${r.fh_mm>=0?'+':''}${mk(r.fh_mm)}mm</span><span class="badge b-info tnum">容许±${r.tol_mm}mm</span>`;
+
+  const m=s=>S.mask?'<span class="curtain">点击揭晓</span>':s;
+  if(p.mode==='field'){
+    document.getElementById('tbl-title').textContent='PPT 5站连续水准外业手簿（第43页原例）';
+    document.getElementById('readout-strip').innerHTML=`<strong>检核：</strong><span class="fp">∑a=6.607</span><span class="fp">∑b=6.178</span><span class="fp">∑h=${m('+0.429m')}</span><span class="fp">H<sub>B</sub>=${m('19.582m')}</span>`;
+    let Hcur=19.153, sa=0, sb=0, sp=0, sm=0;
+    const rows=FIELD_BOOK.map(s=>{
+      const dh=+(s.a-s.b).toFixed(3); sa+=s.a; sb+=s.b; if(dh>=0)sp+=dh; else sm-=dh;
+      const Hprev=Hcur; Hcur=+(Hcur+dh).toFixed(3);
+      return `<tr><td class="hl">${s.st}</td><td>${s.from}→${s.to}</td><td class="mono">${s.a.toFixed(3)}</td><td class="mono">${s.b.toFixed(3)}</td><td class="mono">${dh>=0?m('+'+dh.toFixed(3)):''}</td><td class="mono">${dh<0?m(dh.toFixed(3)):''}</td><td class="mono">${m(Hcur.toFixed(3))}</td></tr>`;
+    }).join('');
+    document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>测站</th><th>测点</th><th>后视 a</th><th>前视 b</th><th>高差 +</th><th>高差 −</th><th>高程 H (m)</th></tr></thead><tbody>${rows}<tr class="sum"><td colspan="2">计算检核 ∑</td><td class="mono">${sa.toFixed(3)}</td><td class="mono">${sb.toFixed(3)}</td><td class="mono">${sp.toFixed(3)}</td><td class="mono">${sm.toFixed(3)}</td><td class="mono">Δ=${m('+0.429')}</td></tr></tbody>`;
+  } else {
+    document.getElementById('tbl-title').textContent='水准路线内业平差计算表（整数 mm 严格配平）';
+    document.getElementById('readout-strip').innerHTML=`<strong>平差摘要：</strong><span class="fp">∑L=${r.sumL.toFixed(2)}km</span><span class="fp">f<sub>h</sub>=${m((r.fh_mm>=0?'+':'')+r.fh_mm+'mm')}</span><span class="fp">f<sub>h容</sub>=±${r.tol_mm}mm</span><span class="fp">终算H=${m(r.Hadj[4].toFixed(3)+'m')}</span>`;
+    const rows=p.h.map((h,i)=>`<tr><td class="hl">${p.pts[i]}→${p.pts[i+1]}</td><td class="mono">${p.terrain==='plain'?p.L[i].toFixed(2)+'km':p.n[i]+'站'}</td><td class="mono">${(h>=0?'+':'')+h.toFixed(3)}</td><td class="mono" style="color:#D97706">${m((r.v_mm[i]>=0?'+':'')+r.v_mm[i])}</td><td class="mono">${m((r.hAdj[i]>=0?'+':'')+r.hAdj[i].toFixed(3))}</td><td class="mono">${i===3?r.Hadj[i+1].toFixed(3):m(r.Hadj[i+1].toFixed(3))}</td></tr>`).join('');
+    document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>测段</th><th>${p.terrain==='plain'?'长度 L':'站数 n'}</th><th>观测高差 (m)</th><th>改正数 v (mm)</th><th>改正后高差 (m)</th><th>终点高程 H (m)</th></tr></thead><tbody>${rows}<tr class="sum"><td>合计 ∑</td><td class="mono">${p.terrain==='plain'?r.sumL.toFixed(2)+'km':r.sumN+'站'}</td><td class="mono">${(r.sumH>=0?'+':'')+r.sumH.toFixed(3)}</td><td class="mono">${m((-r.fh_mm>=0?'+':'')+(-r.fh_mm))}</td><td class="mono">${m((r.theo>=0?'+':'')+r.theo.toFixed(3))}</td><td class="mono">始${p.hs.toFixed(3)}</td></tr></tbody>`;
+  }
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p=JSON.parse(JSON.stringify(PRESETS[b.dataset.ql]));S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('em_c_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p=JSON.parse(JSON.stringify(PRESETS[b.dataset.pre]));render();}));
+  document.querySelectorAll('[data-rtype]').forEach(b=>b.addEventListener('click',()=>{S.p.mode='adjust';S.p.rtype=b.dataset.rtype;if(b.dataset.rtype==='closed')S.p.he=S.p.hs;render();}));
+  document.querySelectorAll('[data-terrain]').forEach(b=>b.addEventListener('click',()=>{S.p.mode='adjust';S.p.terrain=b.dataset.terrain;render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  document.getElementById('in-hs').addEventListener('input',e=>{S.p.mode='adjust';S.p.hs=Number(e.target.value)||0;if(S.p.rtype==='closed')S.p.he=S.p.hs;render();});
+  document.getElementById('in-he').addEventListener('input',e=>{S.p.mode='adjust';S.p.he=Number(e.target.value)||0;render();});
+  for(let i=0;i<4;i++){
+    document.getElementById(`in-h${i}`).addEventListener('input',e=>{S.pre=null;S.p.mode='adjust';S.p.h[i]=Number(e.target.value)||0;render();});
+    document.getElementById(`in-l${i}`).addEventListener('input',e=>{S.pre=null;S.p.mode='adjust';S.p.L[i]=Math.max(0.05,Number(e.target.value)||0.1);render();});
+  }
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.35,pitch:0.32,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.8,1.1);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第3章 3.4b · 方向观测法（全圆测回）与 2C 校核</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(2,132,199,.05);--accent:#0284C7;--accent-soft:rgba(2,132,199,.11);--aura-1:rgba(2,132,199,.13);--aura-2:rgba(37,99,235,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(56,189,248,.05);--accent:#38BDF8;--accent-soft:rgba(56,189,248,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0284C7,#2563EB);display:grid;place-items:center;color:#fff;font-weight:900;font-size:12.5px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{color:#0F172A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}.b-err{background:var(--err-bg);color:var(--err);border-color:var(--err-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.3px;min-width:600px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:4px 4px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.f label{display:flex;justify-content:space-between;font-size:11.6px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:11.5px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .sb.active{color:#0F172A}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.tipbox.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">3.4b</div>
+    <div>
+      <h1>方向观测法（全圆测回）与 2C 校核 <span class="pill">第3章 · 3.4.2 · PPT 同步精讲</span></h1>
+      <div class="sub">盘左 A→B→C→D→A(归零) · 盘右 A→D→C→B→A · 半测回归零差 · 2C 互差与 J2/J6 限差</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="ppt" type="button">① PPT 原例 (J6 · OA/OB/OC/OD)</button>
+    <button class="chip" data-pre="j2" type="button">② J2 精密等级切换 (限差更严)</button>
+    <button class="chip" data-pre="ret" type="button">③ 归零差超限演示 (24″ &gt; 18″)</button>
+    <button class="chip" data-pre="c2" type="button">④ 2C 互差超限演示 (J2 &gt; 18″)</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 全圆雷达与 2C 偏差</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 全圆测站视野</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass">3D 四方向全圆测回测站（点击右侧逐步播放观测顺序）</span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 盘左顺时针 → 盘右逆时针</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#0284C7"></span>盘左顺时针闭环</span>
+        <span class="lg-i"><span class="lg-d" style="background:#D97706"></span>盘右逆时针闭环</span>
+        <span class="lg-i"><span class="lg-d" style="background:#059669"></span>当前高亮目标 / 合格</span>
+        <span class="lg-i"><span class="lg-d" style="background:#DC2626"></span>2C / 归零超限</span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">方向观测法标准计算手簿（点击「讲课遮罩」隐藏答案）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 观测与限差</button>
+        <button class="tb" data-tab="c" type="button">2. 规范与公式速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>仪器精度等级</span><span class="badge b-info" id="lvl-lbl">DJ6</span></div>
+          <div class="seg">
+            <button class="sb active" data-inst="J6" type="button">DJ6 (归零≤18″, 互差≤24″)</button>
+            <button class="sb" data-inst="J2" type="button">DJ2 (归零≤12″, 2C≤18″)</button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>观测顺序动画演示</span><button id="btn-step" class="btn" type="button">▶ 播放盘左→盘右顺序</button></div>
+          <div id="step-lbl" style="font-size:12px;color:var(--accent);font-weight:700">当前步骤：全部总览（点击按钮逐步演示 10 步观测）</div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>微调关键误差项（秒）</span></div>
+          <div class="f" style="margin-bottom:8px">
+            <label><span>OA 归零读数偏移 Δ归零 (″)</span><span class="val" id="v-ret">-6</span></label>
+            <input id="in-ret" type="range" min="-30" max="30" step="2" value="-6">
+          </div>
+          <div class="f" style="margin-bottom:8px">
+            <label><span>OB 方向盘右偏差 (拉动 2C)</span><span class="val" id="v-ob2c">0</span></label>
+            <input id="in-ob2c" type="range" min="-30" max="30" step="2" value="0">
+          </div>
+          <div class="f">
+            <label><span>OD 方向盘右偏差 (拉动 2C)</span><span class="val" id="v-od2c">0</span></label>
+            <input id="in-od2c" type="range" min="-30" max="30" step="2" value="0">
+          </div>
+          <div style="font-size:11.3px;color:var(--muted);margin-top:6px">提示：拖大归零偏移或 2C 偏差即可实时触发 J6/J2 限差报警！</div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>限差与计算项目</th><th>DJ2</th><th>DJ6</th></tr></thead>
+          <tbody>
+            <tr><td><strong>半测回归零差</strong></td><td class="tnum">≤ 12″</td><td class="tnum">≤ 18″</td></tr>
+            <tr><td><strong>一测回内 2C 互差</strong></td><td class="tnum">≤ 18″</td><td class="tnum">不作要求</td></tr>
+            <tr><td><strong>各测回方向值互差</strong></td><td class="tnum">≤ 12″</td><td class="tnum">≤ 24″</td></tr>
+            <tr><td><strong>2C 计算公式</strong></td><td colspan="2" class="tnum">2C = 盘左 − (盘右 ± 180°)</td></tr>
+            <tr><td><strong>方向平均值</strong></td><td colspan="2" class="tnum">[盘左 + (盘右 ± 180°)] / 2</td></tr>
+            <tr><td><strong>归零方向值</strong></td><td colspan="2" class="tnum">本方向均值 − 零方向均值（两次均再平均）</td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox">
+          <strong>📌 PPT 原例核对（第32–33页）：</strong><br>
+          • <code>OA(始)</code>：L=0°02′12″, R=180°02′06″ → 2C=+6″，均=0°02′09″<br>
+          • <code>OA(归零)</code>：L=0°02′06″, R=180°02′00″ → 归零差=6″，均=0°02′03″<br>
+          • 零方向均值 = <code>(0°02′09″+0°02′03″)/2 = 0°02′06″</code><br>
+          • <code>OB</code> 均=51°15′36″ → 归零方向值=<strong>51°13′30″</strong>；第2测回 51°13′25″ → 两测回均值=<strong>51°13′28″</strong>（互差 5″）<br>
+          • <code>OD</code>：L=182°02′24″, R=2°02′24″ → 2C=0″，归零方向值=<strong>182°00′18″</strong>
+        </div>
+        <div class="tipbox warn">
+          <strong>口诀：</strong>「三以上方向全圆测，盘左顺闭盘右逆；归零看起始，两 C 看照准，最后减去零方向。」
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const toSec=(d,m,s)=>d*3600+m*60+s;
+const mod360=s=>((s%1296000)+1296000)%1296000;
+function fmtDMS(sec){
+  const neg=sec<0; let t=Math.abs(Math.round(sec));
+  const d=Math.floor(t/3600); t%=3600; const m=Math.floor(t/60); const s=t%60;
+  return `${neg?'−':''}${d}°${String(m).padStart(2,'0')}′${String(s).padStart(2,'0')}″`;
+}
+const BASE_DIRS = [
+  { name:'OA(始)', L:toSec(0,2,12),   R:toSec(180,2,6) },
+  { name:'OB',     L:toSec(51,15,39), R:toSec(231,15,33) },
+  { name:'OC',     L:toSec(118,40,18),R:toSec(298,40,12) },
+  { name:'OD',     L:toSec(182,2,24), R:toSec(2,2,24) },
+  { name:'OA(终)', L:toSec(0,2,12),   R:toSec(180,2,6) } // offset by ret
+];
+const PRESETS = {
+  ppt: { inst:'J6', ret:-6,  ob2c:0,  od2c:0 },
+  j2:  { inst:'J2', ret:-6,  ob2c:0,  od2c:0 },
+  ret: { inst:'J6', ret:-24, ob2c:0,  od2c:0 },
+  c2:  { inst:'J2', ret:-6,  ob2c:22, od2c:-4 }
+};
+const STEPS = ['L:OA','L:OB','L:OC','L:OD','L:OA(归)','R:OA','R:OD','R:OC','R:OB','R:OA(归)'];
+const QUIZ = [
+  { id:'q1', s:'1. 在一个测站上需要观测三个及以上方向时，应采用？', o:['测回法','方向观测法（全圆测回法）','水准测量','三角高程法'], a:1, e:'2 个方向（单角）用测回法；3 个及以上方向用方向观测法（全圆测回法）。', pre:'ppt' },
+  { id:'q2', s:'2. J6 经纬仪方向观测法的半测回归零差限差是？', o:['12″','18″','24″','40″'], a:1, e:'半测回归零差限差：J2 ≤ 12″，J6 ≤ 18″。', pre:'ret' },
+  { id:'q3', s:'3. 某方向盘左 L=182°02′24″、盘右 R=2°02′24″，其 2C 值等于？', o:['+6″','−6″','0″','+12″'], a:2, e:'2C = L − (R ± 180°) = 182°02′24″ − (2°02′24″ + 180°) = 0″。', pre:'ppt' },
+  { id:'q4', s:'4. 方向观测法计算零方向平均值时，正确的做法是？', o:['只取起始观测平均值','只取归零观测平均值','将起始和归零两次平均值再取平均','取两者差值'], a:2, e:'PPT 第32页明确规定：零方向观测两次，先分别求盘左盘右平均，再将两次平均值平均得 0°02′06″。', pre:'ppt' }
+];
+const S = {
+  theme:(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'ppt', p:{...PRESETS.ppt}, step:-1, timer:null,
+  cam:{yaw:-0.45,pitch:0.35,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function calc(p){
+  const rows = BASE_DIRS.map((d,i)=>{
+    let L=d.L, R=d.R;
+    if(i===1) R = mod360(R - p.ob2c);
+    if(i===3) R = mod360(R - p.od2c);
+    if(i===4){ L = mod360(L + p.ret); R = mod360(R + p.ret); }
+    const Rnorm = (L >= 648000) ? (R + 648000) : (R - 648000);
+    const twoC = L - Rnorm;
+    const mean = Math.round((L + Rnorm)/2);
+    return { name:d.name, L, R, twoC, mean };
+  });
+  const retL = rows[4].L - rows[0].L;
+  const retR = rows[4].R - rows[0].R;
+  const zeroMean = Math.round((rows[0].mean + rows[4].mean)/2);
+  rows.forEach(rw=>{ rw.zeroed = rw.mean - zeroMean; });
+  const twoCs = rows.slice(0,4).map(x=>x.twoC);
+  const c2Range = Math.max(...twoCs) - Math.min(...twoCs);
+  const limRet = p.inst==='J2' ? 12 : 18;
+  const lim2C  = p.inst==='J2' ? 18 : 999;
+  const okRet = Math.abs(retL) <= limRet && Math.abs(retR) <= limRet;
+  const ok2C = p.inst==='J6' ? true : (c2Range <= lim2C);
+  return { rows, retL, retR, zeroMean, c2Range, limRet, lim2C, okRet, ok2C, allOk: okRet && ok2C };
+}
+
+function draw2D(){
+  const svg=document.getElementById('svg-2d'); svg.innerHTML='';
+  const p=S.p, r=calc(p), dark=S.theme==='dark';
+  const ink=dark?'#E2E8F0':'#0F172A', sub=dark?'#94A3B8':'#475569';
+  const bgC=dark?'#132038':'#F8FAFC';
+
+  // Left: Full-circle radar
+  svg.appendChild(se('rect',{x:10,y:12,width:376,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:24,y:34,fill:ink,'font-size':12,'font-weight':800},'① 全圆方向观测测站雷达图 (O→A/B/C/D)'));
+  const cx=198, cy=212, R=128;
+  svg.appendChild(se('circle',{cx,cy,r:R,fill:dark?'#0F172A':'#FFFFFF',stroke:ink,'stroke-width':1.8}));
+  svg.appendChild(se('circle',{cx,cy,r:R*0.6,fill:'none',stroke:sub,'stroke-width':0.8,'stroke-dasharray':'4,4'}));
+
+  // Direction rays
+  const dirs = r.rows.slice(0,4);
+  const stepName = S.step>=0 ? STEPS[S.step] : '';
+  const activeKey = stepName.includes('OA')?'OA(始)':(stepName.includes('OB')?'OB':(stepName.includes('OC')?'OC':(stepName.includes('OD')?'OD':'')));
+  const isRight = stepName.startsWith('R:');
+
+  // Circular flow arcs
+  svg.appendChild(se('circle',{cx,cy,r:R-24,fill:'none',stroke:'#0284C7','stroke-width':1.6,'stroke-dasharray':'8,4',opacity:.65}));
+  svg.appendChild(se('circle',{cx,cy,r:R-40,fill:'none',stroke:'#D97706','stroke-width':1.6,'stroke-dasharray':'6,4',opacity:.65}));
+
+  dirs.forEach((d,i)=>{
+    const deg = d.mean/3600;
+    const rad = (deg-90)*Math.PI/180;
+    const px = cx + Math.cos(rad)*R, py = cy + Math.sin(rad)*R;
+    const active = activeKey===d.name;
+    svg.appendChild(se('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:active?(isRight?'#D97706':'#059669'):'#0284C7','stroke-width':active?4:2.2}));
+    svg.appendChild(se('circle',{cx:px,cy:py,r:active?7.5:5,fill:active?'#059669':'#0284C7',stroke:'#fff','stroke-width':1.5}));
+    svg.appendChild(se('text',{x:cx+Math.cos(rad)*(R+18),y:cy+Math.sin(rad)*(R+18)+4,'text-anchor':'middle',fill:ink,'font-size':11.5,'font-weight':800},['A','B','C','D'][i]));
+  });
+  svg.appendChild(se('circle',{cx,cy,r:5,fill:ink}));
+  svg.appendChild(se('text',{x:cx,y:380,'text-anchor':'middle',fill:sub,'font-size':10.5,'font-weight':700},stepName?`正在演示：${stepName} (${isRight?'盘右逆时针':'盘左顺时针'})`:'盘左：A→B→C→D→A(归零) · 盘右：A→D→C→B→A'));
+
+  // Right: 2C bar chart & Tolerance summary
+  svg.appendChild(se('rect',{x:398,y:12,width:292,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:412,y:34,fill:ink,'font-size':12,'font-weight':800},'② 各方向 2C 值分布与限差判定'));
+  const baseX=544;
+  svg.appendChild(se('line',{x1:baseX,y1:60,x2:baseX,y2:245,stroke:ink,'stroke-width':1.5}));
+  dirs.forEach((d,i)=>{
+    const y=84+i*42;
+    const w=clamp(d.twoC*3.2,-92,92);
+    svg.appendChild(se('text',{x:416,y:y+5,fill:ink,'font-size':11,'font-weight':800},['OA','OB','OC','OD'][i]));
+    svg.appendChild(se('rect',{x:w>=0?baseX:baseX+w,y:y-10,width:Math.abs(w),height:20,rx:4,fill:Math.abs(d.twoC)>15?'#DC2626':'#0284C7',opacity:.85}));
+    svg.appendChild(se('text',{x:w>=0?baseX+w+6:baseX+w-6,y:y+4,'text-anchor':w>=0?'start':'end',fill:ink,'font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`${d.twoC>=0?'+':''}${mk(d.twoC+'″')}`));
+  });
+  svg.appendChild(se('rect',{x:412,y:262,width:264,height:124,rx:9,fill:dark?'#0F172A':'#FFFFFF',stroke:r.allOk?'#059669':'#DC2626','stroke-width':1.4}));
+  svg.appendChild(se('text',{x:426,y:288,fill:r.okRet?'#059669':'#DC2626','font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`归零差 L=${mk(r.retL+'″')}  (${r.okRet?'≤'+r.limRet+'″ ✓':'>'+r.limRet+'″ 超限!'})`));
+  svg.appendChild(se('text',{x:426,y:314,fill:r.ok2C?'#059669':'#DC2626','font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`2C互差=${mk(r.c2Range+'″')}  (${p.inst==='J6'?'J6不限':'≤18″ '+(r.ok2C?'✓':'超限!')})`));
+  svg.appendChild(se('text',{x:426,y:342,fill:'#0284C7','font-size':11,'font-weight':700,'font-family':'var(--font-mono)'},`零方向均值=${mk(fmtDMS(r.zeroMean))}`));
+  svg.appendChild(se('text',{x:426,y:368,fill:sub,'font-size':10.5,'font-weight':700},`OB 第2测回归零=51°13′25″ → 均 51°13′28″`));
+}
+
+function draw3D(){
+  const cv=document.getElementById('c3d');
+  const dpr=Math.min(window.devicePixelRatio||1,2), rc=cv.getBoundingClientRect();
+  if(rc.width<10)return;
+  cv.width=Math.round(rc.width*dpr); cv.height=Math.round(rc.height*dpr);
+  const ctx=cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark';
+  ctx.fillStyle=dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+  const cy=Math.cos(S.cam.yaw), sy=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cy+z*sy, z1=-x*sy+z*cy, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(760/(760+z2+300))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+25+y2*s};};
+
+  // Ground circle
+  ctx.beginPath();
+  for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;const q=proj(Math.cos(a)*165,-40,Math.sin(a)*165);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}
+  ctx.fillStyle=dark?'rgba(56,189,248,.10)':'rgba(2,132,199,.07)'; ctx.fill(); ctx.strokeStyle='#0284C7'; ctx.lineWidth=1.5; ctx.stroke();
+
+  const r=calc(S.p), dirs=r.rows.slice(0,4);
+  const o=proj(0,-40,0), ot=proj(0,25,0);
+  ctx.strokeStyle=dark?'#CBD5E1':'#334155'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(o.x,o.y); ctx.lineTo(ot.x,ot.y); ctx.stroke();
+  dirs.forEach((d,i)=>{
+    const rad=(d.mean/3600-90)*Math.PI/180;
+    const x=Math.cos(rad)*165, z=Math.sin(rad)*165;
+    const pb=proj(x,-40,z), pt=proj(x,20,z);
+    ctx.strokeStyle='#0284C7'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(ot.x,ot.y); ctx.lineTo(pt.x,pt.y); ctx.stroke();
+    ctx.strokeStyle='#059669'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(pb.x,pb.y); ctx.lineTo(pt.x,pt.y); ctx.stroke();
+    ctx.fillStyle=dark?'#E2E8F0':'#0F172A'; ctx.font='bold 12px sans-serif';
+    ctx.fillText(['A (0°)','B (51°)','C (119°)','D (182°)'][i],pt.x+6,pt.y);
+  });
+  ctx.restore();
+}
+
+function render(){
+  const p=S.p, r=calc(p);
+  document.getElementById('in-ret').value=p.ret; document.getElementById('v-ret').textContent=p.ret;
+  document.getElementById('in-ob2c').value=p.ob2c; document.getElementById('v-ob2c').textContent=p.ob2c;
+  document.getElementById('in-od2c').value=p.od2c; document.getElementById('v-od2c').textContent=p.od2c;
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.querySelectorAll('[data-inst]').forEach(b=>b.classList.toggle('active',b.dataset.inst===p.inst));
+  document.getElementById('lvl-lbl').textContent='D'+p.inst;
+  document.getElementById('btn-mask').classList.toggle('mask-on',S.mask);
+  document.getElementById('top-badges').innerHTML=`<span class="badge ${r.allOk?'b-ok':'b-err'}">${r.allOk?'全部合格 ✓':'存在超限!'}</span><span class="badge b-info tnum">归零差=${mk(r.retL+'″')}</span>`;
+  document.getElementById('step-lbl').textContent=S.step>=0?`步骤 ${S.step+1}/10：${STEPS[S.step]}`:'当前步骤：全部总览（点击按钮逐步演示 10 步观测）';
+
+  const m=s=>S.mask?'<span class="curtain">点击揭晓</span>':s;
+  document.getElementById('readout-strip').innerHTML=`<strong>校核：</strong><span class="fp">归零差=${m(r.retL+'″')}</span><span class="fp">2C互差=${m(r.c2Range+'″')}</span><span class="fp">OB归零=${m(fmtDMS(r.rows[1].zeroed))}</span><span class="fp">OD归零=${m(fmtDMS(r.rows[3].zeroed))}</span>`;
+
+  document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>方向</th><th>盘左 L</th><th>盘右 R</th><th>2C</th><th>方向均值</th><th>归零方向值</th></tr></thead><tbody>${r.rows.map((rw,i)=>`<tr><td class="hl">${rw.name}</td><td class="mono">${fmtDMS(rw.L)}</td><td class="mono">${fmtDMS(rw.R)}</td><td class="mono" style="color:${Math.abs(rw.twoC)>15?'#DC2626':'inherit'}">${m((rw.twoC>=0?'+':'')+rw.twoC+'″')}</td><td class="mono">${m(fmtDMS(rw.mean))}</td><td class="mono">${i===0||i===4?'0°00′00″':m(fmtDMS(rw.zeroed))}</td></tr>`).join('')}</tbody>`;
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('em_c_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-inst]').forEach(b=>b.addEventListener('click',()=>{S.p.inst=b.dataset.inst;render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  ['ret','ob2c','od2c'].forEach(k=>document.getElementById('in-'+k).addEventListener('input',e=>{S.pre=null;S.p[k]=Number(e.target.value);render();}));
+  document.getElementById('btn-step').addEventListener('click',()=>{
+    if(S.timer){clearInterval(S.timer);S.timer=null;S.step=-1;document.getElementById('btn-step').textContent='▶ 播放盘左→盘右顺序';render();return;}
+    S.step=0; document.getElementById('btn-step').textContent='⏹ 停止播放'; render();
+    S.timer=setInterval(()=>{S.step=(S.step+1)%STEPS.length;render();},850);
+  });
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.45,pitch:0.35,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.8,1.1);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>

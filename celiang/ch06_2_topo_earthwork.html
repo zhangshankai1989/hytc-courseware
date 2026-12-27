@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第6章 6.2 · 大比例尺地形图识读、断面与方格网土方</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(180,83,9,.05);--accent:#B45309;--accent-soft:rgba(180,83,9,.11);--aura-1:rgba(180,83,9,.13);--aura-2:rgba(5,150,105,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(251,191,36,.05);--accent:#FBBF24;--accent-soft:rgba(251,191,36,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#B45309,#059669);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{color:#0F172A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.6px;min-width:560px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:5px 6px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.f label{display:flex;justify-content:space-between;font-size:11.6px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f select{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:5px 7px;background:var(--card);font-weight:600;font-size:12px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">6.2</div>
+    <div>
+      <h1>地形图识读、动态断面与方格网土方 <span class="pill">第6章 · 地形图应用</span></h1>
+      <div class="sub">Marching Squares 实时等高线 ↔ 3D 山体联动 · 山脊/山谷/鞍部辨析 · 坡度 i=h/D · 方格网挖填平衡</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="combo" type="button">① 双峰+鞍部+山脊/山谷地貌</button>
+    <button class="chip" data-pre="steep" type="button">② 陡坡剖面坡度计算 (1:500)</button>
+    <button class="chip" data-pre="saddle" type="button">③ 跨越鞍部 AB 断面图</button>
+    <button class="chip" data-pre="earth" type="button">④ 3×3 方格网土方挖填平衡</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 等高线与 AB 断面图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 联动山体地形曲面</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass">3D 等高线分层设色山体（与 2D 平面高程场完全一致）</span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 破除山脊/山谷空间难点</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#B45309"></span>计曲线 (加粗每5条)</span>
+        <span class="lg-i"><span class="lg-d" style="background:#D97706"></span>首曲线 (等高距 h)</span>
+        <span class="lg-i"><span class="lg-d" style="background:#0284C7"></span>AB 剖面线 / 填方区</span>
+        <span class="lg-i"><span class="lg-d" style="background:#DC2626"></span>设计高程 / 挖方区</span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)">3×3 方格网平整场地土方估算表（每格 20m×20m，设计高程 H<sub>0</sub> 自动平衡）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 断面与场地参数</button>
+        <button class="tb" data-tab="c" type="button">2. 等高线与比例尺速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>比例尺与等高距</span><span class="badge b-info tnum" id="prec-lbl">精度0.05m</span></div>
+          <div class="g2">
+            <div class="f"><label><span>比例尺分母 M</span></label>
+              <select id="in-scale">
+                <option value="500">1:500 (精度 0.05m)</option>
+                <option value="1000">1:1000 (精度 0.10m)</option>
+                <option value="2000">1:2000 (精度 0.20m)</option>
+              </select>
+            </div>
+            <div class="f"><label><span>等高距 h<sub>0</sub> (m)</span><span class="val" id="v-ci">2.0</span></label><input id="in-ci" type="range" min="1" max="5" step="0.5" value="2"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>AB 剖面线端点坐标 (0~100)</span></div>
+          <div class="g2" style="margin-bottom:7px">
+            <div class="f"><label><span>A<sub>x</sub></span><span class="val" id="v-ax">15</span></label><input id="in-ax" type="range" min="5" max="95" step="1" value="15"></div>
+            <div class="f"><label><span>A<sub>y</sub></span><span class="val" id="v-ay">52</span></label><input id="in-ay" type="range" min="5" max="95" step="1" value="52"></div>
+          </div>
+          <div class="g2">
+            <div class="f"><label><span>B<sub>x</sub></span><span class="val" id="v-bx">85</span></label><input id="in-bx" type="range" min="5" max="95" step="1" value="85"></div>
+            <div class="f"><label><span>B<sub>y</sub></span><span class="val" id="v-by">46</span></label><input id="in-by" type="range" min="5" max="95" step="1" value="46"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>方格网设计平整高程 H<sub>0</sub> (m)</span><button id="btn-bal" class="btn" type="button">自动挖填平衡</button></div>
+          <div class="f"><label><span>设计高程 H<sub>0</sub></span><span class="val" id="v-h0">42.0</span></label><input id="in-h0" type="range" min="32" max="58" step="0.2" value="42"></div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>比例尺</th><th>比例尺精度 (0.1mm×M)</th><th>典型用途</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1:500</strong></td><td class="tnum">0.05 m</td><td>施工图设计、详规</td></tr>
+            <tr><td><strong>1:1000</strong></td><td class="tnum">0.10 m</td><td>城镇规划、建筑总图</td></tr>
+            <tr><td><strong>1:2000</strong></td><td class="tnum">0.20 m</td><td>可行性研究、道路选线</td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox">
+          <strong>📌 等高线五大典型特性与口诀：</strong><br>
+          • 同一条等高线上各点高程相等；必为闭合曲线。<br>
+          • 等高线<strong>密陡疏缓</strong>，水平间距越小坡度越大。<br>
+          • <strong>山脊</strong>：等高线凸向<strong>低处</strong>（分水线）；<br>
+          • <strong>山谷</strong>：等高线凸向<strong>高处</strong>（集水线）。<br>
+          • 坡度公式：<code>i = h / D = tanα</code>。
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+// Smooth analytic terrain height field: twin peaks + saddle + valley
+function elev(x,y){
+  const p1 = 28*Math.exp(-((x-30)*(x-30)+(y-45)*(y-45))/620);
+  const p2 = 22*Math.exp(-((x-74)*(x-74)+(y-52)*(y-52))/520);
+  const ridge = 7*Math.exp(-((y-48)*(y-48))/480)*Math.exp(-((x-52)*(x-52))/900);
+  const valley = -7*Math.exp(-((x-52)*(x-52))/340)*Math.exp(-((y-82)*(y-82))/420);
+  return 30 + p1 + p2 + ridge + valley;
+}
+const PRESETS = {
+  combo:  { scale:500,  ci:2.0, ax:15, ay:52, bx:85, by:46, h0:42.0 },
+  steep:  { scale:500,  ci:2.0, ax:30, ay:45, bx:30, by:84, h0:42.0 },
+  saddle: { scale:1000, ci:2.0, ax:28, ay:45, bx:74, by:52, h0:44.0 },
+  earth:  { scale:500,  ci:2.0, ax:20, ay:25, bx:80, by:75, h0:42.0 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 1:500 比例尺地形图的比例尺精度（图上 0.1mm 代表的实地长度）是？', o:['0.05 m','0.10 m','0.20 m','0.50 m'], a:0, e:'比例尺精度 = 0.1mm × M = 0.0001 × 500 = 0.05 m。', pre:'steep' },
+  { id:'q2', s:'2. 在等高线地形图上，山脊线（分水线）的等高线弯曲特点是？', o:['凸向高处','凸向低处','呈闭合小圆圈','互相交叉'], a:1, e:'口诀：山脊凸向低处（高程由高向低凸出），山谷凸向高处！', pre:'combo' },
+  { id:'q3', s:'3. 地形图上等高线越密集，说明该处地面？', o:['越平坦','越陡峭','海拔越高','一定有悬崖'], a:1, e:'等高距 h 相同，等高线平距 d 越小则坡度 i=h/D 越大，地面越陡峭。', pre:'steep' },
+  { id:'q4', s:'4. 方格网法平整场地时，求设计高程 H0（挖填平衡）的基本方法是？', o:['仅取角点最大值','按角/边/内点权 1/2/4 加权平均','所有格点直接乘以 4','取最低点高程'], a:1, e:'H0 = (∑H角 + 2∑H边 + 4∑H内) / (4n)，可使挖方总体积≈填方总体积。', pre:'earth' }
+];
+const S = {
+  theme:(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'combo', p:{...PRESETS.combo},
+  cam:{yaw:-0.55,pitch:0.52,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function gridEarthwork(h0){
+  // 3x3 cells across x,y in [20..80] (step 20m = 20m field spacing)
+  const cells=[]; let cut=0, fill=0, wSum=0, wtSum=0;
+  const xs=[20,40,60,80], ys=[20,40,60,80];
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+    const corner = (r===0||r===3)&&(c===0||c===3);
+    const edge = !corner && (r===0||r===3||c===0||c===3);
+    const wt = corner?1:(edge?2:4);
+    wSum += wt*elev(xs[c],ys[r]); wtSum += wt;
+  }
+  const Hbal = wSum / wtSum;
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+    const hAvg = (elev(xs[c],ys[r])+elev(xs[c+1],ys[r])+elev(xs[c],ys[r+1])+elev(xs[c+1],ys[r+1]))/4;
+    const dh = hAvg - h0; // + = cut, - = fill
+    const vol = dh * 400; // 20m * 20m
+    if(vol>=0) cut += vol; else fill += -vol;
+    cells.push({ name:`${r+1}-${c+1}`, hAvg, dh, vol });
+  }
+  return { cells, cut, fill, Hbal };
+}
+
+function drawContours(svg, x0, y0, size, ci){
+  const N=32, cell=size/N;
+  const z=[];
+  for(let j=0;j<=N;j++){ z[j]=[]; for(let i=0;i<=N;i++) z[j][i]=elev(i/N*100, j/N*100); }
+  const interp=(a,b,lv)=>(lv-a)/((b-a)||1e-6);
+  for(let lv=Math.ceil(26/ci)*ci; lv<=62; lv+=ci){
+    const isIdx = Math.abs(Math.round(lv/(ci*5))*ci*5 - lv) < 0.01;
+    let d='';
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+      const z00=z[j][i], z10=z[j][i+1], z11=z[j+1][i+1], z01=z[j+1][i];
+      const pts=[];
+      if((z00<lv)!==(z10<lv)) pts.push([x0+(i+interp(z00,z10,lv))*cell, y0+j*cell]);
+      if((z10<lv)!==(z11<lv)) pts.push([x0+(i+1)*cell, y0+(j+interp(z10,z11,lv))*cell]);
+      if((z11<lv)!==(z01<lv)) pts.push([x0+(i+interp(z01,z11,lv))*cell, y0+(j+1)*cell]);
+      if((z01<lv)!==(z00<lv)) pts.push([x0+i*cell, y0+(j+interp(z00,z01,lv))*cell]);
+      if(pts.length>=2){
+        d+=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}L${pts[1][0].toFixed(1)},${pts[1][1].toFixed(1)}`;
+        if(pts.length===4) d+=`M${pts[2][0].toFixed(1)},${pts[2][1].toFixed(1)}L${pts[3][0].toFixed(1)},${pts[3][1].toFixed(1)}`;
+      }
+    }
+    if(d) svg.appendChild(se('path',{d,fill:'none',stroke:isIdx?'#B45309':'#D97706','stroke-width':isIdx?2:0.9,opacity:isIdx?.95:.6}));
+  }
+}
+
+function draw2D(){
+  const svg=document.getElementById('svg-2d'); svg.innerHTML='';
+  const p=S.p, dark=S.theme==='dark';
+  const ink=dark?'#E2E8F0':'#0F172A', sub=dark?'#94A3B8':'#475569';
+  const bgC=dark?'#132038':'#F8FAFC';
+
+  // Left: Contour map
+  svg.appendChild(se('rect',{x:10,y:12,width:376,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:24,y:34,fill:ink,'font-size':12,'font-weight':800},`① 1:${p.scale} 等高线地形图 (h₀=${p.ci}m)`));
+  const mx=26, my=48, ms=342;
+  svg.appendChild(se('rect',{x:mx,y:my,width:ms,height:ms,fill:dark?'#0F172A':'#FFFBEB',stroke:sub,'stroke-width':1}));
+  drawContours(svg, mx, my, ms, p.ci);
+  // Peaks & saddle markers
+  const mpt=(x,y)=>[mx+x/100*ms, my+y/100*ms];
+  const p1=mpt(30,45), p2=mpt(74,52);
+  svg.appendChild(se('text',{x:p1[0],y:p1[1]-4,'text-anchor':'middle',fill:'#B45309','font-size':10,'font-weight':800},`▲峰1 (${elev(30,45).toFixed(1)})`));
+  svg.appendChild(se('text',{x:p2[0],y:p2[1]-4,'text-anchor':'middle',fill:'#B45309','font-size':10,'font-weight':800},`▲峰2 (${elev(74,52).toFixed(1)})`));
+
+  // AB profile line
+  const a=mpt(p.ax,p.ay), b=mpt(p.bx,p.by);
+  svg.appendChild(se('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#0284C7','stroke-width':2.8}));
+  svg.appendChild(se('circle',{cx:a[0],cy:a[1],r:5.5,fill:'#0284C7',stroke:'#fff','stroke-width':1.5}));
+  svg.appendChild(se('circle',{cx:b[0],cy:b[1],r:5.5,fill:'#DC2626',stroke:'#fff','stroke-width':1.5}));
+  svg.appendChild(se('text',{x:a[0]+7,y:a[1]-6,fill:'#0284C7','font-size':11.5,'font-weight':900},'A'));
+  svg.appendChild(se('text',{x:b[0]+7,y:b[1]-6,fill:'#DC2626','font-size':11.5,'font-weight':900},'B'));
+
+  // Right: Real-time AB elevation profile + slope
+  svg.appendChild(se('rect',{x:398,y:12,width:292,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+  svg.appendChild(se('text',{x:412,y:34,fill:ink,'font-size':12,'font-weight':800},'② AB 实时地形断面图'));
+  const px0=424, py0=68, pw=244, ph=198;
+  svg.appendChild(se('rect',{x:px0,y:py0,width:pw,height:ph,fill:dark?'#0F172A':'#FFFFFF',stroke:sub,'stroke-width':1}));
+  const samples=40, prof=[];
+  for(let k=0;k<=samples;k++){
+    const t=k/samples;
+    prof.push(elev(p.ax+(p.bx-p.ax)*t, p.ay+(p.by-p.ay)*t));
+  }
+  const pyMap=h=>py0+ph-(h-24)/38*ph;
+  const poly=prof.map((h,k)=>`${px0+k/samples*pw},${pyMap(h)}`).join(' ');
+  svg.appendChild(se('polygon',{points:`${px0},${py0+ph} ${poly} ${px0+pw},${py0+ph}`,fill:'rgba(180,83,9,.22)'}));
+  svg.appendChild(se('polyline',{points:poly,fill:'none',stroke:'#B45309','stroke-width':2.6}));
+  // Design H0 line
+  const hy0=pyMap(p.h0);
+  svg.appendChild(se('line',{x1:px0,y1:hy0,x2:px0+pw,y2:hy0,stroke:'#DC2626','stroke-width':1.8,'stroke-dasharray':'6,3'}));
+  svg.appendChild(se('text',{x:px0+6,y:hy0-5,fill:'#DC2626','font-size':10,'font-weight':800},`设计 H0=${p.h0.toFixed(1)}m`));
+
+  const hA=prof[0], hB=prof[samples], dAB=Math.hypot(p.bx-p.ax,p.by-p.ay)*2; // 1 unit = 2m
+  const dh=hB-hA, slope=(Math.abs(dh)/(dAB||1))*100;
+  svg.appendChild(se('rect',{x:412,y:284,width:264,height:102,rx:9,fill:dark?'#0F172A':'#FFFFFF',stroke:'#0284C7','stroke-width':1.2}));
+  svg.appendChild(se('text',{x:426,y:308,fill:ink,'font-size':11,'font-weight':800,'font-family':'var(--font-mono)'},`HA=${hA.toFixed(2)}m   HB=${hB.toFixed(2)}m`));
+  svg.appendChild(se('text',{x:426,y:332,fill:'#0284C7','font-size':11,'font-weight':700,'font-family':'var(--font-mono)'},`平距 D=${dAB.toFixed(1)}m   高差=${(dh>=0?'+':'')+dh.toFixed(2)}m`));
+  svg.appendChild(se('text',{x:426,y:358,fill:'#B45309','font-size':12,'font-weight':800,'font-family':'var(--font-mono)'},`平均坡度 |i| = ${mk(slope.toFixed(2)+'%')}`));
+}
+
+function draw3D(){
+  const cv=document.getElementById('c3d');
+  const dpr=Math.min(window.devicePixelRatio||1,2), rc=cv.getBoundingClientRect();
+  if(rc.width<10)return;
+  cv.width=Math.round(rc.width*dpr); cv.height=Math.round(rc.height*dpr);
+  const ctx=cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark';
+  ctx.fillStyle=dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+  const cy=Math.cos(S.cam.yaw), sy=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cy+z*sy, z1=-x*sy+z*cy, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(760/(760+z2+340))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+42+y2*s};};
+
+  const N=18;
+  for(let j=0;j<N;j++){
+    for(let i=0;i<N;i++){
+      const pts=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([u,v])=>{
+        const gx=u/N*100, gy=v/N*100, h=elev(gx,gy);
+        return{ p:proj((gx-50)*3.6, (h-34)*4.6, (gy-50)*3.6), h };
+      });
+      const hm=pts.reduce((a,b)=>a+b.h,0)/4;
+      const t=clamp((hm-26)/34,0,1);
+      ctx.beginPath(); pts.forEach((q,k)=>k?ctx.lineTo(q.p.x,q.p.y):ctx.moveTo(q.p.x,q.p.y)); ctx.closePath();
+      ctx.fillStyle=`rgba(${Math.round(16+t*195)},${Math.round(145-t*40)},${Math.round(90-t*70)},.78)`;
+      ctx.fill(); ctx.strokeStyle='rgba(15,23,42,.18)'; ctx.lineWidth=0.6; ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function render(){
+  const p=S.p, ew=gridEarthwork(p.h0);
+  document.getElementById('in-scale').value=String(p.scale);
+  document.getElementById('in-ci').value=p.ci; document.getElementById('v-ci').textContent=p.ci.toFixed(1);
+  document.getElementById('in-ax').value=p.ax; document.getElementById('v-ax').textContent=p.ax;
+  document.getElementById('in-ay').value=p.ay; document.getElementById('v-ay').textContent=p.ay;
+  document.getElementById('in-bx').value=p.bx; document.getElementById('v-bx').textContent=p.bx;
+  document.getElementById('in-by').value=p.by; document.getElementById('v-by').textContent=p.by;
+  document.getElementById('in-h0').value=p.h0; document.getElementById('v-h0').textContent=p.h0.toFixed(1);
+  document.getElementById('prec-lbl').textContent=`精度 ${(0.0001*p.scale).toFixed(2)}m`;
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.getElementById('btn-mask').classList.toggle('mask-on',S.mask);
+  document.getElementById('top-badges').innerHTML=`<span class="badge b-info tnum">平衡H0=${ew.Hbal.toFixed(2)}m</span><span class="badge b-ok tnum">挖${mk(ew.cut.toFixed(0))}m³</span>`;
+
+  const m=s=>S.mask?'<span class="curtain">点击揭晓</span>':s;
+  document.getElementById('readout-strip').innerHTML=`<strong>土方汇总：</strong><span class="fp">平衡H<sub>0</sub>=${m(ew.Hbal.toFixed(2)+'m')}</span><span class="fp">挖方=${m(ew.cut.toFixed(0)+'m³')}</span><span class="fp">填方=${m(ew.fill.toFixed(0)+'m³')}</span>`;
+
+  const rows=ew.cells.slice(0,6).map(c=>`<tr><td class="hl">格 ${c.name}</td><td class="mono">${c.hAvg.toFixed(2)}</td><td class="mono">${(c.dh>=0?'+':'')+m(c.dh.toFixed(2))}</td><td class="mono" style="color:${c.vol>=0?'#DC2626':'#0284C7'}">${c.vol>=0?'挖 '+m(c.vol.toFixed(0)):'填 '+m((-c.vol).toFixed(0))}</td></tr>`).join('');
+  document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>方格(20×20m)</th><th>自然均高 H<sub>均</sub></th><th>施工高度 (H<sub>均</sub>−H<sub>0</sub>)</th><th>方量 (m³)</th></tr></thead><tbody>${rows}<tr><td class="hl" colspan="3">9格合计：总挖方 / 总填方</td><td class="mono">挖${m(ew.cut.toFixed(0))} / 填${m(ew.fill.toFixed(0))}</td></tr></tbody>`;
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('em_c_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  ['scale','ci','ax','ay','bx','by','h0'].forEach(k=>document.getElementById('in-'+k).addEventListener('input',e=>{S.pre=null;S.p[k]=Number(e.target.value);render();}));
+  document.getElementById('btn-bal').addEventListener('click',()=>{S.p.h0=+gridEarthwork(S.p.h0).Hbal.toFixed(2);render();});
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.55,pitch:0.52,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.2,1.25);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>

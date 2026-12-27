@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第7章 7.2 · 建筑施工放样与道路圆曲线测设</title>
+<style>
+:root{--bg:#F2F6FB;--bg-elev:rgba(255,255,255,.88);--card:#FFF;--card-soft:#F8FAFC;--card-muted:#F1F5F9;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.16);--grid-line:rgba(225,29,72,.05);--accent:#E11D48;--accent-soft:rgba(225,29,72,.11);--aura-1:rgba(225,29,72,.12);--aura-2:rgba(2,132,199,.09);--ok:#059669;--ok-bg:#ECFDF5;--ok-bd:#6EE7B7;--warn:#D97706;--warn-bg:#FFFBEB;--warn-bd:#FCD34D;--err:#DC2626;--err-bg:#FEF2F2;--err-bd:#FCA5A5;--radius:15px;--shadow:0 10px 28px -16px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.04);--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--font-mono:ui-monospace,"SF Mono","Consolas",monospace}
+[data-theme="dark"]{--bg:#07101E;--bg-elev:rgba(15,23,42,.84);--card:#0F172A;--card-soft:#132038;--card-muted:#1E293B;--ink:#F1F5F9;--ink-2:#CBD5E1;--muted:#94A3B8;--line:rgba(148,163,184,.14);--line-strong:rgba(148,163,184,.26);--grid-line:rgba(251,113,133,.05);--accent:#FB7185;--accent-soft:rgba(251,113,133,.16);--ok:#34D399;--ok-bg:rgba(16,185,129,.15);--ok-bd:rgba(52,211,153,.42);--warn:#FBBF24;--warn-bg:rgba(245,158,11,.15);--warn-bd:rgba(251,191,36,.42);--err:#F87171;--err-bg:rgba(239,68,68,.16);--err-bd:rgba(248,113,113,.45)}
+body.proj-mode{font-size:15.5px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 900px 500px at 8% -6%,var(--aura-1),transparent 70%),radial-gradient(ellipse 760px 460px at 94% 4%,var(--aura-2),transparent 68%),linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:100% 100%,100% 100%,34px 34px,34px 34px;color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.tnum{font-family:var(--font-mono);font-variant-numeric:tabular-nums}.hidden{display:none!important}
+.hdr{position:sticky;top:0;z-index:60;background:var(--bg-elev);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.hdr-in{max-width:1460px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#E11D48,#0284C7);display:grid;place-items:center;color:#fff;font-weight:900;font-size:13px;flex-shrink:0}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-strong)}
+.sub{font-size:11.5px;color:var(--muted)}
+.ibtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.ibtn:hover{border-color:var(--accent);color:var(--accent)}.ibtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ibtn.mask-on{background:#FEF3C7;border-color:#D97706;color:#92400E}
+[data-theme="dark"] .ibtn.active{color:#0F172A}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 34px}
+.preset-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .chip.active{color:#0F172A}
+.studio{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(370px,1fr);gap:14px;align-items:start}
+@media(max-width:1060px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.vsw{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-muted);border:1px solid var(--line)}
+.vb{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:7px;cursor:pointer}
+.vb.active{background:var(--card);color:var(--accent)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}.b-info{background:var(--accent-soft);color:var(--accent);border-color:var(--line-strong)}
+.svg-frame{padding:10px 12px;background:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),var(--card);background-size:20px 20px;border-bottom:1px solid var(--line)}
+.s3d{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card-soft),var(--card-muted));touch-action:none}
+#c3d{display:block;width:100%;height:420px;cursor:grab}#c3d:active{cursor:grabbing}
+.hud{position:absolute;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;pointer-events:none}
+.hud>*{pointer-events:auto}.hud-top{top:10px}.hud-bot{bottom:10px}
+.glass{background:var(--bg-elev);backdrop-filter:blur(10px);border:1px solid var(--line-strong);border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.sched-wrap{padding:12px 14px;overflow-x:auto}
+table.sched{width:100%;border-collapse:collapse;font-size:11.6px;min-width:560px;text-align:center}
+table.sched th,table.sched td{border:1px solid var(--line-strong);padding:5px 6px}
+table.sched th{background:var(--card-muted);font-weight:800}
+table.sched td.mono{font-family:var(--font-mono);font-weight:700}
+table.sched td.hl{background:var(--accent-soft);color:var(--accent);font-weight:800;text-align:left}
+.tbar{display:flex;border-bottom:1px solid var(--line);background:var(--card-soft);overflow-x:auto;white-space:nowrap}
+.tb{flex:1 0 auto;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:11px 10px;cursor:pointer;border-bottom:2.5px solid transparent}
+.tb.active{color:var(--accent);background:var(--card);border-bottom-color:var(--accent)}
+.tp{display:none;padding:14px}.tp.active{display:block}
+.grp{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:10px;background:var(--card-soft)}
+.gt{font-size:12.5px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.f label{display:flex;justify-content:space-between;font-size:11.6px;font-weight:600;color:var(--muted);margin-bottom:3px;gap:4px}
+.f label .val{font-family:var(--font-mono);font-weight:800;color:var(--ink)}
+.f input[type="number"]{width:100%;border:1px solid var(--line-strong);border-radius:8px;padding:5px 7px;background:var(--card);font-weight:600;font-size:12px}
+input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sb{border:1px solid var(--line-strong);background:var(--card);font-size:11.5px;font-weight:600;padding:6px 5px;border-radius:8px;cursor:pointer;text-align:center}
+.sb.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+[data-theme="dark"] .sb.active{color:#0F172A}
+.fbox{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fp{padding:3px 8px;border-radius:7px;font-family:var(--font-mono);font-weight:700;font-size:12px;border:1px solid var(--line-strong);background:var(--card-soft)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:9px;background:var(--card)}
+.qopt{border:1px solid var(--line-strong);background:var(--card-soft);font-size:12px;font-weight:600;text-align:left;padding:7px 9px;border-radius:8px;cursor:pointer}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.qopt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media(max-width:520px){.qopts{grid-template-columns:1fr}}
+.qexp{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:12px;background:var(--card-soft);border-left:3px solid var(--accent)}
+.curtain{display:inline-flex;background:var(--warn-bg);border:1.5px dashed var(--warn);color:var(--warn);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;cursor:pointer}
+table.codes{width:100%;border-collapse:collapse;font-size:11.8px;margin-bottom:9px}
+table.codes th,table.codes td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.codes th{background:var(--card-muted);font-weight:800}
+.tipbox{padding:9px 11px;border-radius:9px;background:var(--card-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:12px;line-height:1.65;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);padding:6px 14px;border-bottom:1px solid var(--line);background:var(--card-soft)}
+.lg-i{display:inline-flex;align-items:center;gap:4px}.lg-d{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <div class="brand">
+    <div class="mark">7.2</div>
+    <div>
+      <h1>建筑施工放样与道路圆曲线测设 <span class="pill">第7章 · 施工测设</span></h1>
+      <div class="sub">极坐标法拨角/测距 · 高程抄平 b=H<sub>A</sub>+a−H<sub>设计</sub> · 圆曲线主点 T/L/E/q · 切线支距与偏角法</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a class="ibtn" href="index.html">← 总导航</a>
+    <button id="btn-mask" class="ibtn" type="button">🙈 讲课遮罩</button>
+    <button id="btn-theme" class="ibtn" type="button">🌙 深色</button>
+    <button id="btn-proj" class="ibtn" type="button">📽 全屏投影</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="preset-bar">
+    <span style="font-size:12px;font-weight:800;color:var(--muted)">教学预设：</span>
+    <button class="chip active" data-pre="polar" type="button">① 极坐标法放样建筑物角点</button>
+    <button class="chip" data-pre="elev" type="button">② 高程抄平测设 (b = HA+a−HB)</button>
+    <button class="chip" data-pre="curve" type="button">③ 圆曲线主点要素 (R=300m, α=36°)</button>
+    <button class="chip" data-pre="detail" type="button">④ 切线支距与偏角法细部放样</button>
+  </div>
+
+  <div class="studio">
+    <section class="panel">
+      <div class="phd">
+        <div class="vsw">
+          <button class="vb active" data-view="2d" type="button">📐 2D 放样平面 / 圆曲线图</button>
+          <button class="vb" data-view="3d" type="button">🧊 3D 施工放样现场</button>
+        </div>
+        <div id="top-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+
+      <div id="v-2d" class="svg-frame">
+        <svg id="svg-2d" viewBox="0 0 700 415" style="width:100%;height:auto;display:block"></svg>
+      </div>
+      <div id="v-3d" class="s3d hidden">
+        <div class="hud hud-top">
+          <span class="glass" id="lbl-3d">3D 建筑轴线控制桩与全站仪极坐标放样</span>
+        </div>
+        <canvas id="c3d" width="900" height="420"></canvas>
+        <div class="hud hud-bot">
+          <span class="glass" style="color:var(--muted)">拖拽 360° 旋转 · 滚轮缩放 · 实时切换建筑/道路场景</span>
+          <button id="cam-rst" class="btn" type="button">复位视角</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="lg-i"><span class="lg-d" style="background:#0284C7"></span>控制点 / 切线</span>
+        <span class="lg-i"><span class="lg-d" style="background:#E11D48"></span>放样激光线 / 圆曲线 ZY–QZ–YZ</span>
+        <span class="lg-i"><span class="lg-d" style="background:#059669"></span>拨角 β / 细部放样点</span>
+        <span class="lg-i"><span class="lg-d" style="background:#D97706"></span>外矢距 E / 抄平标高</span>
+      </div>
+
+      <div class="fbox" id="readout-strip"></div>
+
+      <div class="sched-wrap">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--muted)" id="tbl-title">极坐标与圆曲线测设数据明细表（点击「讲课遮罩」隐藏答案）</div>
+        <table class="sched" id="sched-tbl"></table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tbar">
+        <button class="tb active" data-tab="p" type="button">1. 放样与曲线参数</button>
+        <button class="tb" data-tab="c" type="button">2. 放样公式速查</button>
+        <button class="tb" data-tab="q" type="button">3. 本节随堂测</button>
+      </div>
+
+      <div id="tp-p" class="tp active">
+        <div class="grp">
+          <div class="gt"><span>场景模式切换</span></div>
+          <div class="seg">
+            <button class="sb active" data-mode="bldg" type="button">建筑极坐标 + 抄平</button>
+            <button class="sb" data-mode="road" type="button">道路圆曲线测设</button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>道路圆曲线要素（JD 里程 K2+400.00）</span></div>
+          <div class="g2">
+            <div class="f"><label><span>半径 R (m)</span><span class="val" id="v-R">300</span></label><input id="in-R" type="range" min="100" max="600" step="10" value="300"></div>
+            <div class="f"><label><span>偏角 α (°)</span><span class="val" id="v-al">36</span></label><input id="in-al" type="range" min="12" max="90" step="2" value="36"></div>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="gt"><span>建筑高程抄平（水准仪设站）</span></div>
+          <div class="g2" style="margin-bottom:7px">
+            <div class="f"><label><span>水准点 H<sub>A</sub> (m)</span></label><input id="in-ha" type="number" step="0.001" value="25.120"></div>
+            <div class="f"><label><span>后视读数 a (m)</span></label><input id="in-a" type="number" step="0.001" value="1.540"></div>
+          </div>
+          <div class="f"><label><span>设计标高 H<sub>B</sub> (m)</span></label><input id="in-hb" type="number" step="0.001" value="25.500"></div>
+        </div>
+      </div>
+
+      <div id="tp-c" class="tp">
+        <table class="codes">
+          <thead><tr><th>放样内容</th><th>核心计算公式</th></tr></thead>
+          <tbody>
+            <tr><td><strong>极坐标法拨角</strong></td><td class="tnum">β = α<sub>AP</sub> − α<sub>AB</sub>；D<sub>AP</sub>=√(ΔX²+ΔY²)</td></tr>
+            <tr><td><strong>高程抄平应读数</strong></td><td class="tnum">b<sub>应</sub> = H<sub>A</sub> + a − H<sub>设计</sub></td></tr>
+            <tr><td><strong>深基坑吊钢尺</strong></td><td class="tnum">H<sub>B</sub> = H<sub>A</sub> + a<sub>1</sub> − b<sub>1</sub> + a<sub>2</sub> − b<sub>2</sub></td></tr>
+            <tr><td><strong>圆曲线切线长 T</strong></td><td class="tnum">T = R · tan(α / 2)</td></tr>
+            <tr><td><strong>圆曲线长 L</strong></td><td class="tnum">L = (π / 180°) · R · α</td></tr>
+            <tr><td><strong>外矢距 E / 切曲差 q</strong></td><td class="tnum">E = R(sec(α/2)−1)；q = 2T − L</td></tr>
+            <tr><td><strong>切线支距法</strong></td><td class="tnum">x<sub>i</sub>=Rsinφ<sub>i</sub>，y<sub>i</sub>=R(1−cosφ<sub>i</sub>)</td></tr>
+            <tr><td><strong>偏角法</strong></td><td class="tnum">δ<sub>i</sub> = (l<sub>i</sub> / 2R)·(180°/π)</td></tr>
+          </tbody>
+        </table>
+        <div class="tipbox">
+          <strong>📌 主点里程校核（必检）：</strong><br>
+          <code>ZY = JD − T</code>，<code>QZ = ZY + L/2</code>，<code>YZ = ZY + L</code><br>
+          校核：<code>JD + T − q = YZ</code>（若不等说明计算有误！）
+        </div>
+      </div>
+
+      <div id="tp-q" class="tp">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-weight:800;font-size:12.5px;color:var(--accent)">
+          <span>随堂检验（4 题）</span><span id="qscore" class="tnum">0 / 4</span>
+        </div>
+        <div id="qlist"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const JD_STA = 2400.0;
+const PRESETS = {
+  polar:  { mode:'bldg', R:300, al:36, ha:25.120, a:1.540, hb:25.500 },
+  elev:   { mode:'bldg', R:300, al:36, ha:25.120, a:1.540, hb:24.800 },
+  curve:  { mode:'road', R:300, al:36, ha:25.120, a:1.540, hb:25.500 },
+  detail: { mode:'road', R:200, al:44, ha:25.120, a:1.540, hb:25.500 }
+};
+const QUIZ = [
+  { id:'q1', s:'1. 已知水准点 HA=25.120m，后视读数 a=1.540m，要测设设计标高 HB=25.500m，则前视应读数 b 应为？', o:['1.160 m','1.920 m','0.380 m','2.040 m'], a:0, e:'视线高 Hi = HA + a = 26.660m，前视应读数 b = Hi − HB = 26.660 − 25.500 = 1.160 m。', pre:'polar' },
+  { id:'q2', s:'2. 道路圆曲线半径 R=300m、偏角 α=36° 时，切线长 T 约为？', o:['97.476 m','188.496 m','15.439 m','6.456 m'], a:0, e:'T = R·tan(α/2) = 300×tan18° ≈ 97.476 m。', pre:'curve' },
+  { id:'q3', s:'3. 圆曲线主点里程检核中，切曲差 q 等于？', o:['T − L','2T − L','L − 2T','T + E'], a:1, e:'q = 2T − L（恒为正），校核式为 YZ = JD + T − q。', pre:'curve' },
+  { id:'q4', s:'4. 测设建筑物平面点位最常用的全站仪方法是？', o:['极坐标法','气压高程法','三角高程法','水准抄平法'], a:0, e:'全站仪设站已知控制点 A，后视 B 定向，只需拨出水平角 β 并测出平距 DAP 即可精确定点。', pre:'polar' }
+];
+const S = {
+  theme:(()=>{try{return localStorage.getItem('em_c_theme')||'light';}catch{return 'light';}})(),
+  proj:false, mask:false, view:'2d', pre:'polar', p:{...PRESETS.polar},
+  cam:{yaw:-0.5,pitch:0.42,zoom:1}, qans:{}
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const se=(t,a={},x=null)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,String(v));if(x!==null)e.textContent=x;return e;};
+const mk=v=>S.mask?'???':String(v);
+
+function calc(p){
+  const Hi = p.ha + p.a;
+  const bReq = Hi - p.hb;
+  // Polar example: A(100,100), B(100,160), corners P1..P4
+  const A=[100,100], B=[100,160];
+  const azAB = 90;
+  const corners = [[135,125],[135,165],[155,165],[155,125]].map((pt,i)=>{
+    const dx=pt[0]-A[0], dy=pt[1]-A[1];
+    const D=Math.hypot(dx,dy);
+    const az=(Math.atan2(dy,dx)*180/Math.PI+360)%360;
+    const beta=(az-azAB+360)%360;
+    return { name:`P${i+1}`, x:pt[0], y:pt[1], D, az, beta };
+  });
+  // Circular curve
+  const halfRad = (p.al/2)*Math.PI/180;
+  const T = p.R * Math.tan(halfRad);
+  const L = Math.PI/180 * p.R * p.al;
+  const E = p.R * (1/Math.cos(halfRad) - 1);
+  const q = 2*T - L;
+  const ZY = JD_STA - T, QZ = ZY + L/2, YZ = ZY + L;
+  // Detail points every 20m along curve
+  const pts=[];
+  for(let l=20;l<L/2;l+=20){
+    const phi=l/p.R;
+    pts.push({ l, x:p.R*Math.sin(phi), y:p.R*(1-Math.cos(phi)), deltaDeg:(l/(2*p.R))*180/Math.PI });
+  }
+  return { Hi, bReq, A, B, corners, T, L, E, q, ZY, QZ, YZ, pts };
+}
+
+function draw2D(){
+  const svg=document.getElementById('svg-2d'); svg.innerHTML='';
+  const p=S.p, r=calc(p), dark=S.theme==='dark';
+  const ink=dark?'#E2E8F0':'#0F172A', sub=dark?'#94A3B8':'#475569';
+  const bgC=dark?'#132038':'#F8FAFC';
+  svg.appendChild(se('rect',{x:10,y:12,width:680,height:390,rx:10,fill:bgC,stroke:dark?'#334155':'#CBD5E1','stroke-width':1}));
+
+  if(p.mode==='bldg'){
+    svg.appendChild(se('text',{x:26,y:36,fill:ink,'font-size':12.5,'font-weight':800},'① 极坐标法放样建筑物角点（A 设站 · B 后视定向）'));
+    const toX=y=>85+(y-90)*3.8, toY=x=>300-(x-90)*3.2;
+    const ax=toX(r.A[1]), ay=toY(r.A[0]), bx=toX(r.B[1]), by=toY(r.B[0]);
+    // Orientation line AB
+    svg.appendChild(se('line',{x1:ax,y1:ay,x2:bx,y2:by,stroke:'#0284C7','stroke-width':2.5}));
+    // Building footprint
+    const bPts=r.corners.map(c=>`${toX(c.y)},${toY(c.x)}`).join(' ');
+    svg.appendChild(se('polygon',{points:bPts,fill:'rgba(225,29,72,.12)',stroke:'#E11D48','stroke-width':2.4}));
+    // Laser rays from A to P1..P4
+    r.corners.forEach((c,i)=>{
+      const px=toX(c.y), py=toY(c.x);
+      svg.appendChild(se('line',{x1:ax,y1:ay,x2:px,y2:py,stroke:'#E11D48','stroke-width':i===0?2.6:1.2,'stroke-dasharray':i===0?'none':'5,3',opacity:i===0?1:.65}));
+      svg.appendChild(se('circle',{cx:px,cy:py,r:5,fill:'#059669',stroke:'#fff','stroke-width':1.4}));
+      svg.appendChild(se('text',{x:px+8,y:py-4,fill:ink,'font-size':11,'font-weight':800},c.name));
+    });
+    svg.appendChild(se('circle',{cx:ax,cy:ay,r:7,fill:'#0284C7',stroke:'#fff','stroke-width':1.8}));
+    svg.appendChild(se('circle',{cx:bx,cy:by,r:6,fill:'#0284C7',stroke:'#fff','stroke-width':1.6}));
+    svg.appendChild(se('text',{x:ax-26,y:ay+18,fill:'#0284C7','font-size':11.5,'font-weight':800},'A(设站)'));
+    svg.appendChild(se('text',{x:bx+8,y:by+16,fill:'#0284C7','font-size':11.5,'font-weight':800},'B(定向)'));
+
+    // Elevation setting-out inset card
+    svg.appendChild(se('rect',{x:436,y:58,width:236,height:270,rx:10,fill:dark?'#0F172A':'#FFFFFF',stroke:'#D97706','stroke-width':1.4}));
+    svg.appendChild(se('text',{x:452,y:82,fill:'#D97706','font-size':11.8,'font-weight':800},'② 高程抄平应读数计算'));
+    svg.appendChild(se('line',{x1:460,y1:145,x2:648,y2:145,stroke:'#0284C7','stroke-width':2}));
+    svg.appendChild(se('line',{x1:486,y1:145,x2:486,y2:250,stroke:'#059669','stroke-width':5}));
+    svg.appendChild(se('line',{x1:612,y1:145,x2:612,y2:225,stroke:'#E11D48','stroke-width':5}));
+    svg.appendChild(se('text',{x:554,y:136,'text-anchor':'middle',fill:'#0284C7','font-size':10.5,'font-weight':800,'font-family':'var(--font-mono)'},`Hi=${mk(r.Hi.toFixed(3))}`));
+    svg.appendChild(se('text',{x:486,y:268,'text-anchor':'middle',fill:ink,'font-size':10,'font-weight':700},`HA=${p.ha.toFixed(3)}`));
+    svg.appendChild(se('text',{x:612,y:244,'text-anchor':'middle',fill:ink,'font-size':10,'font-weight':700},`HB=${p.hb.toFixed(3)}`));
+    svg.appendChild(se('text',{x:554,y:296,'text-anchor':'middle',fill:'#E11D48','font-size':12,'font-weight':800,'font-family':'var(--font-mono)'},`前视应读 b = ${mk(r.bReq.toFixed(3))}m`));
+    svg.appendChild(se('text',{x:554,y:314,'text-anchor':'middle',fill:sub,'font-size':10,'font-weight':700},'b = HA + a − H设计'));
+
+    // Bottom info
+    svg.appendChild(se('text',{x:28,y:376,fill:'#E11D48','font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`P1放样：拨角 β=${mk(r.corners[0].beta.toFixed(2)+'°')}   平距 D=${mk(r.corners[0].D.toFixed(2)+'m')}`));
+  } else {
+    svg.appendChild(se('text',{x:26,y:36,fill:ink,'font-size':12.5,'font-weight':800},`① 道路圆曲线主点与要素图（R=${p.R}m, 偏角 α=${p.al}°）`));
+    const cx=350, cy=325, Rpx=210, hr=(p.al/2)*Math.PI/180;
+    const zyx=cx-Math.sin(hr)*Rpx, zyy=cy-Math.cos(hr)*Rpx;
+    const yzx=cx+Math.sin(hr)*Rpx, yzy=cy-Math.cos(hr)*Rpx;
+    const qzx=cx, qzy=cy-Rpx;
+    const jdx=cx, jdy=cy-Rpx/Math.cos(hr);
+    // Tangents
+    svg.appendChild(se('line',{x1:zyx,y1:zyy,x2:jdx,y2:jdy,stroke:'#0284C7','stroke-width':2.2}));
+    svg.appendChild(se('line',{x1:jdx,y1:jdy,x2:yzx,y2:yzy,stroke:'#0284C7','stroke-width':2.2}));
+    // Radii
+    svg.appendChild(se('line',{x1:cx,y1:cy,x2:zyx,y2:zyy,stroke:sub,'stroke-width':1.2,'stroke-dasharray':'5,3'}));
+    svg.appendChild(se('line',{x1:cx,y1:cy,x2:yzx,y2:yzy,stroke:sub,'stroke-width':1.2,'stroke-dasharray':'5,3'}));
+    // External secant E
+    svg.appendChild(se('line',{x1:qzx,y1:qzy,x2:jdx,y2:jdy,stroke:'#D97706','stroke-width':2.6}));
+    // Circular arc
+    svg.appendChild(se('path',{d:`M ${zyx},${zyy} A ${Rpx} ${Rpx} 0 0 1 ${yzx},${yzy}`,fill:'none',stroke:'#E11D48','stroke-width':4}));
+    [[zyx,zyy,'ZY'],[qzx,qzy,'QZ'],[yzx,yzy,'YZ'],[jdx,jdy,'JD']].forEach(([x,y,t])=>{
+      svg.appendChild(se('circle',{cx:x,cy:y,r:6,fill:t==='JD'?'#0284C7':'#E11D48',stroke:'#fff','stroke-width':1.6}));
+      svg.appendChild(se('text',{x:x+8,y:y-6,fill:ink,'font-size':11.5,'font-weight':800},t));
+    });
+    svg.appendChild(se('text',{x:cx,y:cy+18,'text-anchor':'middle',fill:sub,'font-size':11,'font-weight':700},`圆心 O (R=${p.R}m)`));
+    svg.appendChild(se('rect',{x:28,y:342,width:644,height:48,rx:8,fill:dark?'#0F172A':'#FFFFFF',stroke:'#E11D48','stroke-width':1.2}));
+    svg.appendChild(se('text',{x:46,y:370,fill:ink,'font-size':11.5,'font-weight':800,'font-family':'var(--font-mono)'},`T=${mk(r.T.toFixed(3))}m   L=${mk(r.L.toFixed(3))}m   E=${mk(r.E.toFixed(3))}m   q=${mk(r.q.toFixed(3))}m`));
+  }
+}
+
+function draw3D(){
+  const cv=document.getElementById('c3d');
+  const dpr=Math.min(window.devicePixelRatio||1,2), rc=cv.getBoundingClientRect();
+  if(rc.width<10)return;
+  cv.width=Math.round(rc.width*dpr); cv.height=Math.round(rc.height*dpr);
+  const ctx=cv.getContext('2d'); ctx.save(); ctx.scale(dpr,dpr);
+  const W=rc.width, H=rc.height, dark=S.theme==='dark';
+  ctx.fillStyle=dark?'#0B1220':'#F2F6FB'; ctx.fillRect(0,0,W,H);
+  const cy=Math.cos(S.cam.yaw), sy=Math.sin(S.cam.yaw), cp=Math.cos(S.cam.pitch), sp=Math.sin(S.cam.pitch);
+  const proj=(x,y,z)=>{const yy=-y, x1=x*cy+z*sy, z1=-x*sy+z*cy, y2=yy*cp-z1*sp, z2=yy*sp+z1*cp, s=(760/(760+z2+300))*S.cam.zoom; return{x:W/2+x1*s,y:H/2+40+y2*s};};
+  const line=(a,b,col,lw)=>{const p1=proj(...a),p2=proj(...b);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();};
+
+  if(S.p.mode==='bldg'){
+    // Building box + laser rays from station A
+    const c=[[-40,-50,-40],[90,-50,-40],[90,-50,50],[-40,-50,50]];
+    const top=c.map(pt=>[pt[0],45,pt[2]]);
+    for(let i=0;i<4;i++){
+      line(c[i],c[(i+1)%4],'#E11D48',2.5); line(top[i],top[(i+1)%4],'#059669',2);
+      line(c[i],top[i],'#059669',1.5); line([-140,-15,90],c[i],'#E11D48',1.6);
+    }
+    line([-140,-50,90],[-140,-15,90],'#0284C7',4);
+    const qa=proj(-140,-10,90); ctx.fillStyle='#0284C7'; ctx.font='bold 12px sans-serif'; ctx.fillText('全站仪 A',qa.x-24,qa.y-6);
+  } else {
+    // 3D curved roadway ribbon
+    const R=150, half=(S.p.al/2)*Math.PI/180;
+    ctx.beginPath();
+    for(let i=-12;i<=12;i++){const a=i/12*half;const q=proj(Math.sin(a)*R,-20,-Math.cos(a)*R+120);i===-12?ctx.moveTo(q.x,q.y):ctx.lineTo(q.x,q.y);}
+    ctx.strokeStyle='#E11D48'; ctx.lineWidth=18; ctx.stroke();
+    ctx.strokeStyle='#FFFFFF'; ctx.lineWidth=2; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function render(){
+  const p=S.p, r=calc(p);
+  document.getElementById('in-R').value=p.R; document.getElementById('v-R').textContent=p.R;
+  document.getElementById('in-al').value=p.al; document.getElementById('v-al').textContent=p.al;
+  document.getElementById('in-ha').value=p.ha; document.getElementById('in-a').value=p.a; document.getElementById('in-hb').value=p.hb;
+  document.querySelectorAll('[data-pre]').forEach(b=>b.classList.toggle('active',b.dataset.pre===S.pre));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===p.mode));
+  document.getElementById('btn-mask').classList.toggle('mask-on',S.mask);
+  document.getElementById('lbl-3d').textContent=p.mode==='bldg'?'3D 建筑轴线控制桩与全站仪极坐标放样':'3D 道路圆曲线三维弯道视景';
+  document.getElementById('top-badges').innerHTML=p.mode==='bldg'?`<span class="badge b-ok tnum">b应=${mk(r.bReq.toFixed(3))}m</span>`:`<span class="badge b-info tnum">T=${mk(r.T.toFixed(2))}m</span>`;
+
+  const m=s=>S.mask?'<span class="curtain">点击揭晓</span>':s;
+  if(p.mode==='bldg'){
+    document.getElementById('tbl-title').textContent='建筑物角点极坐标放样数据表 (设站 A, 定向 B)';
+    document.getElementById('readout-strip').innerHTML=`<strong>放样核心：</strong><span class="fp">视线高 H<sub>i</sub>=${m(r.Hi.toFixed(3))}</span><span class="fp">前视应读 b=${m(r.bReq.toFixed(3)+'m')}</span><span class="fp">P1 D=${m(r.corners[0].D.toFixed(2)+'m')}</span>`;
+    document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>角点</th><th>设计坐标 (X,Y)</th><th>方位角 α<sub>AP</sub></th><th>拨角 β</th><th>平距 D<sub>AP</sub> (m)</th></tr></thead><tbody>${r.corners.map(c=>`<tr><td class="hl">${c.name}</td><td class="mono">(${c.x}, ${c.y})</td><td class="mono">${m(c.az.toFixed(2)+'°')}</td><td class="mono">${m(c.beta.toFixed(2)+'°')}</td><td class="mono">${m(c.D.toFixed(2))}</td></tr>`).join('')}</tbody>`;
+  } else {
+    document.getElementById('tbl-title').textContent='道路圆曲线主点要素与里程校核表 (JD=K2+400.00)';
+    document.getElementById('readout-strip').innerHTML=`<strong>圆曲线要素：</strong><span class="fp">T=${m(r.T.toFixed(3))}</span><span class="fp">L=${m(r.L.toFixed(3))}</span><span class="fp">E=${m(r.E.toFixed(3))}</span><span class="fp">q=${m(r.q.toFixed(3))}</span>`;
+    document.getElementById('sched-tbl').innerHTML=`<thead><tr><th>项目</th><th>计算公式</th><th>结果 (m / 里程)</th></tr></thead><tbody>
+      <tr><td class="hl">切线长 T / 曲线长 L</td><td>Rtan(α/2) / πRα/180°</td><td class="mono">${m(r.T.toFixed(3))} / ${m(r.L.toFixed(3))}</td></tr>
+      <tr><td class="hl">外矢距 E / 切曲差 q</td><td>R(sec(α/2)−1) / 2T−L</td><td class="mono">${m(r.E.toFixed(3))} / ${m(r.q.toFixed(3))}</td></tr>
+      <tr><td class="hl">ZY 起点里程</td><td>JD − T</td><td class="mono">K2+${m((r.ZY-2000).toFixed(2))}</td></tr>
+      <tr><td class="hl">QZ 中点里程</td><td>ZY + L/2</td><td class="mono">K2+${m((r.QZ-2000).toFixed(2))}</td></tr>
+      <tr><td class="hl">YZ 终点里程 (校核)</td><td>ZY + L = JD + T − q</td><td class="mono">K2+${m((r.YZ-2000).toFixed(2))} ✓</td></tr>
+    </tbody>`;
+  }
+
+  let ok=0; QUIZ.forEach(q=>{if(S.qans[q.id]===q.a)ok++;});
+  document.getElementById('qscore').textContent=`${ok} / ${QUIZ.length}`;
+  document.getElementById('qlist').innerHTML=QUIZ.map(q=>{
+    const ch=S.qans[q.id],d=ch!==undefined;
+    return `<div class="qcard"><div style="font-weight:700;font-size:13px">${q.s}</div>
+      <div class="qopts">${q.o.map((o,i)=>`<button class="qopt ${d?(i===q.a?'ok':(i===ch?'bad':'')):''}" data-q="${q.id}" data-i="${i}" type="button">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>
+      ${d?`<div class="qexp">${ch===q.a?'✅ ':'❌ '}${q.e}<br><button class="btn" data-ql="${q.pre}" style="margin-top:5px" type="button">↗ 载入左侧演示</button></div>`:''}</div>`;
+  }).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.qans[b.dataset.q]=Number(b.dataset.i);render();}));
+  document.querySelectorAll('[data-ql]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.ql;S.p={...PRESETS[b.dataset.ql]};S.mask=false;render();}));
+  document.querySelectorAll('.curtain').forEach(c=>c.addEventListener('click',()=>{S.mask=false;render();}));
+  draw2D(); if(S.view==='3d') draw3D();
+}
+
+function init(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';
+  document.getElementById('btn-theme').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';try{localStorage.setItem('em_c_theme',S.theme);}catch{}document.documentElement.setAttribute('data-theme',S.theme);document.getElementById('btn-theme').textContent=S.theme==='dark'?'☀ 浅色':'🌙 深色';render();});
+  document.getElementById('btn-mask').addEventListener('click',()=>{S.mask=!S.mask;render();});
+  document.getElementById('btn-proj').addEventListener('click',()=>{S.proj=!S.proj;document.body.classList.toggle('proj-mode',S.proj);document.getElementById('btn-proj').classList.toggle('active',S.proj);if(S.proj){document.documentElement.requestFullscreen?.().catch(()=>{});}else if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}});
+  document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{S.pre=b.dataset.pre;S.p={...PRESETS[b.dataset.pre]};render();}));
+  document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{S.p.mode=b.dataset.mode;render();}));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));document.getElementById('v-2d').classList.toggle('hidden',S.view!=='2d');document.getElementById('v-3d').classList.toggle('hidden',S.view!=='3d');if(S.view==='3d')draw3D();}));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tp').forEach(x=>x.classList.toggle('active',x.id===`tp-${b.dataset.tab}`));}));
+  ['R','al','ha','a','hb'].forEach(k=>document.getElementById('in-'+k).addEventListener('input',e=>{S.pre=null;S.p[k]=Number(e.target.value)||0;render();}));
+  document.getElementById('cam-rst').addEventListener('click',()=>{S.cam={yaw:-0.5,pitch:0.42,zoom:1};draw3D();});
+  const cv=document.getElementById('c3d'); let drag=false,lx=0,ly=0;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;S.cam.yaw+=(e.clientX-lx)*0.009;S.cam.pitch=clamp(S.cam.pitch+(e.clientY-ly)*0.009,-0.7,1.2);lx=e.clientX;ly=e.clientY;draw3D();});
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S.cam.zoom=clamp(S.cam.zoom*(e.deltaY>0?0.92:1.08),0.55,2.2);draw3D();},{passive:false});
+  window.addEventListener('resize',()=>{if(S.view==='3d')draw3D();});
+  render();
+}
+init();
+</script>
+</body>
+</html>
